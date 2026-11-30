@@ -140,7 +140,7 @@ button { font: inherit; color: inherit; }
 .pasos { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .paso { border-bottom: 1px solid var(--linea); }
 .paso > button {
-  width: 100%; display: flex; align-items: baseline; gap: 14px; padding: 13px 4px;
+  width: 100%; display: flex; align-items: baseline; gap: 14px; padding: 11px 4px;
   background: none; border: 0; cursor: pointer; text-align: left;
   font: 700 16px/1.3 Inter, sans-serif; letter-spacing: -.01em; color: var(--tenue);
   transition: color .15s;
@@ -159,7 +159,7 @@ button { font: inherit; color: inherit; }
 .paso li { position: relative; padding-left: 15px; color: rgba(238, 238, 244, .8); font-size: 13.5px; line-height: 1.45; }
 .paso li::before { content: ""; position: absolute; left: 0; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: rgb(var(--rojo)); }
 
-.escenario { min-width: 0; }
+.escenario { min-width: 0; position: sticky; top: 84px; }
 /* Cada paso es la ventana de Relay, a su tamano real, encogida a lo que haya. */
 .escena {
   position: relative; aspect-ratio: 16 / 9; overflow: hidden;
@@ -264,7 +264,7 @@ section.seccion { padding: 120px 0 0; }
 /* ── El final ── */
 .final { margin: 120px auto 0; padding: 56px 24px; text-align: center; border-radius: 20px; background: var(--panel); border: 1px solid var(--linea); }
 .final h2 { margin: 0 0 10px; font: 800 clamp(28px, 4vw, 40px)/1.1 Inter, sans-serif; letter-spacing: -.035em; }
-.final p { margin: 0 0 26px; color: var(--suave); }
+.final p { margin: 0 auto 26px; max-width: 560px; color: var(--suave); }
 footer { padding: 40px 0 48px; color: var(--tenue); font-size: 13px; }
 footer .marco { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--linea); padding-top: 24px; }
 footer nav { display: flex; gap: 18px; }
@@ -277,6 +277,7 @@ footer a:hover { color: #fff; }
 @media (max-width: 1100px) {
   .rec { grid-template-columns: 1fr; gap: 20px; }
   .lado { order: 2; }
+  .escenario { position: static; }
 }
 @media (max-width: 860px) {
   .muestra, .muestra.al-reves { grid-template-columns: 1fr; gap: 28px; }
@@ -308,6 +309,7 @@ footer a:hover { color: #fff; }
     <nav class="enlaces">
       <a class="suave" href="#tour">Tour</a>
       <a class="suave" href="#more">Features</a>
+      <a class="suave" href="https://discord.com/invite/WutDzT5PBc" target="_blank" rel="noopener">Discord</a>
       <a class="suave" href="https://github.com/ElcocosYT/Relay" target="_blank" rel="noopener">GitHub</a>
       <a class="boton descarga" href="https://github.com/ElcocosYT/Relay/releases/latest/download/Relay-Setup.exe">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download
@@ -398,8 +400,31 @@ footer a:hover { color: #fff; }
               </ul>
             </div></div>
           </li>
+          <li class="paso" data-src="demos/ventana-playlists.html" data-w="1440" data-h="810" data-vista="playlists">
+            <button type="button" aria-expanded="false"><span>06</span>Playlists</button>
+            <div class="cuerpo"><div>
+              <p>Make your own playlists, and let Relay make some for you. They are made from your own library and what you play, and they change as you listen.</p>
+              <ul>
+                <li>On repeat, Daily mix, Hidden gems and more</li>
+                <li>A playlist for each of your artists, genres and decades</li>
+                <li>Pin your favourites so they stay first</li>
+                <li>Save one made by Relay to keep it as it is</li>
+              </ul>
+            </div></div>
+          </li>
+          <li class="paso" data-src="demos/ventana-playlist.html" data-w="1440" data-h="810">
+            <button type="button" aria-expanded="false"><span>07</span>A playlist</button>
+            <div class="cuerpo"><div>
+              <p>Open a playlist to see every song with its album, when you added it and how many times you played it.</p>
+              <ul>
+                <li>Drag songs to change their order, or sort by any column</li>
+                <li>Add your own cover, name and description</li>
+                <li>Add songs from Library, or from the songs Relay suggests</li>
+              </ul>
+            </div></div>
+          </li>
           <li class="paso" data-src="demos/ahora.html" data-w="1830" data-h="1000">
-            <button type="button" aria-expanded="false"><span>06</span>Now Playing</button>
+            <button type="button" aria-expanded="false"><span>08</span>Now Playing</button>
             <div class="cuerpo"><div>
               <p>The song that is playing is in the middle, with the songs before and after it at the sides. The lyrics move with the song, and the queue is on the right.</p>
               <ul>
@@ -411,16 +436,18 @@ footer a:hover { color: #fff; }
             </div></div>
           </li>
           <li class="paso" data-src="demos/inmersiva.html" data-w="1440" data-h="810">
-            <button type="button" aria-expanded="false"><span>07</span>Immersive view</button>
+            <button type="button" aria-expanded="false"><span>09</span>Immersive view</button>
             <div class="cuerpo"><div>
               <p>One click hides the rest of Relay. The cover and the controls are on the left, the lyrics are in the middle, and the next songs are on the right. The colours come from the cover.</p>
             </div></div>
           </li>
           <li class="paso" data-src="demos/ventana-soundboard.html" data-w="1440" data-h="810" data-vista="soundboard">
-            <button type="button" aria-expanded="false"><span>08</span>Soundboard</button>
+            <button type="button" aria-expanded="false"><span>10</span>Soundboard</button>
             <div class="cuerpo"><div>
               <p>Put songs and sound clips on pads and play them with a click or a hotkey. They play on top of your music, several at once, and go through your mic together with your voice.</p>
               <ul>
+                <li>Every pad shows its waveform, and it fills as it plays</li>
+                <li>Each pad takes the colours of its cover</li>
                 <li>Drag songs from your library onto a pad</li>
                 <li>Play the whole song or only part of it, cut on its waveform</li>
                 <li>A hotkey for every pad, plus loop and Stop all</li>
@@ -428,18 +455,31 @@ footer a:hover { color: #fff; }
             </div></div>
           </li>
           <li class="paso" data-src="demos/ventana-online.html" data-w="1440" data-h="810" data-vista="online">
-            <button type="button" aria-expanded="false"><span>09</span>Online search</button>
+            <button type="button" aria-expanded="false"><span>11</span>Online search</button>
             <div class="cuerpo"><div>
               <p>Search YouTube, Deezer, SoundCloud and five more sources at the same time. Play a result right away, or add it to your library with its cover.</p>
               <ul>
                 <li>The home page shows your recent searches, what you played and what's popular</li>
                 <li>Find albums, playlists and artists, not only songs</li>
+                <li>See the results as a list or as big covers</li>
                 <li>Turn sources on or off, or change their order</li>
               </ul>
             </div></div>
           </li>
+          <li class="paso" data-src="demos/ventana-online-artista.html" data-w="1440" data-h="810">
+            <button type="button" aria-expanded="false"><span>12</span>An online artist</button>
+            <div class="cuerpo"><div>
+              <p>Open an artist, an album or a playlist from any source and it looks like the ones in your library, with a full page of its own.</p>
+              <ul>
+                <li>Their popular songs, albums and singles</li>
+                <li>Play everything, or add only the songs you want</li>
+                <li>The artist and album of the song that is playing take you to their page</li>
+                <li>Copy a Relay link to share it with a friend</li>
+              </ul>
+            </div></div>
+          </li>
           <li class="paso" data-src="demos/ventana-mixer.html" data-w="1440" data-h="810" data-vista="mixer">
-            <button type="button" aria-expanded="false"><span>10</span>Mixer</button>
+            <button type="button" aria-expanded="false"><span>13</span>Mixer</button>
             <div class="cuerpo"><div>
               <p>Relay adds a virtual microphone. Choose it in Discord or in a game, and people hear your music and sounds together with your voice.</p>
               <ul>
@@ -454,7 +494,7 @@ footer a:hover { color: #fff; }
       <div class="escenario">
         <div class="escena"></div>
         <div class="mandos">
-          <span class="cuenta">01 / 10</span>
+          <span class="cuenta">01 / 13</span>
           <div class="avance"><i></i></div>
           <button class="flecha atras" type="button" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button class="flecha alante" type="button" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -560,11 +600,14 @@ footer a:hover { color: #fff; }
 
     <div class="final aparece">
       <h2>Try Relay</h2>
-      <p>Free, with no ads. It keeps itself up to date.</p>
+      <p>Free, with no ads. It keeps itself up to date. Join the Discord server to ask questions, share ideas and hear about new versions.</p>
+      <div class="acciones">
       <a class="boton grande descarga" href="https://github.com/ElcocosYT/Relay/releases/latest/download/Relay-Setup.exe">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
         Download for Windows
       </a>
+      <a class="boton grande otro" href="https://discord.com/invite/WutDzT5PBc" target="_blank" rel="noopener">Join the Discord</a>
+      </div>
     </div>
   </div>
 </main>
@@ -575,6 +618,7 @@ footer a:hover { color: #fff; }
     <nav>
       <a href="https://github.com/ElcocosYT/Relay" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/ElcocosYT/Relay/releases" target="_blank" rel="noopener">Release notes</a>
+      <a href="https://discord.com/invite/WutDzT5PBc" target="_blank" rel="noopener">Discord server</a>
       <a href="Inter-OFL.txt">Font licence</a>
     </nav>
   </div>
