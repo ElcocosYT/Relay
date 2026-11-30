@@ -1,7 +1,7 @@
 {
  "themes": [
   1182,
-  1655
+  1717
  ],
  "recap": [
   1036,
@@ -43,11 +43,23 @@
   1440,
   810
  ],
+ "ventana-playlists": [
+  1440,
+  810
+ ],
+ "ventana-playlist": [
+  1440,
+  810
+ ],
  "ventana-soundboard": [
   1440,
   810
  ],
  "ventana-online": [
+  1440,
+  810
+ ],
+ "ventana-online-artista": [
   1440,
   810
  ],
