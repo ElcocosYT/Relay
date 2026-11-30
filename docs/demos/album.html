@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-pie="" data-detalle="1">
+<html data-pie="" data-conlado="" data-detalle="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,10 +17,32 @@
 *, ::before, ::after { print-color-adjust: exact; backdrop-filter: none !important; animation-delay: -99s !important; animation-duration: 0.001s !important; animation-iteration-count: 1 !important; animation-fill-mode: both !important; animation-play-state: running !important; transition-duration: 0s !important; }}
 html { font-variant-numeric: tabular-nums; }
 html, body { margin: 0px; padding: 0px; height: 100%; background: transparent; overflow: hidden; }
+@property --luzA { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --luzB { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --luzC { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --luzD { syntax: "<number>"; inherits: false; initial-value: 0; }
+.relayBarraPropia::-webkit-scrollbar-thumb, .relayBarraPropia::-webkit-scrollbar-thumb:hover { background: transparent !important; }
+:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista)::-webkit-scrollbar-thumb { background: transparent !important; }
+html:not([data-barras="always"]) :is(#relayWeb, #relayEscribe, #relayCopia .cvCaja, #relayQuitaVer .qvCaja, #relayCatVelo > div, .sbEditor, .sbDespPanel, #sala, #mover):not(:hover)::-webkit-scrollbar-thumb { background: transparent; }
+.relayBarra { position: fixed; z-index: 24; pointer-events: none; opacity: 0; transition: opacity 420ms; }
+.relayBarra > i { position: absolute; left: 0px; right: 0px; border-radius: 4px; pointer-events: auto; background: rgba(255, 255, 255, 0.12); transition: background 160ms; }
+.relayBarra:not(.ve) > i { pointer-events: none; }
+.relayBarra.dentro { position: absolute; z-index: 6; }
+.relayBarra > i:hover, .relayBarra.agarrada > i { background: rgba(255, 255, 255, 0.22); }
+html[data-pie][data-ladoseguido][data-conlado] :is(#relayDetalle, #relayDetalleSeVa) { left: var(--rail); }
+html[data-pie][data-ladoseguido][data-conlado] #relayAlbFondo, html[data-pie][data-ladoseguido][data-conlado] :is(#relayDetalle, #relayDetalleSeVa).relayAlb::after { left: calc(-1 * var(--rail)); }
+html[data-pie][data-ladoseguido][data-conlado]:has(#albumsRoot, #artistsRoot) { padding-left: 0px !important; }
+html[data-pie][data-ladoseguido][data-conlado] :is(#albumsCuerpo, #artistsCuerpo) { padding-left: calc(32px + var(--rail)) !important; }
+html[data-pie][data-ladoseguido][data-conlado] :is(#albumGrid, #artistGrid) { margin-left: calc(-32px - var(--rail)) !important; padding-left: calc(40px + var(--rail)) !important; }
+html[data-pie][data-ladoseguido][data-conlado] :is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetCuerpo { margin-left: calc(-1 * var(--rail)); padding-left: calc(32px + var(--rail)); }
+html[data-pie][data-ladoseguido][data-conlado] :is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetCab { margin-left: calc(-32px - var(--rail)); padding-left: calc(44px + var(--rail)); padding-right: calc(44px + var(--rail)); }
+html[data-pie][data-ladoseguido][data-conlado] :is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetCuerpo { margin-left: calc(-1 * var(--rail)); padding-left: calc(var(--albLado) + var(--rail)); }
 html[data-pie] { box-sizing: border-box; --pie: 100px; padding-bottom: 100px !important; }
-html[data-pie] #relayDetalle { box-sizing: border-box; padding-bottom: 100px; }
+html[data-pie] :is(#relayDetalle, #relayDetalleSeVa) { box-sizing: border-box; padding-bottom: 100px; }
 html[data-pie]:has(#onlineRoot) { padding-bottom: 0px !important; }
 html[data-pie][data-barcristal]:has(#libraryRoot, #albumsRoot, #artistsRoot, #settingsRoot, #mixerRoot, #themesRoot) { padding-bottom: 0px !important; }
+html[data-pie][data-barcristal] :is(#relayDetalle, #relayDetalleSeVa) { padding-bottom: 0px; }
+html[data-pie][data-barcristal] :is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetCuerpo { padding-bottom: 130px !important; }
 @keyframes relayLatido { 
   0% { opacity: 0.01; }
   100% { opacity: 0.02; }
@@ -28,7 +50,7 @@ html[data-pie][data-barcristal]:has(#libraryRoot, #albumsRoot, #artistsRoot, #se
 html::after { content: ""; position: fixed; left: 0px; top: 0px; width: 1px; height: 1px; pointer-events: none; background: rgb(0, 0, 0); animation: 1s linear 0s infinite alternate none running relayLatido; }
 :root { --relayCristal: linear-gradient(150deg,rgba(15,15,16,.6),rgba(9,9,10,.42)); }
 #dc-root, #dc-root > div, dc-root, dc-root > div { height: 100%; }
-body:has(#relayBuscador) #searchLabel, body:has(#relayBuscador) #albumSearchLabel, body:has(#relayBuscador) #artistSearchLabel { visibility: hidden; }
+body:has(#relayBuscador) #searchLabel, body:has(#relayBuscador) #albumSearchLabel, body:has(#relayBuscador) #artistSearchLabel, body:has(#relayBuscador) #onlineSearchLabel { visibility: hidden; }
 #libraryRoot, #sidebarRoot, #playerBarRoot, #nowPlayingRoot, #albumsRoot, #artistsRoot, #onlineRoot, #mixerRoot, #settingsRoot { background: transparent !important; }
 #libraryRoot > div[style*="rlbdrift"], #nowPlayingRoot > div[style*="rnpdrift"], #albumsRoot > div[style*="ralbdrift"], #artistsRoot > div[style*="rartdrift"], #onlineRoot > div[style*="ronldrift"], #mixerRoot > div[style*="rmxdrift"], #settingsRoot > div[style*="rstdrift"] { display: none !important; }
 #albumScrollFade, #artistScrollFade, #artistListFade { display: none !important; }
@@ -40,15 +62,18 @@ body:has(#relayBuscador) #searchLabel, body:has(#relayBuscador) #albumSearchLabe
   0% { opacity: 0; transform: translateY(5px); }
   100% { opacity: 1; transform: none; }
 }
-#relayDetalle.relayAlb .relayDetBoton.principal::before { background-color: currentcolor; mask: url("activos/paused.svg") center center / contain no-repeat; width: 1.05em !important; height: 1.05em !important; border: 0px !important; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayDetBoton.principal::before { background-color: currentcolor; mask: url("activos/paused.svg") center center / contain no-repeat; width: 1.05em !important; height: 1.05em !important; border: 0px !important; }
 [data-act="play-album"] > div, .ronlPlay > div { display: none !important; }
 [data-act="play-album"]::before, .ronlPlay::before { content: ""; flex: 0 0 auto; width: 14px; height: 14px; margin-left: 1px; background-color: rgb(255, 244, 245); mask: url("activos/paused.svg") center center / contain no-repeat; }
+html[data-sonando] :is(#relayDetalle, #relayDetalleSeVa).sonando #relayDetBotones [data-act="detalle-play"] { --dibujo: url("activos/playing.svg"); }
+html[data-sonando] :is(#relayDetalle, #relayDetalleSeVa).sonando #relayDetBotones [data-act="detalle-play"]::before { margin-left: 0px; }
+html[data-sonando] :is(#relayDetalle, #relayDetalleSeVa).sonando .relayDetBoton.principal::before { mask-image: url("activos/playing.svg"); }
 @keyframes relayWebVa { 
   0% { transform: translateX(-100%); }
   100% { transform: translateX(290%); }
 }
 @keyframes relayWebSeRecoge { 
-  100% { transform: translate(calc(-50% - 42vw), -4%) scale(0.3); opacity: 0; }
+  100% { transform: translate(calc(-50% - calc(42 * var(--vw,1vw))),-4%) scale(.3); opacity: 0; }
 }
 @keyframes relayWebVeloSeVa { 
   100% { opacity: 0; }
@@ -57,6 +82,42 @@ body:has(#relayBuscador) #searchLabel, body:has(#relayBuscador) #albumSearchLabe
   0%, 100% { opacity: 0.45; }
   50% { opacity: 1; }
 }
+:is(#relayDetalle, #relayDetalleSeVa).conTituloFoto #relayDetTitulo { display: none; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayTituloFoto { --tfAlto: clamp(80px,calc(8.4 * var(--vw,1vw)),200px); width: auto; aspect-ratio: var(--tfRazon,4); max-width: 100%; z-index: 5; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt[data-lado] .relayTituloFoto { width: auto; aspect-ratio: var(--tfRazon,4); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb[data-lado="c"] #relayDetInfo { align-items: center; text-align: center; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb[data-lado="r"] #relayDetInfo { align-items: flex-end; text-align: right; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb[data-lado="c"] :is(#relayDetBotones, #relayDetMeta) { justify-content: center; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb[data-lado="r"] :is(#relayDetBotones, #relayDetMeta) { justify-content: flex-end; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb[data-lado] :is(#relayDetTitulo, #relayDetSub) { margin-left: 0px !important; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb[data-lado="r"] #relayDetTitulo[contenteditable] { margin-right: -8px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb:is([data-lado="c"], .relayAlbClasico) #relayDetSub.editando { justify-content: center; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb[data-lado="r"] #relayDetSub.editando { justify-content: flex-end; }
+:is(#relayDetalle, #relayDetalleSeVa):is(.relayArt:not([data-lado]), .relayAlbClasico) #relayDetTitulo[contenteditable] { margin-left: 0px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt[data-lado] #relayDetInfo { width: 100%; max-width: 100%; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt[data-lado="l"] #relayDetInfo { align-items: flex-start; text-align: left; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt[data-lado="r"] #relayDetInfo { align-items: flex-end; text-align: right; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt[data-lado="l"] :is(#relayDetBotones, #relayDetMeta) { justify-content: flex-start; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt[data-lado="r"] :is(#relayDetBotones, #relayDetMeta) { justify-content: flex-end; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt[data-lado="r"] #relayDetTitulo[contenteditable] { margin-left: 0px; margin-right: -8px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt[data-lado="l"] #relayDetCab::after { background: radial-gradient(48% 46% at 22% 78%, rgba(8, 5, 7, 0.5), rgba(8, 5, 7, 0.22) 55%, rgba(8, 5, 7, 0) 100%); }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt[data-lado="r"] #relayDetCab::after { background: radial-gradient(48% 46% at 78% 78%, rgba(8, 5, 7, 0.5), rgba(8, 5, 7, 0.22) 55%, rgba(8, 5, 7, 0) 100%); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico .relayTituloFoto { align-self: center; --tfAlto: clamp(60px,calc(5 * var(--vw,1vw)),130px); }
+:is(#relayDetalle, #relayDetalleSeVa).conTituloFoto.tituloAbarca .relayTituloFoto.relayTituloFoto { width: 100%; max-width: 100%; height: auto; aspect-ratio: auto; align-self: stretch; container-type: inline-size; display: flex; justify-content: flex-start; align-items: center; }
+:is(#relayDetalle, #relayDetalleSeVa).tituloAbarca .relayTituloFotoCaja { --b: min(var(--tfAlto),var(--tfAncho,99999px) / var(--tfRazon,4),100cqw / var(--tfFX,4),var(--tfTope,99999px) / var(--tfFY,1)); position: relative; inset: auto; flex: 0 0 auto; height: var(--b); width: calc(var(--b) * var(--tfRazon,4)); margin: calc(var(--b) * (var(--tfFY,1) - 1) / 2) calc(var(--b) * (var(--tfFX,4) - var(--tfRazon,4)) / 2); }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt:not([data-lado]) .relayTituloFoto { --tfAncho: clamp(220px,calc(36 * var(--vw,1vw)),600px); }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt.tituloAbarca #relayDetInfo { width: 100%; max-width: 100%; }
+:is(#relayDetalle, #relayDetalleSeVa).conTituloFoto.tituloAbarca:is(.relayArt:not([data-lado]), .relayAlbClasico, [data-lado="c"]) .relayTituloFoto.relayTituloFoto { justify-content: center; }
+:is(#relayDetalle, #relayDetalleSeVa).conTituloFoto.tituloAbarca:not(.relayAlbClasico)[data-lado="r"] .relayTituloFoto.relayTituloFoto { justify-content: flex-end; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlbClasico .relayTituloFoto { --tfTope: min(27vh,max(60px,50vh - 325px)); }
+:is(#relayDetalle, #relayDetalleSeVa).tituloAbarca .relayTituloFoto.editando { pointer-events: none; outline: none; }
+:is(#relayDetalle, #relayDetalleSeVa).tituloAbarca .relayTituloFoto.editando .relayTituloFotoCaja { pointer-events: auto; outline: calc(1px / var(--tfe,1)) dashed rgba(255,255,255,.35); outline-offset: calc(4px / var(--tfe,1)); }
+.recortador .marcoRecorte i:is([data-d="n"], [data-d="s"])::after { inset: 5px auto auto 50%; width: 8px; height: 8px; margin-left: -4px; }
+.recortador .marcoRecorte i:is([data-d="e"], [data-d="w"])::after { inset: 50% auto auto 5px; width: 8px; height: 8px; margin-top: -4px; }
+.recortador .marcoRecorte i:is([data-d="nw"], [data-d="se"]) { cursor: nwse-resize; }
+.recortador .marcoRecorte i:is([data-d="ne"], [data-d="sw"]) { cursor: nesw-resize; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAltoEditando #relayDetCab { cursor: ns-resize; outline: rgba(255, 255, 255, 0.35) dashed 1px; outline-offset: -8px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt.relayAltoEditando #relayDetBotones, :is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAltoEditando #relayDetCab * { pointer-events: none; }
 div:has(> div > #relayMasDer) { align-content: start; }
 @keyframes zEntra { 
   0% { opacity: 0; transform: scale(1.03); }
@@ -102,6 +163,8 @@ html { user-select: none; }
 .relayVelo > i:not(:last-child) { bottom: var(--extra,0px); }
 .relayVelo > i { position: absolute; inset: 0px; border-radius: 0 0 var(--radio,0) var(--radio,0); transition: opacity 320ms cubic-bezier(0.3, 0.7, 0.2, 1); }
 .relayVelo.fuera > i { opacity: 0; }
+.relayVelo { transition: visibility; }
+.relayVelo.fuera { visibility: hidden; transition: visibility 320ms; }
 html:not([data-sinvelo]) :is(#trackList, #albumGrid, #artistGrid, #artistList, #onlineList, #relayInicioOnline, #relayDetCuerpo, #settingsGrid, #themesCuerpo, .sbResultados, .relayVelada, #queueList) { --relayFinal: 18px; }
 .relayVelo.suave > i:nth-child(1) { backdrop-filter: blur(0.5px); }
 .relayVelo.suave > i:nth-child(2) { backdrop-filter: blur(1.2px); }
@@ -118,17 +181,65 @@ html:not([data-sinvelo]) :is(#trackList, #albumGrid, #artistGrid, #artistList, #
 .relayVelo.arriba > i { border-radius: 0px; bottom: 0px !important; }
 .relayVelo.arriba > i:nth-child(4) { mask-image: linear-gradient(transparent 56%, rgb(0, 0, 0) 76%, rgb(0, 0, 0) calc(100% - 36px), transparent); }
 .relayVelo.arriba > i:nth-child(5) { mask-image: linear-gradient(180deg,transparent calc((100% - var(--extra,0px)) * .76),#000 calc(100% - var(--extra,0px)),#000 calc(100% - 36px),transparent); }
-#albumGrid, #artistGrid, #artistList { mask-image: linear-gradient(180deg,transparent calc(0px - var(--relayTope)),
+#relayDetCuerpo, #trackList, #albumGrid, #artistGrid, #artistList, #onlineList, #settingsGrid { will-change: scroll-position; }
+#albumGrid, #artistGrid, #artistList, #trackList { mask-image: linear-gradient(180deg,transparent calc(0px - var(--relayTope)),
         #000 calc(var(--relayLargo,34px) - var(--relayTope)),#000 calc(100% - 18px + var(--relayFinal)),
         transparent calc(100% + var(--relayFinal))); transition: --relayTope 320ms cubic-bezier(0.3, 0.7, 0.2, 1), --relayFinal 320ms cubic-bezier(0.3, 0.7, 0.2, 1); }
-:is(#albumGrid, #artistGrid, #artistList)[data-velo-tope] { --relayTope: 34px; }
-html:not([data-sinvelo]) :is(#albumGrid, #artistGrid, #artistList) { --relayLargo: 18px; }
-#albumsCuerpo > div:first-child, #artistsCuerpo > div:first-child { position: relative; z-index: 21; }
-:is(#relayVistaOnline, #relayVistaArtistas) span:hover { color: rgb(242, 242, 244); }
-:is(#relayVistaOnline, #relayVistaArtistas) span.on { color: rgb(255, 255, 255); }
-:is(#relayVistaOnline, #relayVistaArtistas) span::before { content: ""; width: 14px; height: 14px; background: currentcolor; mask: var(--i) center/contain no-repeat; }
-:is(#relayVistaOnline, #relayVistaArtistas) span[data-vista="list"] { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='5' width='18' height='2.6' rx='1.3'/><rect x='3' y='10.7' width='18' height='2.6' rx='1.3'/><rect x='3' y='16.4' width='18' height='2.6' rx='1.3'/></svg>"); }
-:is(#relayVistaOnline, #relayVistaArtistas) span[data-vista="covers"] { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='3' width='8' height='8' rx='2.4'/><rect x='13' y='3' width='8' height='8' rx='2.4'/><rect x='3' y='13' width='8' height='8' rx='2.4'/><rect x='13' y='13' width='8' height='8' rx='2.4'/></svg>"); }
+#albumGrid, #artistGrid, #artistList, #trackList { mask-image: linear-gradient(180deg,transparent calc(0px - var(--relayTope)),
+        #000 calc(var(--relayLargo,34px) - var(--relayTope)),#000 calc(100% - 18px + var(--relayFinal)),
+        transparent calc(100% + var(--relayFinal))),
+        linear-gradient(180deg,#000 calc(100% - 18px + var(--relayFinal)),transparent calc(100% + var(--relayFinal))); mask-size: 100% 100%, 8px 100%; mask-position: 0px 0px, right 0px top 0px; mask-repeat: no-repeat; }
+:is(#albumGrid, #artistGrid, #artistList, #trackList)[data-velo-tope] { --relayTope: 34px; }
+html:not([data-sinvelo]) :is(#albumGrid, #artistGrid, #artistList, #trackList) { --relayLargo: 18px; }
+#albumsCuerpo > div:first-child, #artistsCuerpo > div:first-child, div:has(> div > #viewTitle) { position: relative; z-index: 21; }
+:is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada, .sbResultados)[data-velo-tope] { --relayTope: 34px; }
+html:not([data-sinvelo]) :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada, .sbResultados) { --relayLargo: 18px; }
+div:has(> #settingsGrid) > div:first-child:not(#settingsGrid) { position: relative; z-index: 21; }
+div:has(> #settingsGrid) { overflow: visible !important; }
+:is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada)::-webkit-scrollbar { display: none; width: 0px; }
+:is(#relayVistaOnline, #relayVistaArtistas, #relayVistaFicha) span:hover { color: rgb(242, 242, 244); }
+:is(#relayVistaOnline, #relayVistaArtistas, #relayVistaFicha) span.on { color: rgb(255, 255, 255); }
+:is(#relayVistaOnline, #relayVistaArtistas, #relayVistaFicha) span::before { content: ""; width: 14px; height: 14px; background: currentcolor; mask: var(--i) center/contain no-repeat; }
+:is(#relayVistaOnline, #relayVistaArtistas, #relayVistaFicha) span[data-vista="list"] { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='5' width='18' height='2.6' rx='1.3'/><rect x='3' y='10.7' width='18' height='2.6' rx='1.3'/><rect x='3' y='16.4' width='18' height='2.6' rx='1.3'/></svg>"); }
+:is(#relayVistaOnline, #relayVistaArtistas, #relayVistaFicha) span[data-vista="covers"] { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='3' width='8' height='8' rx='2.4'/><rect x='13' y='3' width='8' height='8' rx='2.4'/><rect x='3' y='13' width='8' height='8' rx='2.4'/><rect x='13' y='13' width='8' height='8' rx='2.4'/></svg>"); }
+html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]):hover { background: transparent !important; }
+html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) { z-index: 0; }
+html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]):hover { z-index: 2; }
+html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) .ronlHalo { position: absolute; z-index: 0; left: 8px; right: 8px; top: 8px; aspect-ratio: 1 / 1; border-radius: 14px; pointer-events: none; background: none center center / cover no-repeat; filter: blur(20px) saturate(1.5); opacity: 0.4; transform: scale(0.94); transition: opacity 0.4s, transform 0.5s cubic-bezier(0.34, 1.45, 0.64, 1); display: block !important; }
+html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]):hover .ronlHalo { opacity: 0.95; transform: translateY(7px) scale(1.06); }
+html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) :is(.ronlTapa, .ronlTexto) { z-index: 2; }
+html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) .ronlTexto { position: relative; }
+html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) .ronlBotones { z-index: 3; }
+html[data-caras] #onlineList > [data-disco="1"] .ronlTapa, :is(#relayDetalle, #relayDetalleSeVa).relayRed .relayDetAlbum > div:first-child { background-color: rgb(17, 17, 20) !important; }
+html[data-caras] #onlineList > [data-disco="1"].relaySinTapa :is(.ronlTapa, .ronlHalo), .relayDetAlbum.relaySinTapa > div:first-child { background: var(--sinCaratula) !important; }
+:is(#relayDetalle, #relayDetalleSeVa) .rioMarca { display: inline-block; flex: 0 0 auto; background-size: contain; background-position: center center; background-repeat: no-repeat; }
+:is(#relayDetalle, #relayDetalleSeVa) .relayFuente .rioMarca { opacity: 1; }
+:is(#relayDetalle, #relayDetalleSeVa) .rioMarca[data-servicio="unreleased"] { border-radius: 50%; box-shadow: rgb(246, 128, 251) 0px 0px 0px 1.5px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayRed #relayDetMeta { flex-wrap: wrap; row-gap: 10px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayRed.relayAlb #relayDetMeta { margin-top: 10px; }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones [data-act="online-list-import"] { --dibujo: url("activos/icono-importar-local.svg"); }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones :is([data-act="online-list-share"], [data-act="online-artist-share"]) { --dibujo: url("activos/icono-compartir.svg"); }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones [data-act="online-artist-page"] { --dibujo: url("activos/icono-online.svg"); }
+:is(#relayDetalle, #relayDetalleSeVa) .relayPistaRed { cursor: pointer; }
+:is(#relayDetalle, #relayDetalleSeVa) .relayPistaRed.conTapa { height: 58px; padding-left: 10px; }
+:is(#relayDetalle, #relayDetalleSeVa) .relayPistaRed > .plMini { flex: 0 0 auto; object-fit: cover; border: 0px; }
+:is(#relayDetalle, #relayDetalleSeVa) .relayPistaRed > .plColTit { flex: 1 1 auto; }
+:is(#relayDetalle, #relayDetalleSeVa) .relayPistaRed .relayDetArt { flex: 0 1 auto; max-width: 100%; }
+:is(#relayDetalle, #relayDetalleSeVa) .relayPistaRed:not(.conTapa) > .relayDetArt { max-width: 30%; }
+:is(#relayDetalle, #relayDetalleSeVa) .relayPistaRed > .rioMarca, :is(#relayDetalle, #relayDetalleSeVa).relayRed .relayArtTopFila > .rioMarca { flex: 0 0 auto; opacity: 0.5; transition: opacity 0.16s; }
+:is(#relayDetalle, #relayDetalleSeVa) .relayPistaRed:hover > .rioMarca, :is(#relayDetalle, #relayDetalleSeVa).relayRed .relayArtTopFila:hover > .rioMarca { opacity: 1; }
+:is(#relayDetalle, #relayDetalleSeVa) .relayPistaRed > .relayDetDur { min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+:is(.relayPistaRed, .relayArtTopFila):hover .relayRedBotones { opacity: 1; }
+:is(#relayDetalle, #relayDetalleSeVa).relayRed #relayDetDosCol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 470px), 1fr)); }
+:is(#relayDetalle, #relayDetalleSeVa).relayRed .relayArtTopFila { grid-template-columns: 42px minmax(0px, 1fr) auto auto auto; }
+:is(#relayDetalle, #relayDetalleSeVa).relayRed .relayArtTop { grid-auto-columns: minmax(340px, 1fr); }
+@media (max-width: 1100px) {:is(#relayDetalle, #relayDetalleSeVa).relayRed .relayArtTop { grid-template-columns: minmax(0px, 1fr); }}
+:is(#relayDetalle, #relayDetalleSeVa).relayRed .relayDetAlbum[data-act="online-play"] { transition: transform 0.3s cubic-bezier(0.34, 1.45, 0.64, 1), border-color 0.18s !important; }
+@keyframes relayAbriendo { 
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+html[data-cargando] .relayAbriendo:is(.rioTarjeta, .relayDetAlbum) { animation: 1.1s ease-in-out 0s infinite normal none running relayAbriendo; }
 @keyframes relayPreguntaFondo { 
   0% { opacity: 0; }
 }
@@ -139,11 +250,11 @@ html:not([data-sinvelo]) :is(#albumGrid, #artistGrid, #artistList) { --relayLarg
   0% { opacity: 0; transform: translateY(-6px); }
   100% { opacity: 1; transform: none; }
 }
-#relayDetalle.relayAlb #relayDetBotones .relayDetBoton.redondo { width: round(clamp(56px, 4.6vw, 82px), 2px); height: round(clamp(56px, 4.6vw, 82px), 2px); }
-#relayDetalle.relayAlb #relayDetBotones .relayDetBoton.redondo::before { width: round(clamp(21px, 1.72vw, 31px), 2px) !important; height: round(clamp(21px, 1.72vw, 31px), 2px) !important; }
-#relayDetalle.relayAlb #relayDetBotones { gap: clamp(12px, 1vw, 18px); align-items: center; }
-#relayDetalle.relayAlb #relayDetBotones .relayDetBoton.redondo:not([data-act="detalle-play"]) { width: round(clamp(44px, 3.6vw, 64px), 2px); height: round(clamp(44px, 3.6vw, 64px), 2px); }
-#relayDetalle.relayAlb #relayDetBotones .relayDetBoton.redondo:not([data-act="detalle-play"])::before { width: round(clamp(16px, 1.36vw, 24px), 2px) !important; height: round(clamp(16px, 1.36vw, 24px), 2px) !important; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetBotones .relayDetBoton.redondo { width: round(clamp(56px,calc(4.6 * var(--vw,1vw)),82px),2px); height: round(clamp(56px,calc(4.6 * var(--vw,1vw)),82px),2px); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetBotones .relayDetBoton.redondo::before { width: round(clamp(21px,calc(1.72 * var(--vw,1vw)),31px),2px) !important; height: round(clamp(21px,calc(1.72 * var(--vw,1vw)),31px),2px) !important; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetBotones { gap: clamp(12px,calc(1 * var(--vw,1vw)),18px); align-items: center; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetBotones .relayDetBoton.redondo:not([data-act="detalle-play"]) { width: round(clamp(44px,calc(3.6 * var(--vw,1vw)),64px),2px); height: round(clamp(44px,calc(3.6 * var(--vw,1vw)),64px),2px); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetBotones .relayDetBoton.redondo:not([data-act="detalle-play"])::before { width: round(clamp(16px,calc(1.36 * var(--vw,1vw)),24px),2px) !important; height: round(clamp(16px,calc(1.36 * var(--vw,1vw)),24px),2px) !important; }
 #relayEq .eqGrafica img, #relayEq .eqGrafica svg { position: absolute; inset: 0px; width: 100%; height: 100%; pointer-events: none; }
 @keyframes relayGira { 
   100% { transform: rotate(360deg); }
@@ -173,9 +284,10 @@ html:is([data-np="3"], [data-np="2"]):not([data-zen]) #npColumna > div:nth-child
 html:is([data-np="3"], [data-np="2"]):not([data-zen]) #nowPlayingRoot > div[style*="grid-template-columns"] > div:nth-child(3) > div:nth-child(1) { grid-area: cabeza; position: relative; z-index: 1; padding-top: 22px; }
 html:is([data-np="3"], [data-np="2"]):not([data-zen]) #nowPlayingRoot > div[style*="grid-template-columns"] > div:nth-child(3) > div:nth-child(3) { grid-area: sigue; position: relative; z-index: 1; margin-top: 26px !important; }
 html:is([data-np="3"], [data-np="2"]):not([data-zen]) #nowPlayingRoot > div[style*="grid-template-columns"] > div:nth-child(3) > div:nth-child(3) > span:nth-child(2) { visibility: hidden; }
-html[data-np]:not([data-zen]) :is(#queueList [data-act="jump-queue"], .relayFilaSuelta) { contain-intrinsic-size: auto 56px; grid-template-columns: 18px 44px minmax(0px, 1fr) 38px 14px !important; gap: 11px !important; height: 56px !important; min-height: 56px !important; padding: 0px 8px !important; }
+html[data-np]:not([data-zen]) :is(#queueList [data-act="jump-queue"], .relayFilaSuelta) { contain-intrinsic-size: auto 56px; grid-template-columns: 34px 44px minmax(0px, 1fr) 44px !important; gap: 14px !important; height: 56px !important; min-height: 56px !important; padding: 0px 12px 0px 8px !important; }
 html[data-np]:not([data-zen]) :is(#queueList [data-act="jump-queue"], .relayFilaSuelta)[data-mano=""][data-sugerida=""]:not(.relaySel) { background: none !important; border-color: transparent !important; box-shadow: none !important; }
-html[data-np]:not([data-zen]) :is(#queueList [data-act="jump-queue"], .relayFilaSuelta) > div:nth-child(2) { width: 44px !important; height: 44px !important; border-radius: 10px !important; box-shadow: rgba(0, 0, 0, 0.85) 0px 8px 18px -10px !important; }
+html[data-np]:not([data-zen]) :is(#queueList [data-act="jump-queue"], .relayFilaSuelta) > div:nth-child(2) { width: 44px !important; height: 44px !important; border-radius: 10px !important; }
+html[data-np]:not([data-zen]) :is(#queueList [data-act="jump-queue"], .relayFilaSuelta):not(.relaySel) > div:nth-child(2) { box-shadow: rgba(0, 0, 0, 0.85) 0px 8px 18px -10px !important; }
 html[data-np]:not([data-zen]) :is(#queueList [data-act="jump-queue"], .relayFilaSuelta) > div:nth-child(3) span:last-child:not(.relayVerCola) { font-size: 13.5px !important; }
 html[data-np]:not([data-zen]) :is(#queueList [data-act="jump-queue"], .relayFilaSuelta) > div:nth-child(3) > div:last-child { font-size: 12px !important; margin-top: 2px !important; }
 html:is([data-np="3"], [data-np="2"]):not([data-zen]) #queueList { grid-area: lista; z-index: 1; min-height: 0px; margin-bottom: -32px !important; }
@@ -245,6 +357,31 @@ html:is([data-np="3"], [data-np="2"]):not([data-zen]) #queueList { grid-area: li
   0% { opacity: 0; transform: translateY(12px); }
   100% { opacity: 1; transform: none; }
 }
+:is(#queueList [data-act="jump-queue"]:hover, .relayColaLlevada) .relayColaNum > span:first-child { opacity: 0; }
+@keyframes relayAsaCrece { 
+  0% { scale: 1; }
+  100% { scale: 1.32 1; }
+}
+@keyframes relayAsaVuelve { 
+  0% { scale: 1.32 1; }
+  100% { scale: 1; }
+}
+@property --colaMarca { syntax: "<number>"; inherits: true; initial-value: 0; }
+:is(#queueList [data-act="jump-queue"], .relayFilaSuelta) > div:nth-child(2) { transform: scale(calc(1 - .1 * var(--colaMarca))); transition: box-shadow 0.18s, --colaMarca 0.36s cubic-bezier(0.34, 1.6, 0.5, 1); overflow: visible !important; }
+:is(#queueList [data-act="jump-queue"], .relayFilaSuelta) > div:nth-child(2)::after { content: ""; position: absolute; right: -5px; bottom: -5px; width: 17px; height: 17px; border-radius: 50%; opacity: var(--colaMarca); transform: scale(calc(.3 + .7 * var(--colaMarca))); background: rgb(var(--t0,255,42,58)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.4l2.7 2.7L12 5.6'/%3E%3C/svg%3E") center/12px no-repeat; box-shadow: rgb(22, 12, 16) 0px 0px 0px 2px; }
+html :is(#queueList [data-act="jump-queue"], .relayFilaSuelta).relaySel > div:nth-child(2) { --colaMarca: 1; box-shadow: 0 0 0 2px rgb(var(--t0,255,42,58)),0 6px 16px -8px rgba(0,0,0,.8) !important; }
+:is(.relayColaTramos, .relayFichaTramos) { position: absolute; inset: 0px 0px auto; height: 0px; z-index: -1; pointer-events: none; }
+:is(.relayColaTramos, .relayFichaTramos) > i { position: absolute; box-sizing: border-box; border-radius: 12px; border: 1px solid rgba(var(--t0,255,42,58),.45); background: linear-gradient(100deg,rgba(var(--t0,255,42,58),.2),rgba(var(--t0,255,42,58),.1)); animation: 0.18s ease-out 0s 1 normal none running relayTramoSale; transition: top 0.2s cubic-bezier(0.2, 0.9, 0.3, 1), height 0.2s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.14s; }
+:is(.relayColaTramos, .relayFichaTramos) > i.fuera { opacity: 0; }
+@keyframes relayTramoSale { 
+  0% { opacity: 0; }
+}
+@keyframes relayMazoSale { 
+  0% { transform: scale(0.985); }
+}
+@keyframes relayMazoCanto { 
+  0% { transform: none; }
+}
 @keyframes relayColaVacia { 
   0% { opacity: 0; transform: translateY(6px); }
   100% { opacity: 1; transform: none; }
@@ -300,7 +437,7 @@ div:has(> #outputTrack) > div:first-child { cursor: pointer; transform: translat
 #relayFiltroBoton { display: none; }
 #relayFiltroBoton b { font: inherit; display: inline-block; }
 #relayFiltroBoton svg { flex: 0 0 auto; transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.4); }
-html[data-filtros] :is(#albumSearchScope, #artistSearchScope) { top: calc(100% + 8px); right: 0px; z-index: 40; min-width: 150px; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-8px) scale(0.94); transform-origin: right top; transition: opacity 160ms, transform 240ms cubic-bezier(0.3, 1.25, 0.4, 1), visibility linear 240ms; position: absolute !important; flex-direction: column !important; align-items: stretch !important; height: auto !important; gap: 2px !important; box-shadow: rgba(0, 0, 0, 0.95) 0px 26px 50px -18px, rgba(255, 255, 255, 0.04) 0px 0px 0px 1px, rgba(255, 255, 255, 0.14) 0px 1px 0px inset !important; }
+html[data-filtros] :is(#albumSearchScope, #artistSearchScope) { top: calc(100% + 8px); right: 0px; z-index: 40; min-width: 150px; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-8px) scale(0.94); transform-origin: right top; transition: opacity 160ms, transform 240ms cubic-bezier(0.3, 1.25, 0.4, 1), visibility linear 240ms; position: absolute !important; flex-direction: column !important; align-items: stretch !important; height: auto !important; gap: 2px !important; background: rgba(15, 15, 16, 0.62) !important; box-shadow: rgba(0, 0, 0, 0.95) 0px 26px 50px -18px, rgba(255, 255, 255, 0.04) 0px 0px 0px 1px, rgba(255, 255, 255, 0.14) 0px 1px 0px inset !important; }
 html[data-filtros][data-filtros-abierto] :is(#albumSearchScope, #artistSearchScope) { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity 160ms, transform 300ms cubic-bezier(0.3, 1.25, 0.4, 1), visibility; }
 html[data-filtros] :is(#albumSearchScope, #artistSearchScope) > [data-act="set-search-field"] { justify-content: flex-start; opacity: 0; transform: translateY(-4px); height: 32px !important; padding: 0px 14px 0px 12px !important; transition: color 240ms, scale 90ms, opacity 160ms, transform 220ms cubic-bezier(0.3, 1.3, 0.4, 1) !important; }
 html[data-filtros][data-filtros-abierto] :is(#albumSearchScope, #artistSearchScope) > [data-act="set-search-field"] { opacity: 1; transform: none; }
@@ -313,7 +450,8 @@ html[data-filtros-abierto] :is(#albumSearchScope, #artistSearchScope) > [data-ac
   0% { opacity: 0.25; transform: translateY(8px); }
   100% { opacity: 1; transform: none; }
 }
-#searchField, #albumSearchField, #artistSearchField, #onlineSearchField { cursor: text; transition: border-color 200ms, box-shadow 240ms, background 200ms !important; }
+#searchField, #albumSearchField, #artistSearchField, #onlineSearchField { cursor: text; transition: border-color 200ms, box-shadow 240ms, background 200ms !important; background: rgba(255, 255, 255, 0.05) !important; border-color: rgba(255, 255, 255, 0.1) !important; box-shadow: none !important; }
+#searchField > div:first-child, #albumSearchField > div:first-child, #artistSearchField > div:first-child, #onlineSearchField > div:first-child { background: rgba(238, 238, 244, 0.55); mask: url("activos/icono-pl-lupa.svg") center center / contain no-repeat; transition: background 200ms; width: 14px !important; height: 14px !important; border: 0px !important; border-radius: 0px !important; }
 #searchField:hover, #albumSearchField:hover, #artistSearchField:hover, #onlineSearchField:hover { border-color: rgba(255, 255, 255, 0.24) !important; }
 @keyframes relayMenuBaja { 
   0% { clip-path: inset(0px 0px 100%); }
@@ -366,7 +504,8 @@ html[data-sonando] :is(#artistGrid, #artistList) .relayArtSuena .relayArtPlay::b
 #albumGrid { padding: 22px 80px 96px 40px !important; margin-left: -32px !important; }
 #albumGrid { --relaySube: 30px; mask-image: linear-gradient(180deg,transparent calc(30px - var(--relayTope)),
         #000 calc(30px + var(--relayLargo,34px) - var(--relayTope)),#000 calc(100% - 18px + var(--relayFinal)),
-        transparent calc(100% + var(--relayFinal))); margin-top: -30px !important; padding-top: 52px !important; }
+        transparent calc(100% + var(--relayFinal))),
+        linear-gradient(180deg,#000 calc(100% - 18px + var(--relayFinal)),transparent calc(100% + var(--relayFinal))); mask-size: 100% 100%, 8px 100%; mask-position: 0px 0px, right 0px top 0px; mask-repeat: no-repeat; margin-top: -30px !important; padding-top: 52px !important; }
 #albumGrid[data-velo-tope] { --relayTope: 64px; }
 #albumsCuerpo div:has(> #albumSearchScope) { margin-right: 88px; }
 #albumGrid [data-act="open-album"], #artistGrid [data-act="open-artist"] { content-visibility: auto; contain-intrinsic-size: auto 320px; overflow-clip-margin: 90px; }
@@ -409,6 +548,9 @@ html[data-sonando] :is(#artistGrid, #artistList) .relayArtSuena .relayArtPlay::b
   100% { opacity: 0; box-shadow: rgba(255, 255, 255, 0) 0px 0px 0px 14px inset; }
 }
 #albumGrid .relayAlbPlay, #albumGrid .relayAlbMas { position: absolute; z-index: 4; bottom: 10px; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; opacity: 0; transform: translateY(6px) scale(0.9); transition: opacity 0.2s, transform 0.3s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.16s, box-shadow 0.2s, translate 180ms cubic-bezier(0.2, 0.9, 0.3, 1.4), scale 90ms !important; }
+#albumGrid .relayAlbMas { visibility: hidden; }
+#albumGrid .relayAlbMas:not(.relayAlbPlay) { transition: opacity 0.2s, transform 0.3s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.16s, box-shadow 0.2s, translate 180ms cubic-bezier(0.2, 0.9, 0.3, 1.4), scale 90ms, visibility 0.2s !important; }
+#albumGrid .relayAlb:hover .relayAlbMas:not(.relayAlbPlay) { visibility: visible; transition: opacity 0.2s, transform 0.3s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.16s, box-shadow 0.2s, translate 180ms cubic-bezier(0.2, 0.9, 0.3, 1.4), scale 90ms, visibility !important; }
 #albumGrid .relayAlbPlay { left: 10px; width: 38px; height: 38px; background: linear-gradient(100deg,rgb(var(--t0,255,42,58)),rgb(var(--t1,196,18,32))); box-shadow: 0 8px 22px -8px rgba(var(--t0,255,42,58),1),inset 0 1px 0 rgba(255,255,255,.3); }
 #albumGrid .relayAlbPlay::before { width: 15px !important; height: 15px !important; margin: 0px 0px 0px 0.6px !important; }
 #albumGrid .relayAlbMas { right: 10px; width: 38px; height: 38px; color: rgb(255, 255, 255); background: rgba(20, 18, 24, 0.55); backdrop-filter: blur(12px); box-shadow: rgba(255, 255, 255, 0.12) 0px 0px 0px 1px inset; }
@@ -425,28 +567,30 @@ html[data-sonando] :is(#artistGrid, #artistList) .relayArtSuena .relayArtPlay::b
 #albumGrid .relayAlb:hover .relayAlbPin:hover { transform: scale(1.15); }
 #albumGrid .relayAlbPin:active { scale: 0.86; }
 #artistList [data-act="open-artist"]:active:not(:has(.relayArtPlay:active, .relayArtPin:active)) { transform: scale(0.985); }
-#relayDetalle { position: fixed; inset: 0px; z-index: 30; display: flex; flex-direction: column; background: none; font-family: Inter, system-ui, sans-serif; color: rgb(247, 247, 248); animation: 0.34s cubic-bezier(0.22, 0.61, 0.36, 1) 0s 1 normal none running relayDetEntra; }
-html[data-detalle] #albumsCuerpo, html[data-detalle] #artistsCuerpo { visibility: hidden; }
+:is(#relayDetalle, #relayDetalleSeVa) { position: fixed; inset: 0px; z-index: 30; display: flex; flex-direction: column; background: none; font-family: Inter, system-ui, sans-serif; color: rgb(247, 247, 248); animation: 0.34s cubic-bezier(0.22, 0.61, 0.36, 1) 0s 1 normal none running relayDetEntra; }
+html[data-detalle] :is(#albumsCuerpo, #artistsCuerpo, #playlistsCuerpo, #onlineCuerpo) { visibility: hidden; opacity: 0; transition: opacity 0.2s, visibility linear 0.2s; }
+:is(#albumsCuerpo, #artistsCuerpo, #playlistsCuerpo, #onlineCuerpo) { transition: opacity 0.28s; }
+.relayPorEntrar { opacity: 0; }
 @keyframes relayDetEntra { 
   0% { opacity: 0; transform: translateY(14px); }
   100% { opacity: 1; transform: translateY(0px); }
 }
-#relayDetalle::before { content: ""; position: absolute; left: -260px; top: -300px; width: 900px; height: 900px; pointer-events: none; display: none; background: radial-gradient(circle at center,rgba(var(--t1,196,18,32),.42),rgba(var(--t1,196,18,32),0) 68%); filter: blur(60px); }
+:is(#relayDetalle, #relayDetalleSeVa)::before { content: ""; position: absolute; left: -260px; top: -300px; width: 900px; height: 900px; pointer-events: none; display: none; background: radial-gradient(circle at center,rgba(var(--t1,196,18,32),.42),rgba(var(--t1,196,18,32),0) 68%); filter: blur(60px); }
 #relayDetCab { position: relative; flex: 0 0 auto; display: flex; align-items: flex-end; gap: 24px; padding: 24px 32px 22px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); background: rgba(6, 6, 7, 0.42); backdrop-filter: blur(28px) saturate(150%); }
 #relayDetArte { flex: 0 0 auto; width: 172px; height: 172px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 30px 60px -24px rgba(var(--t5,30,0,6),.95),
                  inset 0 1px 0 rgba(255,255,255,.16); background-size: cover !important; background-position: center center !important; }
 #relayDetInfo { flex: 1 1 0%; min-width: 0px; display: flex; flex-direction: column; gap: 9px; }
 #relayDetTipo { font: 700 9.5px / 1 Inter, sans-serif; letter-spacing: 0.22em; color: rgb(var(--t4,255,143,152)); }
 #relayDetTitulo { margin: 0px; font: 800 34px / 1.08 Inter, sans-serif; letter-spacing: -0.03em; color: rgb(252, 252, 253); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-#relayDetSub { font: 500 13.5px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.66); }
+#relayDetSub { font: 500 13.5px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.66); --raya: max(1px,round(down,.1em,1px)); }
 #relayDetSub [data-nombre] { cursor: pointer; border-radius: 4px; transition: color 120ms ease-out; }
-#relayDetSub [data-nombre]:hover { color: rgb(var(--t4,255,143,152)); text-decoration: underline; text-underline-offset: 3px; }
-#relayDetSub .relayDetSubEdita { display: inline-block; vertical-align: -0.12em; width: 1em; height: 1em; margin-left: 0.5em; cursor: pointer; background-color: currentcolor; mask: url("activos/icono-letra-editar.svg") center center / contain no-repeat; opacity: 0; transform: translateX(-4px) scale(0.85); transition: opacity 160ms, transform 200ms cubic-bezier(0.2, 0.9, 0.3, 1.3), color 120ms; }
+#relayDetSub [data-nombre]:hover { color: rgb(var(--t4,255,143,152)); text-decoration-line: underline; text-decoration-style: initial; text-decoration-color: initial; text-underline-offset: 3px; text-decoration-thickness: var(--raya); }
+#relayDetSub .relayDetSubEdita { --lapiz: calc(round(1cap,1px) + 3px + var(--raya)); display: inline-block; vertical-align: baseline; box-sizing: content-box; width: var(--lapiz); height: var(--lapiz); padding-left: 0.45em; margin-right: calc(-1 * var(--lapiz) - .45em); margin-bottom: calc(-3px - var(--raya)); cursor: pointer; background-color: currentcolor; mask: url("activos/icono-letra-editar.svg") center center / contain no-repeat content-box; opacity: 0; transform: translateX(-4px) scale(0.85); transition: opacity 160ms, transform 200ms cubic-bezier(0.2, 0.9, 0.3, 1.3), color 120ms; }
 #relayDetSub:hover .relayDetSubEdita { opacity: 0.75; transform: none; }
 #relayDetSub .relayDetSubEdita:hover { opacity: 1; color: rgb(var(--t4,255,143,152)); }
 #relayDetMeta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 500 10.5px / 1 Inter, sans-serif; letter-spacing: 0.12em; color: rgba(238, 238, 244, 0.46); }
 #relayDetMeta i { font-style: normal; opacity: 0.45; }
-#relayDetAno { padding: 2px 5px; margin: -2px -1px; border-radius: 5px; cursor: text; outline: none; transition: background 140ms ease-out, color 140ms ease-out; }
+#relayDetAno { padding: 2px 5px; margin: -2px -5px; border-radius: 5px; cursor: text; outline: none; transition: background 140ms ease-out, color 140ms ease-out; }
 #relayDetAno:hover { background: rgba(255, 255, 255, 0.08); color: rgba(238, 238, 244, 0.78); }
 #relayDetAno:focus { background: rgba(255, 255, 255, 0.12); color: rgb(242, 242, 244); box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),.45); }
 #relayDetBotones { display: flex; gap: 9px; margin-top: 5px; flex-wrap: wrap; }
@@ -499,22 +643,55 @@ html:not([data-sonando]) .relayDetAlbEq > i { animation-play-state: paused; }
 #relayDetArte.cambiable:hover { filter: brightness(1.12); }
 .relayDetPista.ordenable { cursor: grab; }
 .relayDetPista.ordenable:active { cursor: grabbing; }
-.relayDetAsa { flex: 0 0 auto; width: 12px; height: 14px; display: flex; flex-direction: column; justify-content: space-between; padding: 2px 0px; box-sizing: border-box; opacity: 0; transition: opacity 0.16s; }
+.relayDetAsa { flex: 0 0 auto; width: 14px; height: 11px; margin-right: -2px; background-color: rgba(238, 238, 244, 0.7); mask: url("activos/icono-asa.svg") center center / 14px 11px no-repeat; opacity: 0; transition: opacity 0.16s, scale 240ms cubic-bezier(0.3, 1.6, 0.5, 1); }
 .relayDetPista:hover .relayDetAsa { opacity: 0.5; }
-.relayDetAsa i { display: block; height: 1.5px; border-radius: 1px; background: rgba(238, 238, 244, 0.7); }
+.relayDetPista.ordenable:active .relayDetAsa, .relayDetPista.levantada .relayDetAsa { opacity: 0.9; scale: 1.32 1; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt { --heroAuto: clamp(340px,calc(44 * var(--vw,1vw)),76vh); --heroMano: var(--heroAuto); --heroAlto: max(var(--heroMano),var(--heroMin,0px)); timeline-scope: --relayArtSube; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetCab { position: relative; z-index: 0; isolation: isolate; box-sizing: border-box; height: var(--heroAlto); margin: -20px -32px 10px; padding: 0px 44px 26px; display: flex; align-items: flex-end; justify-content: center; gap: 0px; background: none; backdrop-filter: none; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; overflow: hidden; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetCuerpo { position: relative; z-index: 1; scroll-timeline: --relayArtSube; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt[data-foto] #relayArtFondo { opacity: 1; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt[data-nitida] #relayArtFondo { mask-image: none; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt[data-alargada] #relayArtFondo { height: calc(var(--heroAlto) * 1.3); }
+#relayArtFondo > img.relayArtPrevia { position: absolute; inset: 0px; width: 100%; height: 100%; display: block; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt[data-nitida] #relayArtFondo::before { content: ""; position: absolute; left: 0px; right: 0px; top: calc(100% - 1px); height: min(70vh, 560px); pointer-events: none; background: linear-gradient(180deg,
+        rgb(var(--artSuelo)) 0%,
+        rgba(var(--artSuelo),.86) 16%,
+        rgba(var(--artSuelo),.62) 34%,
+        rgba(var(--artSuelo),.36) 54%,
+        rgba(var(--artSuelo),.15) 74%,
+        rgba(var(--artSuelo),.04) 90%,
+        rgba(var(--artSuelo),0) 100%); }
 @keyframes relayArtSube { 
   0% { transform: translateY(0px); }
   100% { transform: translateY(-1000px); }
 }
-#relayDetalle #relayDetBotones [data-act="detalle-favorito"] { --dibujo: url("activos/estrella-favorito-borde.svg"); }
-#relayDetalle #relayDetBotones [data-act="detalle-favorito"].favorito { --dibujo: url("activos/estrella-favorito.svg"); border-color: rgba(var(--t0,255,42,58),.6); }
-#relayDetalle #relayDetBotones [data-act="detalle-favorito"]::before { transition: transform 0.35s cubic-bezier(0.34, 1.45, 0.64, 1); }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetArte { position: absolute; inset: 0px; z-index: -2; width: auto; height: auto; border: 0px; box-shadow: none; border-radius: 0px !important; background: none !important; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetCab::after { content: ""; position: absolute; inset: 0px; z-index: -1; pointer-events: none; background: radial-gradient(48% 46% at 50% 78%, rgba(8, 5, 7, 0.5), rgba(8, 5, 7, 0.22) 55%, rgba(8, 5, 7, 0) 100%); mask-image: linear-gradient(rgb(0, 0, 0) 62%, rgba(0, 0, 0, 0.5) 82%, transparent 100%); mask-repeat: no-repeat; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetInfo { position: relative; z-index: 1; flex: 0 1 auto; align-items: center; text-align: center; gap: 10px; max-width: min(900px, 100%); }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetTipo { display: none; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetTitulo { font: 800 clamp(40px,calc(5 * var(--vw,1vw)),78px)/1.04 Inter,sans-serif; letter-spacing: -0.04em; padding-bottom: 0.08em; text-shadow: none; filter: drop-shadow(rgba(0, 0, 0, 0.45) 0px 2px 30px); }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetMeta { justify-content: center; color: rgba(255, 255, 255, 0.72); text-shadow: rgba(0, 0, 0, 0.5) 0px 1px 12px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetBotones { justify-content: center; align-items: center; margin-top: 8px; gap: 14px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetBotones .relayDetBoton.redondo { width: 42px; height: 42px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetBotones .relayDetBoton.redondo::before { width: 16px !important; height: 16px !important; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetBotones .relayDetBoton.redondo[data-act="detalle-play"] { width: 54px; height: 54px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetBotones .relayDetBoton.redondo[data-act="detalle-play"]::before { width: 20px !important; height: 20px !important; }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones [data-act="detalle-favorito"] { --dibujo: url("activos/estrella-favorito-borde.svg"); }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones [data-act="detalle-favorito"].favorito { --dibujo: url("activos/estrella-favorito.svg"); border-color: rgba(var(--t0,255,42,58),.6); }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones [data-act="detalle-favorito"]::before { transition: transform 0.35s cubic-bezier(0.34, 1.45, 0.64, 1); }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones [data-act="detalle-favorito"].salta::before { animation: 520ms cubic-bezier(0.2, 1.5, 0.3, 1) 0s 1 normal none running relayFavSalta; }
 @keyframes relayFavSalta { 
   0% { transform: scale(1) rotate(0deg); }
   35% { transform: scale(1.35) rotate(-14deg); }
   70% { transform: scale(0.92) rotate(6deg); }
   100% { transform: scale(1) rotate(0deg); }
 }
+:is(#relayDetalle, #relayDetalleSeVa).relayArt #relayDetBotones [data-act="detalle-play"]::before { margin-left: 0px; }
+:is(#relayDetalle, #relayDetalleSeVa):is(.relayArt, .relayLista) #relayDetCuerpo { mask-image: linear-gradient(180deg,transparent calc(0px - var(--relayTope)),
+        #000 calc(var(--relayLargo,34px) - var(--relayTope)),#000 calc(100% - 18px + var(--relayFinal)),
+        transparent calc(100% + var(--relayFinal))); transition: --relayTope 320ms cubic-bezier(0.3, 0.7, 0.2, 1), --relayFinal 320ms cubic-bezier(0.3, 0.7, 0.2, 1); }
+:is(#relayDetalle, #relayDetalleSeVa):is(.relayArt, .relayLista) #relayDetCuerpo[data-velo-tope] { --relayTope: 34px; }
+html:not([data-sinvelo]) :is(#relayDetalle, #relayDetalleSeVa):is(.relayArt, .relayLista) #relayDetCuerpo { --relayLargo: 0px; }
 #relayDetAlbumes, #relayDetSingles, #relayDetApariciones, #relayDetMasDe { padding-right: 44px; grid-template-columns: repeat(auto-fill, minmax(164px, 1fr)) !important; gap: 34px !important; }
 .relayDetAlbum { position: relative; background: none !important; border-color: transparent !important; box-shadow: none !important; transition: transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1) !important; }
 .relayDetAlbum::before{
@@ -559,24 +736,25 @@ html:not([data-sonando]) .relayDetAlbEq > i { animation-play-state: paused; }
                  0 0 38px -10px rgba(var(--estAcento,var(--t0,255,42,58)),.8),
                  inset 0 0 26px rgba(0,0,0,.55); }
 .relayDetAlbCaja:hover > .relayDetAlbum::after { opacity: 1; scale: 1.05; }
-#relayDetalle.relayAlb { --albAcento: var(--t0,255,42,58); --albAlto: calc(var(--tope,0px) + clamp(330px,30vw,540px)); --albLado: clamp(36px,4.4vw,92px); display: flex; flex-direction: column; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb { --albAcento: var(--t0,255,42,58); --albAuto: clamp(330px,calc(30 * var(--vw,1vw)),540px); --albHero: var(--albAuto); --albAlto: max(calc(var(--tope,0px) + var(--albHero)),var(--albMin,0px)); --albLado: clamp(36px,calc(4.4 * var(--vw,1vw)),92px); display: flex; flex-direction: column; }
 #relayAlbFondo { position: absolute; left: 0px; right: 0px; top: 0px; z-index: 0; pointer-events: none; height: calc(var(--albAlto) + 120px); overflow: hidden; mask-image: linear-gradient(rgb(0, 0, 0) 55%, rgba(0, 0, 0, 0.6) 75%, transparent); will-change: transform; }
-#relayAlbFondo::before { content: ""; position: absolute; inset: -140px; background: var(--albTapa,none) center/cover no-repeat; filter: blur(80px) saturate(160%); opacity: 0.55; }
+#relayAlbFondo::before { content: ""; position: absolute; inset: -140px; background: var(--albEncuadre,var(--albTapa,none) center/cover no-repeat); filter: blur(80px) saturate(160%); opacity: 0.55; }
 #relayAlbFondo::after { content: ""; position: absolute; inset: 0px; background: linear-gradient(rgba(8, 5, 7, 0.45), rgba(8, 5, 7, 0.12) 30%, rgba(8, 5, 7, 0.18) 60%, rgba(8, 5, 7, 0.7)); }
-#relayDetalle.relayAlb::after { content: ""; position: absolute; inset: auto 0px 0px; z-index: -1; height: 46%; pointer-events: none; background: linear-gradient(to top,
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb::after { content: ""; position: absolute; inset: auto 0px 0px; z-index: -1; height: 46%; pointer-events: none; background: linear-gradient(to top,
         rgba(var(--albAcento),.13),rgba(var(--albAcento),0) 100%); }
-#relayDetalle.relayAlb #relayDetCab { position: relative; z-index: 0; box-sizing: border-box; height: var(--albAlto); margin: calc(-26px - var(--tope,0px)) calc(-1 * var(--albLado)) 18px; padding: calc(var(--tope,0px) + 44px) var(--albLado) clamp(30px,2.6vw,52px); display: flex; flex-direction: row; align-items: flex-end; justify-content: flex-start; gap: clamp(56px, 5vw, 104px); background: none; backdrop-filter: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; overflow: visible; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetCab { position: relative; z-index: 0; box-sizing: border-box; height: var(--albAlto); margin: calc(-26px - var(--tope,0px)) calc(-1 * var(--albLado)) 18px; padding: calc(var(--tope,0px) + 44px) var(--albLado) clamp(30px,calc(2.6 * var(--vw,1vw)),52px); display: flex; flex-flow: wrap; align-items: flex-end; place-content: flex-end flex-start; gap: clamp(56px,calc(5 * var(--vw,1vw)),104px); background: none; backdrop-filter: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; overflow: visible; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetVolver { top: calc(20px + var(--tope,0px)); right: 22px; z-index: 8; }
 @keyframes relayNpVaga { 
   0% { transform: translate3d(-3px, -2px, 0px) scale(1); }
   35% { transform: translate3d(3px, -4px, 0px) scale(1.05); }
   70% { transform: translate3d(4px, 3px, 0px) scale(1.01); }
   100% { transform: translate3d(-3px, -2px, 0px) scale(1); }
 }
-#relayDetalle.relayAlb .relayAlbEscena { position: relative; flex: 0 0 auto; height: 100%; width: auto; max-width: none; aspect-ratio: 1 / 1; margin: 0px; }
-#relayDetalle.relayAlb #relayDetArte { position: relative; z-index: 3; width: 100%; height: 100%; border-radius: 24px; box-shadow: rgba(0, 0, 0, 0.96) 0px 44px 72px -34px, rgba(255, 255, 255, 0.18) 0px 1px 0px inset; }
-#relayDetalle.relayAlb .relayAlbAura { position: absolute; inset: -14px; z-index: 1; border-radius: 28px; pointer-events: none; background-size: cover; background-position: center center; filter: blur(22px) saturate(220%); opacity: 0.88; will-change: transform, opacity; }
-#relayDetalle.relayAlb .relayAlbAura.uno { animation: 19s ease-in-out 0s infinite normal none running relayAlbVagaUno; }
-#relayDetalle.relayAlb .relayAlbAura.dos { inset: -30px; border-radius: 40px; opacity: 0.52; filter: blur(40px) saturate(270%); animation: 27s ease-in-out 0s infinite normal none running relayAlbVagaDos; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayAlbEscena { position: relative; flex: 0 0 auto; align-self: center; height: 100%; width: auto; max-width: none; aspect-ratio: 1 / 1; margin: 0px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetArte { position: relative; z-index: 3; width: 100%; height: 100%; border-radius: 24px; box-shadow: rgba(0, 0, 0, 0.96) 0px 44px 72px -34px, rgba(255, 255, 255, 0.18) 0px 1px 0px inset; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayAlbAura { position: absolute; inset: -14px; z-index: 1; border-radius: 28px; pointer-events: none; background-size: cover; background-position: center center; filter: blur(22px) saturate(220%); opacity: 0.88; will-change: transform, opacity; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayAlbAura.uno { animation: 19s ease-in-out 0s infinite normal none running relayAlbVagaUno; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayAlbAura.dos { inset: -30px; border-radius: 40px; opacity: 0.52; filter: blur(40px) saturate(270%); animation: 27s ease-in-out 0s infinite normal none running relayAlbVagaDos; }
 @keyframes relayAlbVagaUno { 
   0% { transform: translate3d(-4px, -3px, 0px) scale(1); opacity: 0.74; }
   35% { transform: translate3d(4px, -5px, 0px) scale(1.07); opacity: 0.98; }
@@ -589,23 +767,23 @@ html:not([data-sonando]) .relayDetAlbEq > i { animation-play-state: paused; }
   75% { transform: translate3d(2px, -5px, 0px) scale(1.07) rotate(0.8deg); opacity: 0.46; }
   100% { transform: translate3d(3px, 4px, 0px) scale(1.03) rotate(1.4deg); opacity: 0.5; }
 }
-#relayDetalle.relayAlb .relayAlbEscena::before, #relayDetalle.relayAlb .relayAlbEscena::after { content: ""; position: absolute; z-index: 1; pointer-events: none; mix-blend-mode: screen; will-change: transform, opacity; }
-#relayDetalle.relayAlb .relayAlbEscena::before { inset: -5px; border-radius: 24px; box-shadow: 0 0 0 1.5px rgba(var(--albAcento),.5),
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayAlbEscena::before, :is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayAlbEscena::after { content: ""; position: absolute; z-index: 1; pointer-events: none; mix-blend-mode: screen; will-change: transform, opacity; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayAlbEscena::before { inset: -5px; border-radius: 24px; box-shadow: 0 0 0 1.5px rgba(var(--albAcento),.5),
                  0 0 18px 2px rgba(var(--albAcento),.55); filter: blur(4px); animation: 11s ease-in-out 0s infinite normal none running relayAlbFilo; }
-#relayDetalle.relayAlb .relayAlbEscena::after { inset: -14px; border-radius: 30px; box-shadow: 0 0 34px 6px rgba(var(--albAcento),.4); animation: 17s ease-in-out 0s infinite reverse none running relayAlbFilo; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayAlbEscena::after { inset: -14px; border-radius: 30px; box-shadow: 0 0 34px 6px rgba(var(--albAcento),.4); animation: 17s ease-in-out 0s infinite reverse none running relayAlbFilo; }
 @keyframes relayAlbFilo { 
   0%, 100% { opacity: 0.38; transform: scale(1); }
   50% { opacity: 0.95; transform: scale(1.02); }
 }
-#relayDetalle.relayAlb .relayAlbLustre { position: absolute; inset: -16px; z-index: 1; border-radius: 30px; overflow: hidden; pointer-events: none; mix-blend-mode: screen; }
-#relayDetalle.relayAlb .relayAlbLustre::before { content: ""; position: absolute; top: -30%; bottom: -30%; left: -40%; width: 34%; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0)); filter: blur(14px); transform: rotate(16deg) translate3d(0px, 0px, 0px); animation: 13s ease-in-out 0s infinite normal none running relayAlbLustre; will-change: transform, opacity; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayAlbLustre { position: absolute; inset: -16px; z-index: 1; border-radius: 30px; overflow: hidden; pointer-events: none; mix-blend-mode: screen; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayAlbLustre::before { content: ""; position: absolute; top: -30%; bottom: -30%; left: -40%; width: 34%; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0)); filter: blur(14px); transform: rotate(16deg) translate3d(0px, 0px, 0px); animation: 13s ease-in-out 0s infinite normal none running relayAlbLustre; will-change: transform, opacity; }
 @keyframes relayAlbLustre { 
   0% { transform: rotate(16deg) translate3d(0px, 0px, 0px); opacity: 0; }
   8% { opacity: 0.85; }
   40% { opacity: 0.85; }
   52%, 100% { transform: rotate(16deg) translate3d(560px, 0px, 0px); opacity: 0; }
 }
-#relayDetalle.relayAlb .relayAlbDisco{
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayAlbDisco{
       position:absolute;z-index:2;
       right:-11%;top:50%;
       width:88%;aspect-ratio:1/1;height:auto;
@@ -643,43 +821,139 @@ html:not([data-sonando]) .relayDetAlbEq > i { animation-play-state: paused; }
       animation-play-state:paused;
       will-change:transform;
     }
-#relayDetalle.relayAlb .relayAlbEtiqueta { position: absolute; left: 50%; top: 50%; width: 35%; aspect-ratio: 1 / 1; height: auto; margin: 0px; translate: -50% -50%; border-radius: 50%; background-size: cover; background-position: center center; box-shadow: rgba(255, 255, 255, 0.12) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 0px 24px; }
-#relayDetalle.relayAlb .relayAlbEtiqueta::after { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0px 0px -6.5px; border-radius: 50%; background: rgb(5, 5, 6); box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset; }
+html[data-sonando] :is(#relayDetalle, #relayDetalleSeVa).relayAlb.sonando .relayAlbDisco { translate: 0px -50%; box-shadow: 0 30px 56px -26px rgba(0,0,0,.95),
+                 0 0 54px -12px rgba(var(--albAcento),.6),
+                 inset 0 0 26px rgba(0,0,0,.25); animation-play-state: running; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayAlbEtiqueta { position: absolute; left: 50%; top: 50%; width: 35%; aspect-ratio: 1 / 1; height: auto; margin: 0px; translate: -50% -50%; border-radius: 50%; background-size: cover; background-position: center center; box-shadow: rgba(255, 255, 255, 0.12) 0px 0px 0px 1px, rgba(0, 0, 0, 0.65) 0px 0px 24px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayAlbEtiqueta::after { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0px 0px -6.5px; border-radius: 50%; background: rgb(5, 5, 6); box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 0px 1px inset; }
 @keyframes relayAlbGira { 
   100% { transform: rotate(360deg); }
 }
-#relayDetalle.relayAlb .relayAlbSombra { position: absolute; z-index: 0; left: 5%; right: 5%; bottom: -32px; height: 54px; pointer-events: none; background: radial-gradient(50% 50%, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0) 72%); filter: blur(12px); }
-#relayDetalle.relayAlb #relayDetInfo { flex: 1 1 0%; min-width: 0px; gap: 12px; align-items: flex-start; text-align: left; padding-bottom: 2px; }
-#relayDetalle.relayAlb #relayDetBotones { justify-content: flex-start; }
-#relayDetalle.relayAlb #relayDetTitulo { font-size: clamp(40px, 4.4vw, 104px); line-height: 1; letter-spacing: -0.035em; -webkit-line-clamp: 2; padding-bottom: 0.08em; text-shadow: none; filter: drop-shadow(rgba(0, 0, 0, 0.35) 0px 6px 40px); }
-#relayDetalle.relayAlb #relayDetSub { font-size: clamp(15px, 1.25vw, 27px); }
-#relayDetalle.relayAlb #relayDetTipo { font-size: clamp(10px, 0.7vw, 15px); }
-#relayDetalle.relayAlb #relayDetBotones { gap: 12px; margin-top: 8px; }
-#relayDetalle.relayAlb .relayDetBoton { display: inline-flex; align-items: center; justify-content: center; height: clamp(46px, 2.85vw, 70px); padding: 0px clamp(19px, 1.48vw, 33px); border-radius: 999px; font: 700 clamp(12.5px, 0.85vw, 18px) / 1 Inter, sans-serif; }
-#relayDetalle.relayAlb .relayDetBoton.principal { gap: 0.75em; padding: 0px clamp(24px, 1.85vw, 40px) 0px clamp(20px, 1.57vw, 35px); font-size: clamp(13.5px, 0.97vw, 20px); box-shadow: 0 20px 42px -18px rgba(var(--t0,255,42,58),.95),
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayAlbSombra { position: absolute; z-index: 0; left: 5%; right: 5%; bottom: -32px; height: 54px; pointer-events: none; background: radial-gradient(50% 50%, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0) 72%); filter: blur(12px); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb:is(.relayAlbAMano, .tituloAbarca):not(.relayAlbClasico) .relayAlbEscena { max-height: calc(var(--albAuto) - 44px - clamp(30px,calc(2.6 * var(--vw,1vw)),52px)); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbAMano:not(.relayAlbClasico) #relayDetTitulo { font-size: calc(clamp(40px,calc(4.4 * var(--vw,1vw)),104px) * var(--albK,1)); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbAMano:not(.relayAlbClasico) .relayTituloFoto { --tfAlto: calc(clamp(80px,calc(8.4 * var(--vw,1vw)),200px) * var(--albK,1)); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetInfo { flex: 1 1 0%; min-width: 0px; gap: 12px; align-items: flex-start; text-align: left; padding-bottom: 2px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetBotones { justify-content: flex-start; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetTitulo { font-size: clamp(40px,calc(4.4 * var(--vw,1vw)),104px); line-height: 1; letter-spacing: -0.035em; -webkit-line-clamp: 2; padding-bottom: 0.08em; text-shadow: none; filter: drop-shadow(rgba(0, 0, 0, 0.35) 0px 6px 40px); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetSub { font-size: clamp(15px,calc(1.25 * var(--vw,1vw)),27px); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetTipo { font-size: clamp(10px,calc(.7 * var(--vw,1vw)),15px); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetBotones { gap: 12px; margin-top: 8px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayDetBoton { display: inline-flex; align-items: center; justify-content: center; height: clamp(46px,calc(2.85 * var(--vw,1vw)),70px); padding: 0 clamp(19px,calc(1.48 * var(--vw,1vw)),33px); border-radius: 999px; font: 700 clamp(12.5px,calc(.85 * var(--vw,1vw)),18px)/1 Inter,sans-serif; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayDetBoton.principal { gap: 0.75em; padding: 0 clamp(24px,calc(1.85 * var(--vw,1vw)),40px) 0 clamp(20px,calc(1.57 * var(--vw,1vw)),35px); font-size: clamp(13.5px,calc(.97 * var(--vw,1vw)),20px); box-shadow: 0 20px 42px -18px rgba(var(--t0,255,42,58),.95),
                  inset 0 1px 0 rgba(255,255,255,.3); }
-#relayDetalle.relayAlb .relayDetBoton.principal::before { content: ""; flex: 0 0 auto; width: 0px; height: 0px; border-top: 0.52em solid transparent; border-bottom: 0.52em solid transparent; border-left: 0.86em solid; }
-#relayDetalle #relayDetBotones .relayDetBoton.redondo { width: 44px; height: 44px; padding: 0px; gap: 0px; border-radius: 50%; justify-content: center; --botaX: .86; --botaY: .8; transition: background 160ms, border-color 160ms, color 160ms, box-shadow 220ms, translate 180ms cubic-bezier(0.2, 0.9, 0.3, 1.4); }
-#relayDetalle #relayDetBotones .relayDetBoton.redondo:hover { transform: none; translate: 0px -1px; }
-#relayDetalle #relayDetBotones .relayDetBoton.redondo:active { transform: none; translate: 0px; scale: 0.86 0.8; transition: scale 90ms cubic-bezier(0.33, 0, 0.68, 1); }
-#relayDetalle #relayDetBotones .relayDetBoton.redondo::before { content: ""; flex: 0 0 auto; display: block; background-color: currentcolor; mask: var(--dibujo) center/contain no-repeat; width: 17px !important; height: 17px !important; border: 0px !important; }
-#relayDetalle #relayDetBotones [data-act="detalle-play"] { --dibujo: url("activos/paused.svg"); }
-#relayDetalle #relayDetBotones [data-act="detalle-play"]::before { margin-left: 2px; }
-#relayDetalle #relayDetBotones [data-act="cat-delete"] { --dibujo: url("activos/icono-papelera.svg"); }
-#relayDetalle.relayAlb #relayDetCuerpo{padding-bottom:130px!important}
-#relayDetDosCol { display: grid; align-items: start; gap: 0px clamp(24px, 2.4vw, 52px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayDetBoton.principal::before { content: ""; flex: 0 0 auto; width: 0px; height: 0px; border-top: 0.52em solid transparent; border-bottom: 0.52em solid transparent; border-left: 0.86em solid; }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones .relayDetBoton.redondo { width: 44px; height: 44px; padding: 0px; gap: 0px; border-radius: 50%; justify-content: center; --botaX: .86; --botaY: .8; transition: background 160ms, border-color 160ms, color 160ms, box-shadow 220ms, translate 180ms cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones .relayDetBoton.redondo:hover { transform: none; translate: 0px -1px; }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones .relayDetBoton.redondo:active { transform: none; translate: 0px; scale: 0.86 0.8; transition: scale 90ms cubic-bezier(0.33, 0, 0.68, 1); }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones .relayDetBoton.redondo::before { content: ""; flex: 0 0 auto; display: block; background-color: currentcolor; mask: var(--dibujo) center/contain no-repeat; width: 17px !important; height: 17px !important; border: 0px !important; }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones [data-act="detalle-play"] { --dibujo: url("activos/paused.svg"); }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones [data-act="detalle-play"]::before { margin-left: 2px; }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones [data-act="detalle-shuffle"] { --dibujo: url("activos/shuffle.svg"); }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones [data-act="cat-delete"] { --dibujo: url("activos/icono-papelera.svg"); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetCuerpo{
+      position:relative;z-index:1;
+      padding:26px var(--albLado) 44px;
+      padding-top:calc(26px + var(--tope,0px));
+    }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetCuerpo[data-velo-tope] { --relayTope: 34px; }
+#relayDetDosCol { display: grid; align-items: start; gap: 0 clamp(24px,calc(2.4 * var(--vw,1vw)),52px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
 .relayDetMitad { min-width: 0px; }
-#relayDetalle.relayAlb .relayDetTitMas { margin-top: clamp(36px, 3vw, 56px); }
-#relayDetalle.relayAlb .relayDetPista { position: relative; }
-#relayDetalle.relayAlb .relayDetPista.suena { background: linear-gradient(100deg,
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayDetTitMas { margin-top: clamp(36px,calc(3 * var(--vw,1vw)),56px); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayDetPista { position: relative; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayDetDiscoTit { border-bottom-color: rgba(var(--albAcento,255,42,58),.32); margin-top: 14px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayDetDiscoTit b { color: rgba(var(--albAcento,255,154,162),.92); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayDetPista.suena { background: linear-gradient(100deg,
         rgba(var(--albAcento),.26),rgba(var(--albAcento),.05) 62%); border-color: rgba(var(--albAcento),.55); box-shadow: 0 14px 36px -14px rgba(var(--albAcento),.75); }
-#relayDetalle.relayAlb .relayDetPista.suena::after { content: ""; position: absolute; inset: 0px; border-radius: inherit; pointer-events: none; background: linear-gradient(100deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 42%); opacity: 0; animation: 3.6s ease-in-out 0s infinite normal none running relayAlbLatido; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayDetPista.suena::after { content: ""; position: absolute; inset: 0px; border-radius: inherit; pointer-events: none; background: linear-gradient(100deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 42%); opacity: 0; animation: 3.6s ease-in-out 0s infinite normal none running relayAlbLatido; }
 @keyframes relayAlbLatido { 
   0%, 100% { opacity: 0; }
   50% { opacity: 0.6; }
 }
-@media (max-width: 980px) {#relayDetalle.relayAlb { --albAlto: calc(var(--tope,0px) + 280px); --albLado: 26px; }
-#relayDetalle.relayAlb #relayDetCab { gap: 40px; padding-top: calc(var(--tope,0px) + 30px); }}
+@media (max-width: 980px) {:is(#relayDetalle, #relayDetalleSeVa).relayAlb { --albAuto: 280px; --albLado: 26px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetCab { gap: 40px; padding-top: calc(var(--tope,0px) + 30px); }}
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico { display: grid; grid-template-columns: minmax(430px, 32%) minmax(0px, 1fr); align-items: stretch; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico #relayDetCab { height: auto; margin: 0px; flex-flow: column; align-items: center; justify-content: center; gap: 30px; padding-right: 40px; padding-bottom: 44px; padding-left: 40px; padding-top: calc(40px + var(--tope,0px)); border-width: medium 1px medium medium; border-style: none solid none none; border-color: currentcolor rgba(255, 255, 255, 0.07) currentcolor currentcolor; border-image: none; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico .relayAlbEscena { width: 80%; max-width: min(80%, 46vh); aspect-ratio: 1 / 1; height: auto; margin: 6px 0px 18px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico #relayDetInfo { flex: 0 0 auto; width: 100%; min-width: 0px; gap: 11px; align-items: center; text-align: center; padding-bottom: 0px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico #relayDetBotones { justify-content: center; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico #relayDetTitulo { font-size: clamp(30px, 2.2vw, 60px); line-height: 1.04; letter-spacing: -0.03em; -webkit-line-clamp: 3; padding-bottom: 0px; filter: none; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico #relayDetSub { font-size: clamp(13px, 0.92vw, 21px); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico #relayDetTipo { font-size: clamp(9.5px, 0.62vw, 14px); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico #relayDetCuerpo { padding-right: 30px; padding-bottom: 30px; padding-left: 30px; padding-top: calc(26px + var(--tope,0px)); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico .relayDetDiscoTit { margin-top: 0px; }
+html[data-pie][data-ladoseguido][data-conlado] :is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico #relayDetCuerpo { margin-left: 0px; padding-left: 30px; }
+@media (max-width: 980px) {:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico { grid-template-columns: minmax(320px, 38%) minmax(0px, 1fr); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico .relayAlbEscena { max-width: min(84%, 40vh); }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAlbClasico #relayDetCab { gap: 22px; padding-right: 26px; padding-bottom: 30px; padding-left: 26px; padding-top: calc(28px + var(--tope,0px)); }}
+html[data-pie][data-ladoseguido][data-conlado] .plCaja:is(.cartas, .artistas) { margin-left: calc(-40px - var(--rail)); padding-left: calc(40px + var(--rail)); }
+.plCaja:is(.cartas, .artistas)::-webkit-scrollbar { display: none; }
+@keyframes plEntra { 
+  0% { opacity: 0; translate: 0px 26px; scale: 0.94; }
+  100% { opacity: 1; translate: 0px; scale: 1; }
+}
+.plCartaBase:is(:hover, :focus-visible) .plPlay, .plCartaBase.suena .plPlay { opacity: 1; transform: none; }
+.plBarritas { display: none; align-items: flex-end; gap: 2px; height: 11px; flex: 0 0 auto; }
+.plBarritas i { width: 2.5px; height: 100%; border-radius: 2px; background: rgb(var(--t0,255,42,58)); transform-origin: center bottom; animation: 0.9s ease-in-out 0s infinite normal none running plBarra; }
+.plBarritas i:nth-child(2) { animation-duration: 0.7s; animation-delay: 0.15s; }
+.plBarritas i:nth-child(3) { animation-duration: 1.1s; animation-delay: 0.3s; }
+@keyframes plBarra { 
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+html:not([data-sonando]) .plBarritas i { animation-play-state: paused; }
+.suena .plBarritas { display: inline-flex; }
+.plFicha:is(:hover, :focus-visible) :is(.plPin, .plMas), .plFicha.fijada .plPin { opacity: 1; transform: none; }
+:is(.plPin, .plMas):hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.1) !important; }
+.plCrear:is(:hover, :focus-visible) .plTapa { border-color: rgba(var(--t0,255,42,58),.8); color: rgb(var(--t4,255,143,152)); background: rgba(var(--t0,255,42,58),.1); }
+@keyframes plGira { 
+  100% { rotate: 360deg; }
+}
+.plArtistaCarta:is(:hover, .suena) .plAnillo { opacity: 1; }
+.plArtistaCarta:is(:hover, .suena) .plAnillo::before { animation-play-state: running; }
+@keyframes plNaceCarta { 
+  0% { opacity: 0; translate: 0px -14px; scale: 0.92; }
+  100% { opacity: 1; translate: 0px; scale: 1; }
+}
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayDetPista.relaySel.suena { background: linear-gradient(100deg,rgba(var(--t0,255,42,58),.2),rgba(var(--t0,255,42,58),.1)); border-color: rgba(var(--t0,255,42,58),.45); box-shadow: none; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayDetPista.relaySel.suena::after { content: none; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayDetPista.relaySel.relaySelSeguira { border-bottom-color: transparent !important; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAlb :is(.plFilas, .relayDetMitad, .relayDetDiscoPistas) { position: relative; isolation: isolate; }
+html:not([data-arrastra]) :is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayDetPista.relaySel:not(.levantada) { background: none; border-color: transparent; box-shadow: none; }
+.relayDetPista:not(.plFila) > .plColNum::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0px 0px -9px; border-radius: 50%; opacity: 0; transform: scale(0.3); background: rgb(var(--t0,255,42,58)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.4l2.7 2.7L12 5.6'/%3E%3C/svg%3E") center/12px no-repeat; transition: opacity 0.14s, transform 0.38s cubic-bezier(0.34, 1.8, 0.5, 1); }
+@keyframes plRecienFila { 
+  0%, 40% { box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),.75); background: rgba(var(--t0,255,42,58),.16); }
+  100% { box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),0); }
+}
+@keyframes plSeOfrece { 
+  0% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+@keyframes plFilaWeb { 
+  0% { opacity: 0; translate: 0px 10px; scale: 0.97; }
+  100% { opacity: 1; translate: 0px; scale: 1; }
+}
+:is(#relayDetalle, #relayDetalleSeVa).relayLista .relayAlbDisco { display: none; }
+:is(#relayDetalle, #relayDetalleSeVa).relayLista #relayDetArte { border-radius: 20px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayLista #relayDetArte.plSinTapa { background: linear-gradient(145deg,rgba(var(--t0,255,42,58),.36),rgba(var(--t6,142,14,28),.2) 60%,rgba(255,255,255,.04)),rgb(24,15,20) !important; }
+:is(#relayDetalle, #relayDetalleSeVa).relayLista:not(.relayAlbClasico) .relayAlbEscena .plCanto { left: 6%; right: 6%; top: 0px; height: 12%; border-radius: 18px 18px 0px 0px; z-index: 0; background: linear-gradient(180deg,rgba(var(--albAcento),.65),rgba(var(--albAcento),.25)); transform: translateY(-9px); }
+:is(#relayDetalle, #relayDetalleSeVa).relayLista:not(.relayAlbClasico) .relayAlbEscena .plCanto.dos { left: 12%; right: 12%; transform: translateY(-17px); }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones [data-act="pl-anadir"] { --dibujo: url("activos/icono-pl-mas.svg"); }
+:is(#relayDetalle, #relayDetalleSeVa) #relayDetBotones [data-act="pl-mas"] { --dibujo: url("activos/icono-pl-puntos.svg"); }
+.plColNum { position: relative; display: flex; align-items: center; justify-content: center; height: 100%; }
+.relayDetPista > .plColNum { flex: 0 0 auto; }
+.relayDetPista:not(.plFila) > .plColNum { width: 30px; margin-left: -6px; }
+.plColNum .relayDetNum { width: auto; text-align: center; }
+.plColNum .relayDetAsa { position: absolute; left: 50%; top: 50%; margin: 0px; translate: -50% -50%; }
+.plColNum :is(.relayDetNum, .plBarritas) { transition: opacity 0.16s; }
+.relayDetPista.ordenable:is(:hover, :active, .levantada) .plColNum :is(.relayDetNum, .plBarritas) { opacity: 0; }
+.relayDetPista.suena .plColNum .relayDetNum { display: none; }
+.plCabeza :is(.plColAlb, .plColAnad, .plColVeces) { font: inherit; color: inherit; overflow: visible; }
+.plZona.auto :is(.plColAnad, .plColFuera) { display: none; }
+@keyframes plFlota { 
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
 @keyframes relayFlotaEntra { 
   0% { opacity: 0; }
   100% { opacity: 1; }
@@ -732,26 +1006,18 @@ html:not([data-sonando]) .relayDetAlbEq > i { animation-play-state: paused; }
 @keyframes tmGiro { 
   100% { --tmGiro: 360deg; }
 }
-@keyframes sbSube { 
-  0% { opacity: 0; transform: translateY(14px) scale(0.985); }
-  100% { opacity: 1; transform: none; }
-}
 @keyframes sbAparece { 
   0% { opacity: 0; transform: scale(0.72); }
   60% { opacity: 1; transform: scale(1.04); }
   100% { opacity: 1; transform: none; }
 }
-@keyframes sbBarras { 
-  0%, 100% { transform: scaleY(0.35); }
-  50% { transform: scaleY(1); }
-}
 @keyframes sbAnillo { 
   0% { opacity: 0.9; transform: scale(0.96); }
   100% { opacity: 0; transform: scale(1.14); }
 }
-@keyframes sbBrillo { 
-  0%, 100% { box-shadow: 0 0 0 2px rgba(var(--t0,255,42,58),.95),0 0 28px 2px rgba(var(--t0,255,42,58),.55),0 22px 50px -18px rgba(var(--t0,255,42,58),.9); }
-  50% { box-shadow: 0 0 0 2px rgba(var(--t2,255,90,99),1),0 0 40px 6px rgba(var(--t0,255,42,58),.7),0 22px 60px -16px rgba(var(--t0,255,42,58),1); }
+@keyframes sbLate { 
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
 }
 @keyframes sbAvance { 
   0% { transform: scaleX(0); }
@@ -764,6 +1030,12 @@ html:not([data-sonando]) .relayDetAlbEq > i { animation-play-state: paused; }
 @keyframes sbRespira { 
   0%, 100% { opacity: 0.35; }
   50% { opacity: 0.8; }
+}
+.sbBuscador > :is(.sbTit, .plBuscaCaja, .sbFiltros, .sbLista, .sbDestino) { position: relative; z-index: 21; }
+@keyframes sbNo { 
+  0%, 100% { translate: 0px; }
+  25% { translate: -3px; }
+  75% { translate: 3px; }
 }
 @keyframes sbDestella { 
   0% { background: rgba(var(--t0,255,42,58),.32); }
@@ -795,9 +1067,9 @@ html:not([data-sonando]) .relayDetAlbEq > i { animation-play-state: paused; }
   0% { opacity: 0; transform: translateY(6px); }
   100% { opacity: 1; transform: none; }
 }
-html #albumGrid { grid-template-columns: repeat(auto-fill, minmax(calc(193.6px), 1fr)) !important; }
-html #albumGrid [data-act="open-album"] { overflow-clip-margin: 99px; }
-html #albumGrid { padding-right: 88px !important; }
+html #albumGrid { grid-template-columns: repeat(auto-fill, minmax(calc(211.2px), 1fr)) !important; }
+html #albumGrid [data-act="open-album"] { overflow-clip-margin: 108px; }
+html #albumGrid { padding-right: 96px !important; }
 .scp0:hover { border-color: rgba(255, 255, 255, 0.24) !important; }
 .scp1:hover { background: rgba(255, 255, 255, 0.1) !important; border-color: rgba(255, 255, 255, 0.2) !important; }
 .scp2:active { background: rgba(255, 255, 255, 0.035) !important; }
@@ -850,7 +1122,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
           <span data-dc-tpl="15" style="margin-left: auto; padding: 3px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); font: 500 9.5px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.45); flex: 0 0 auto;">Ctrl K</span>
         </div>
         
-        <div data-dc-tpl="16" id="albumSortButton" style="display: flex; align-items: center; gap: 5px; height: 38px; box-sizing: border-box; padding: 0px 5px 0px 11px; border-radius: 13px; background: rgba(15, 15, 16, 0.62); backdrop-filter: blur(30px) saturate(160%); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 18px 40px -18px rgba(var(--t5,30,0,6),.9),inset 0 1px 0 rgba(255,255,255,.14); flex: 0 0 auto;">
+        <div data-dc-tpl="16" id="albumSortButton" style="display: flex; align-items: center; gap: 5px; height: 38px; box-sizing: border-box; padding: 0px 5px 0px 11px; border-radius: 13px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(30px) saturate(160%); border: 1px solid rgba(255, 255, 255, 0.1); flex: 0 0 auto;">
           <span data-dc-tpl="17" style="font: 500 11px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; color: rgba(238, 238, 244, 0.38); white-space: nowrap; flex: 0 0 auto; pointer-events: none;">Sort</span>
           <div data-dc-tpl="18" id="albumSortField" data-act="open-sort-menu" role="button" tabindex="0" aria-expanded="false" class="scp1 scp2" style="display: flex; align-items: center; height: 28px; padding: 0px 9px; border-radius: 9px; cursor: pointer; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); flex: 0 0 auto; transition: background 0.12s, border-color 0.12s;">
             <span data-dc-tpl="19" id="albumSortLabel" style="font: 600 12px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; color: rgb(var(--t3,255,154,162)); white-space: nowrap; pointer-events: none;"><span class="sc-interp">Artist</span></span>
@@ -863,7 +1135,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
             </svg>
           </div>
         </div>
-        <div id="relayFiltroBoton" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" title="Filter"><b>All</b><svg width="9" height="6" viewBox="0 0 9 6" fill="none"><path d="M1.5 1.6 L4.5 4.45 L7.5 1.6" stroke="rgb(var(--t3,255,154,162))" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div data-dc-tpl="24" id="albumSearchScope" style="display: flex; align-items: center; gap: 3px; height: 38px; box-sizing: border-box; padding: 3px; border-radius: 13px; background: rgba(15, 15, 16, 0.62); backdrop-filter: blur(30px) saturate(160%); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 18px 40px -18px rgba(var(--t5,30,0,6),.9),inset 0 1px 0 rgba(255,255,255,.14); flex: 0 0 auto;">
+        <div id="relayFiltroBoton" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" title="Filter"><b>All</b><svg width="9" height="6" viewBox="0 0 9 6" fill="none"><path d="M1.5 1.6 L4.5 4.45 L7.5 1.6" stroke="rgb(var(--t3,255,154,162))" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div data-dc-tpl="24" id="albumSearchScope" style="display: flex; align-items: center; gap: 3px; height: 38px; box-sizing: border-box; padding: 3px; border-radius: 13px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(30px) saturate(160%); border: 1px solid rgba(255, 255, 255, 0.1); flex: 0 0 auto;">
           
             <span data-dc-tpl="26" data-act="set-search-field" data-id="all" style="display: flex; align-items: center; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; background: linear-gradient(100deg,rgba(var(--t0,255,42,58),.24),rgba(var(--t1,196,18,32),.16)); border: 1px solid rgba(var(--t0,255,42,58),.42); box-shadow: rgba(255, 255, 255, 0.14) 0px 1px 0px inset; font: 600 11px / 1 Inter, sans-serif; color: rgb(var(--t3,255,154,162));"><span class="sc-interp">All</span></span>
           
@@ -880,13 +1152,13 @@ html,body{margin:0;overflow:hidden;background:transparent}
     <div data-dc-tpl="27" style="position: relative; margin-top: 18px; flex: 1 1 0%; min-height: 0px; display: flex; flex-direction: column;">
 
       
-        <div data-dc-tpl="29" id="albumGrid" style="flex: 1 1 0%; min-height: 0px; display: grid; align-content: start; gap: 26px 30px; padding: 2px 4px 44px 0px; box-sizing: border-box; overflow: hidden auto; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));" class="relayVelada" data-velo-tope="">
+        <div data-dc-tpl="29" id="albumGrid" class="relayVelada relayBarraPropia" style="flex: 1 1 0%; min-height: 0px; display: grid; align-content: start; gap: 26px 30px; padding: 2px 4px 44px 0px; box-sizing: border-box; overflow: hidden auto; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); --colQuieta: 229.00px;" data-velo-tope="">
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo0" data-tinta="" data-acento="255,95,109" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 255,95,109;" data-tenido="demo0">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-0.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a0.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-0.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a0.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo0" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -906,9 +1178,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo1" data-tinta="" data-acento="0,198,255" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 0,198,255;" data-tenido="demo1">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-1.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a1.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-1.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a1.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo1" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -928,9 +1200,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb relayAlbSonando" data-act="open-album" data-id="demo2" data-tinta="" data-acento="247,151,30" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 247,151,30;" data-tenido="demo2">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-2.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a2.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-2.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a2.jpg&quot;) center center / cover;">
                   
                     <div data-dc-tpl="37" class="relayAlbSuena" style="position: absolute; right: 9px; top: 9px; display: flex; align-items: flex-end; gap: 2.5px; height: 13px; pointer-events: none;">
                       <div data-dc-tpl="38" style="width: 2.5px; height: 100%; border-radius: 1px; background: rgb(var(--t0,255,42,58)); transform-origin: center bottom; animation: 0.9s ease-in-out 0s infinite normal none running ralbeq;"></div>
@@ -956,9 +1228,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo3" data-tinta="" data-acento="196,113,245" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 196,113,245;" data-tenido="demo3">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-3.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a3.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-3.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a3.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo3" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -978,9 +1250,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo4" data-tinta="" data-acento="67,233,123" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 67,233,123;" data-tenido="demo4">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-4.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a4.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-4.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a4.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo4" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -1000,9 +1272,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo5" data-tinta="" data-acento="238,9,121" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 238,9,121;" data-tenido="demo5">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-5.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a5.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-5.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a5.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo5" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -1022,9 +1294,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo6" data-tinta="" data-acento="168,237,234" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 168,237,234;" data-tenido="demo6">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-6.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a6.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-6.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a6.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo6" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -1044,9 +1316,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo7" data-tinta="" data-acento="252,70,107" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 252,70,107;" data-tenido="demo7">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-7.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a7.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-7.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a7.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo7" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -1066,9 +1338,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo8" data-tinta="" data-acento="248,181,0" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 248,181,0;" data-tenido="demo8">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-8.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a8.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-8.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a8.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo8" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -1088,9 +1360,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo9" data-tinta="" data-acento="17,153,142" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 17,153,142;" data-tenido="demo9">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-9.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a9.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-9.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a9.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo9" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -1110,9 +1382,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo10" data-tinta="" data-acento="224,195,252" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 224,195,252;" data-tenido="demo10">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-10.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a10.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-10.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a10.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo10" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -1132,9 +1404,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo11" data-tinta="" data-acento="255,154,158" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 255,154,158;" data-tenido="demo11">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-11.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a11.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-11.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a11.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo11" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -1154,9 +1426,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo12" data-tinta="" data-acento="255,95,109" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 255,95,109;" data-tenido="demo12">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-12.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a12.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-12.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a12.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo12" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -1176,9 +1448,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo13" data-tinta="" data-acento="0,198,255" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 0,198,255;" data-tenido="demo13">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-13.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a13.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-13.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a13.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo13" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -1198,9 +1470,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo14" data-tinta="" data-acento="247,151,30" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 247,151,30;" data-tenido="demo14">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-14.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a14.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-14.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a14.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo14" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -1220,9 +1492,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
           
             <div data-dc-tpl="31" class="relayAlb" data-act="open-album" data-id="demo15" data-tinta="" data-acento="196,113,245" style="position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0px; box-sizing: border-box; cursor: default; --estAcento: 196,113,245;" data-tenido="demo15">
               <div data-dc-tpl="32" class="relayAlbArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/album_ventana-album-15.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="33" class="relayAlbHalo" style="background: url(&quot;arte/a15.jpg&quot;) center center / cover;"></div>
                 <div data-dc-tpl="34" class="relayAlbDisco"></div>
-                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/album_ventana-album-15.jpg&quot;) center center / cover;">
+                <div data-dc-tpl="35" class="relayAlbTapa" style="background: url(&quot;arte/a15.jpg&quot;) center center / cover;">
                   
                   <div data-dc-tpl="41" class="relayAlbPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
                   <div data-dc-tpl="42" class="relayAlbPlay" data-act="play-album" data-id="demo15" title="Play" aria-label="Play"><div data-dc-tpl="43"></div></div>
@@ -1253,7 +1525,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
 
 
 
-<div id="relayDetalle" class="relayAlb sonando" data-firma="album:demo2:glass-hours" style="--albTapa: url(&quot;arte/album_ventana-album-2.jpg&quot;); --albAcento: 247,151,30;"><div id="relayAlbFondo"></div><div id="relayDetCuerpo" class="relayVelada"><div id="relayDetCab"><div class="relayAlbEscena"><div class="relayAlbAura uno" style="background-image: url(&quot;arte/album_ventana-album-2.jpg&quot;);"></div><div class="relayAlbAura dos" style="background-image: url(&quot;arte/album_ventana-album-2.jpg&quot;);"></div><div class="relayAlbLustre"></div><div class="relayAlbDisco"><div class="relayAlbEtiqueta" style="background-image: url(&quot;arte/album_ventana-album-2.jpg&quot;);"></div></div><div class="relayAlbSombra"></div><div id="relayDetArte" class="cambiable" data-act="detalle-caratula" style="background: url(&quot;arte/album_ventana-album-2.jpg&quot;) center center / cover;"></div></div><div id="relayDetInfo"><span id="relayDetTipo">ALBUM</span><h1 id="relayDetTitulo" contenteditable="plaintext-only" spellcheck="false">Glass Hours</h1><div id="relayDetSub"><span data-act="goto-artist-name" data-id="Odessa Wynn" data-nombre="1">Odessa Wynn</span><span class="relayDetSubEdita" title="Edit the album's artists"></span></div><div id="relayDetMeta"><span id="relayDetAno" contenteditable="plaintext-only" spellcheck="false" title="Click to change the year">2021</span><i>·</i><span>12 SONGS</span><i>·</i><span>42m</span></div><div id="relayDetBotones"><span class="relayDetBoton redondo peligro" data-act="cat-delete" title="Delete album" data-pregunta="Delete Glass Hours?" data-aviso="Relay removes the album from the tags of 12 songs. The songs stay in your library, but this can't be undone."></span><span class="relayDetBoton redondo principal" data-act="detalle-play" title="Play"></span><span class="relayDetBoton redondo peligro favorito" data-act="detalle-favorito" title="Remove from favourites" data-tipo="album" data-clave="demo2" aria-label="Remove from favourites"></span></div></div></div><div class="relayDetTitSec">SONGS</div><div id="relayDetDosCol"><div class="relayDetMitad"><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp0"><span class="relayDetAsa"><i></i><i></i><i></i></span><span class="relayDetNum">1</span><span class="relayDetNom">Kitchen Light</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">3:31</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp1"><span class="relayDetAsa"><i></i><i></i><i></i></span><span class="relayDetNum">2</span><span class="relayDetNom">Three Days</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">3:12</span></div><div class="relayDetPista suena ordenable" data-act="detalle-pista" data-id="dp2"><span class="relayDetAsa"><i></i><i></i><i></i></span><span class="relayDetNum">3</span><span class="relayDetNom">Glass Hours</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">3:58</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp3"><span class="relayDetAsa"><i></i><i></i><i></i></span><span class="relayDetNum">4</span><span class="relayDetNom">Weightless</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">2:51</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp4"><span class="relayDetAsa"><i></i><i></i><i></i></span><span class="relayDetNum">5</span><span class="relayDetNom">Paper Moon</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span>, <span class="relayDetEnlace" data-act="goto-artist-name" data-id="KAITO">KAITO</span></span><span class="relayDetDur">3:44</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp5"><span class="relayDetAsa"><i></i><i></i><i></i></span><span class="relayDetNum">6</span><span class="relayDetNom">Coffee Gone Cold</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">4:05</span></div></div><div class="relayDetMitad"><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp6"><span class="relayDetAsa"><i></i><i></i><i></i></span><span class="relayDetNum">7</span><span class="relayDetNom">Green Lights</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">3:27</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp7"><span class="relayDetAsa"><i></i><i></i><i></i></span><span class="relayDetNum">8</span><span class="relayDetNom">Every Song We Saved</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">4:18</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp8"><span class="relayDetAsa"><i></i><i></i><i></i></span><span class="relayDetNum">9</span><span class="relayDetNom">Low Tide</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">3:03</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp9"><span class="relayDetAsa"><i></i><i></i><i></i></span><span class="relayDetNum">10</span><span class="relayDetNom">Roads</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">3:39</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp10"><span class="relayDetAsa"><i></i><i></i><i></i></span><span class="relayDetNum">11</span><span class="relayDetNom">The Evening Stays</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">4:52</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp11"><span class="relayDetAsa"><i></i><i></i><i></i></span><span class="relayDetNum">12</span><span class="relayDetNom">Under Glass (Reprise)</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">1:58</span></div></div></div><div class="relayDetTitSec relayDetTitMas">MORE BY ODESSA WYNN</div><div id="relayDetMasDe"><div class="relayDetAlbCaja"><div class="relayDetAlbum" data-act="detalle-album" data-id="demoQ" style="--tapa: url(&quot;arte/album_ventana-album-12.jpg&quot;); --estAcento: 255,95,109;"><div style="background: url(&quot;arte/album_ventana-album-12.jpg&quot;) center center / cover;"></div><b><em>Quiet Engines</em><i class="relayDetAlbEq"><i></i><i></i><i></i></i></b><span>2024</span></div></div><div class="relayDetAlbCaja"><div class="relayDetAlbum" data-act="detalle-album" data-id="demoL" style="--tapa: url(&quot;arte/album_ventana-album-14.jpg&quot;); --estAcento: 247,151,30;"><div style="background: url(&quot;arte/album_ventana-album-14.jpg&quot;) center center / cover;"></div><b><em>Lowlight</em><i class="relayDetAlbEq"><i></i><i></i><i></i></i></b><span>2018</span></div></div><div class="relayDetAlbCaja"><div class="relayDetAlbum" data-act="detalle-album" data-id="demoN" style="--tapa: url(&quot;arte/album_ventana-album-7.jpg&quot;); --estAcento: 252,70,107;"><div style="background: url(&quot;arte/album_ventana-album-7.jpg&quot;) center center / cover;"></div><b><em>Northern Room</em><i class="relayDetAlbEq"><i></i><i></i><i></i></i></b><span>2016</span></div></div><div class="relayDetAlbCaja"><div class="relayDetAlbum" data-act="detalle-album" data-id="demoS1" style="--tapa: url(&quot;arte/album_ventana-album-1.jpg&quot;); --estAcento: 0,198,255;"><div style="background: url(&quot;arte/album_ventana-album-1.jpg&quot;) center center / cover;"></div><b><em>Satellite Heart</em><i class="relayDetAlbEq"><i></i><i></i><i></i></i></b><span>2025</span></div></div><div class="relayDetAlbCaja"><div class="relayDetAlbum" data-act="detalle-album" data-id="demoS2" style="--tapa: url(&quot;arte/album_ventana-album-6.jpg&quot;); --estAcento: 168,237,234;"><div style="background: url(&quot;arte/album_ventana-album-6.jpg&quot;) center center / cover;"></div><b><em>Blue Hour</em><i class="relayDetAlbEq"><i></i><i></i><i></i></i></b><span>2023</span></div></div><div class="relayDetAlbCaja"><div class="relayDetAlbum" data-act="detalle-album" data-id="demoS3" style="--tapa: url(&quot;arte/album_ventana-album-3.jpg&quot;); --estAcento: 196,113,245;"><div style="background: url(&quot;arte/album_ventana-album-3.jpg&quot;) center center / cover;"></div><b><em>Kitchen Light</em><i class="relayDetAlbEq"><i></i><i></i><i></i></i></b><span>2021</span></div></div></div></div></div><div class="relayVelo suelto" data-forma="0,560,1174,96,0,100" style="left: 0px; top: 560px; width: 1174px; height: 196px; --extra: 100px;"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="relayBarra" style="left: 1142px; top: 51px; width: 8px; height: 605px; clip-path: inset(0px);" hidden=""><i style="top: 0px; height: 276.5px;"></i></div><div id="relayDetalle" class="relayAlb sonando" data-firma="album:demo2:glass-hours" style="--albTapa: url(&quot;arte/a2.jpg&quot;); animation: auto ease 0s 1 normal none running none; --albAcento: 247,151,30;"><div id="relayAlbFondo"></div><div id="relayDetCuerpo" class="relayVelada relayBarraPropia"><div id="relayDetCab"><div class="relayAlbEscena"><div class="relayAlbAura uno" style="background-image: url(&quot;arte/a2.jpg&quot;);"></div><div class="relayAlbAura dos" style="background-image: url(&quot;arte/a2.jpg&quot;);"></div><div class="relayAlbLustre"></div><div class="relayAlbDisco"><div class="relayAlbEtiqueta" style="background-image: url(&quot;arte/a2.jpg&quot;);"></div></div><div class="relayAlbSombra"></div><div id="relayDetArte" class="cambiable" data-act="detalle-caratula" style="background: url(&quot;arte/a2.jpg&quot;) center center / cover;"></div></div><div id="relayDetInfo"><span id="relayDetTipo">ALBUM</span><h1 id="relayDetTitulo" contenteditable="plaintext-only" spellcheck="false" style="margin-left: calc(-0.0313em - 8px);">Glass Hours</h1><div id="relayDetSub" style="margin-left: -0.0469em;"><span data-act="goto-artist-name" data-id="Odessa Wynn" data-nombre="1">Odessa Wynn</span><span class="relayDetSubEdita" title="Edit the album's artists"></span></div><div id="relayDetMeta"><span id="relayDetAno" contenteditable="plaintext-only" spellcheck="false" title="Click to change the year">2021</span><i>·</i><span>12 SONGS</span><i>·</i><span>42m</span></div><div id="relayDetBotones"><span class="relayDetBoton redondo peligro" data-act="cat-delete" title="Delete album" data-pregunta="Delete Glass Hours?" data-aviso="Relay removes the album from the tags of 12 songs. The songs stay in your library, but this can't be undone."></span><span class="relayDetBoton redondo principal" data-act="detalle-play" title="Play"></span><span class="relayDetBoton redondo peligro favorito" data-act="detalle-favorito" title="Remove from favourites" data-tipo="album" data-clave="demo2" aria-label="Remove from favourites"></span></div></div></div><div class="relayDetTitSec">SONGS</div><div id="relayDetDosCol"><div class="relayDetMitad"><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp0"><span class="plColNum"><span class="relayDetAsa"></span><span class="relayDetNum">1</span><span class="plBarritas"><i></i><i></i><i></i></span></span><span class="relayDetNom">Kitchen Light</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">3:31</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp1"><span class="plColNum"><span class="relayDetAsa"></span><span class="relayDetNum">2</span><span class="plBarritas"><i></i><i></i><i></i></span></span><span class="relayDetNom">Three Days</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">3:12</span></div><div class="relayDetPista suena ordenable" data-act="detalle-pista" data-id="dp2"><span class="plColNum"><span class="relayDetAsa"></span><span class="relayDetNum">3</span><span class="plBarritas"><i></i><i></i><i></i></span></span><span class="relayDetNom">Glass Hours</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">3:58</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp3"><span class="plColNum"><span class="relayDetAsa"></span><span class="relayDetNum">4</span><span class="plBarritas"><i></i><i></i><i></i></span></span><span class="relayDetNom">Weightless</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">2:51</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp4"><span class="plColNum"><span class="relayDetAsa"></span><span class="relayDetNum">5</span><span class="plBarritas"><i></i><i></i><i></i></span></span><span class="relayDetNom">Paper Moon</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span>, <span class="relayDetEnlace" data-act="goto-artist-name" data-id="KAITO">KAITO</span></span><span class="relayDetDur">3:44</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp5"><span class="plColNum"><span class="relayDetAsa"></span><span class="relayDetNum">6</span><span class="plBarritas"><i></i><i></i><i></i></span></span><span class="relayDetNom">Coffee Gone Cold</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">4:05</span></div></div><div class="relayDetMitad"><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp6"><span class="plColNum"><span class="relayDetAsa"></span><span class="relayDetNum">7</span><span class="plBarritas"><i></i><i></i><i></i></span></span><span class="relayDetNom">Green Lights</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">3:27</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp7"><span class="plColNum"><span class="relayDetAsa"></span><span class="relayDetNum">8</span><span class="plBarritas"><i></i><i></i><i></i></span></span><span class="relayDetNom">Every Song We Saved</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">4:18</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp8"><span class="plColNum"><span class="relayDetAsa"></span><span class="relayDetNum">9</span><span class="plBarritas"><i></i><i></i><i></i></span></span><span class="relayDetNom">Low Tide</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">3:03</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp9"><span class="plColNum"><span class="relayDetAsa"></span><span class="relayDetNum">10</span><span class="plBarritas"><i></i><i></i><i></i></span></span><span class="relayDetNom">Roads</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">3:39</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp10"><span class="plColNum"><span class="relayDetAsa"></span><span class="relayDetNum">11</span><span class="plBarritas"><i></i><i></i><i></i></span></span><span class="relayDetNom">The Evening Stays</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">4:52</span></div><div class="relayDetPista ordenable" data-act="detalle-pista" data-id="dp11"><span class="plColNum"><span class="relayDetAsa"></span><span class="relayDetNum">12</span><span class="plBarritas"><i></i><i></i><i></i></span></span><span class="relayDetNom">Under Glass (Reprise)</span><span class="relayDetArt"><span class="relayDetEnlace" data-act="goto-artist-name" data-id="Odessa Wynn">Odessa Wynn</span></span><span class="relayDetDur">1:58</span></div></div></div><div class="relayDetTitSec relayDetTitMas">MORE BY ODESSA WYNN</div><div id="relayDetMasDe"><div class="relayDetAlbCaja"><div class="relayDetAlbum" data-act="detalle-album" data-id="demoQ" style="--tapa: url(&quot;arte/a12.jpg&quot;); --estAcento: 255,95,109;"><div style="background: url(&quot;arte/a12.jpg&quot;) center center / cover;"></div><b><em>Quiet Engines</em><i class="relayDetAlbEq"><i></i><i></i><i></i></i></b><span>2024</span></div></div><div class="relayDetAlbCaja"><div class="relayDetAlbum" data-act="detalle-album" data-id="demoL" style="--tapa: url(&quot;arte/a14.jpg&quot;); --estAcento: 247,151,30;"><div style="background: url(&quot;arte/a14.jpg&quot;) center center / cover;"></div><b><em>Lowlight</em><i class="relayDetAlbEq"><i></i><i></i><i></i></i></b><span>2018</span></div></div><div class="relayDetAlbCaja"><div class="relayDetAlbum" data-act="detalle-album" data-id="demoN" style="--tapa: url(&quot;arte/a7.jpg&quot;); --estAcento: 252,70,107;"><div style="background: url(&quot;arte/a7.jpg&quot;) center center / cover;"></div><b><em>Northern Room</em><i class="relayDetAlbEq"><i></i><i></i><i></i></i></b><span>2016</span></div></div><div class="relayDetAlbCaja"><div class="relayDetAlbum" data-act="detalle-album" data-id="demoS1" style="--tapa: url(&quot;arte/a1.jpg&quot;); --estAcento: 0,198,255;"><div style="background: url(&quot;arte/a1.jpg&quot;) center center / cover;"></div><b><em>Satellite Heart</em><i class="relayDetAlbEq"><i></i><i></i><i></i></i></b><span>2025</span></div></div><div class="relayDetAlbCaja"><div class="relayDetAlbum" data-act="detalle-album" data-id="demoS2" style="--tapa: url(&quot;arte/a6.jpg&quot;); --estAcento: 168,237,234;"><div style="background: url(&quot;arte/a6.jpg&quot;) center center / cover;"></div><b><em>Blue Hour</em><i class="relayDetAlbEq"><i></i><i></i><i></i></i></b><span>2023</span></div></div><div class="relayDetAlbCaja relayPorEntrar"><div class="relayDetAlbum" data-act="detalle-album" data-id="demoS3" style="--tapa: url(&quot;arte/a3.jpg&quot;); --estAcento: 196,113,245;"><div style="background: url(&quot;arte/a3.jpg&quot;) center center / cover;"></div><b><em>Kitchen Light</em><i class="relayDetAlbEq"><i></i><i></i><i></i></i></b><span>2021</span></div></div></div></div><div class="relayBarra dentro" style="left: 1174px; top: 0px; width: 8px; height: 656px;"><i style="top: 0px; height: 329.8px;"></i></div></div><div class="relayVelo suelto" data-forma="0,560,1174,96,0,100" style="left: 0px; top: 560px; width: 1174px; height: 196px; --extra: 100px;"><i></i><i></i><i></i><i></i><i></i></div>
 <script src="tema.js"></script>
 <script>
 /* En la web, la rueda mueve la pagina, no lo de dentro de la demo: si no,
