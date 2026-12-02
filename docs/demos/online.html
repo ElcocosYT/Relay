@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-pie="" data-conlado="" data-cab="1 2 3" data-caras="">
+<html data-pie="" data-conlado="" data-caras="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,8 @@ html, body { margin: 0px; padding: 0px; height: 100%; background: transparent; o
 @property --luzB { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzC { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzD { syntax: "<number>"; inherits: false; initial-value: 0; }
-:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista)::-webkit-scrollbar-thumb { background: transparent !important; }
+.relayBarraPropia::-webkit-scrollbar-thumb, .relayBarraPropia::-webkit-scrollbar-thumb:hover { background: transparent !important; }
+:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista, .flTeclas, .flHist, .flAnaliza)::-webkit-scrollbar-thumb { background: transparent !important; }
 html:not([data-barras="always"]) :is(#relayWeb, #relayEscribe, #relayCopia .cvCaja, #relayQuitaVer .qvCaja, #relayCatVelo > div, .sbEditor, .sbDespPanel, #sala, #mover):not(:hover)::-webkit-scrollbar-thumb { background: transparent; }
 .relayBarra { position: fixed; z-index: 24; pointer-events: none; opacity: 0; transition: opacity 420ms; }
 .relayBarra > i { position: absolute; left: 0px; right: 0px; border-radius: 4px; pointer-events: auto; background: rgba(255, 255, 255, 0.12); transition: background 160ms; }
@@ -41,6 +42,7 @@ html[data-pie]:has(#onlineRoot) { padding-bottom: 0px !important; }
 html[data-pie] #onlineList { padding-bottom: 122px !important; }
 html[data-pie]:not([data-barcristal]) #onlineList { padding-bottom: 22px !important; margin-bottom: 100px !important; }
 html[data-pie][data-barcristal]:has(#libraryRoot, #albumsRoot, #artistsRoot, #settingsRoot, #mixerRoot, #themesRoot) { padding-bottom: 0px !important; }
+html[data-pie]:has(#flipRoot) { padding-bottom: 0px !important; }
 html[data-pie][data-barcristal] :is(#relayDetalle, #relayDetalleSeVa) { padding-bottom: 0px; }
 html[data-pie][data-barcristal] :is(#relayDetalle, #relayDetalleSeVa).relayAlb #relayDetCuerpo { padding-bottom: 130px !important; }
 @keyframes relayLatido { 
@@ -164,7 +166,9 @@ html[data-buscando] #searchLabel, html[data-buscando] #albumSearchLabel, html[da
 .relayVelo { position: absolute; z-index: 20; pointer-events: none; }
 .relayVelo > i:not(:last-child) { bottom: var(--extra,0px); }
 .relayVelo > i { position: absolute; inset: 0px; border-radius: 0 0 var(--radio,0) var(--radio,0); transition: opacity 320ms cubic-bezier(0.3, 0.7, 0.2, 1); }
+.relayVelo.fuera > i { opacity: 0; }
 .relayVelo { transition: visibility; }
+.relayVelo.fuera { visibility: hidden; transition: visibility 320ms; }
 html:not([data-sinvelo]) :is(#trackList, #albumGrid, #artistGrid, #artistList, #onlineList, #relayInicioOnline, #relayDetCuerpo, #settingsGrid, #themesCuerpo, .sbResultados, .relayVelada, #queueList) { --relayFinal: 18px; }
 .relayVelo > i:nth-child(1) { backdrop-filter: blur(0.8px); mask-image: linear-gradient(transparent 0%, rgb(0, 0, 0) 16%, rgb(0, 0, 0) 36%, transparent 56%); }
 .relayVelo > i:nth-child(2) { backdrop-filter: blur(2px); mask-image: linear-gradient(transparent 16%, rgb(0, 0, 0) 36%, rgb(0, 0, 0) 56%, transparent 76%); }
@@ -172,6 +176,10 @@ html:not([data-sinvelo]) :is(#trackList, #albumGrid, #artistGrid, #artistList, #
 .relayVelo > i:nth-child(4) { backdrop-filter: blur(8px); mask-image: linear-gradient(transparent 56%, rgb(0, 0, 0) 76%); }
 .relayVelo > i:nth-child(5) { backdrop-filter: blur(14px); mask-image: linear-gradient(180deg,transparent calc((100% - var(--extra,0px)) * .76),#000 calc(100% - var(--extra,0px))); }
 @property --relayTope { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.relayVelo.arriba { transform: scaleY(-1); }
+.relayVelo.arriba > i { border-radius: 0px; bottom: 0px !important; }
+.relayVelo.arriba > i:nth-child(4) { mask-image: linear-gradient(transparent 56%, rgb(0, 0, 0) 76%, rgb(0, 0, 0) calc(100% - 36px), transparent); }
+.relayVelo.arriba > i:nth-child(5) { mask-image: linear-gradient(180deg,transparent calc((100% - var(--extra,0px)) * .76),#000 calc(100% - var(--extra,0px)),#000 calc(100% - 36px),transparent); }
 #relayDetCuerpo, #trackList, #albumGrid, #artistGrid, #artistList, #onlineList, #settingsGrid { will-change: scroll-position; }
 :is(#albumGrid, #artistGrid, #artistList, #trackList)[data-velo-tope] { --relayTope: 34px; }
 html:not([data-sinvelo]) :is(#albumGrid, #artistGrid, #artistList, #trackList) { --relayLargo: 18px; }
@@ -179,6 +187,12 @@ html:not([data-sinvelo]) :is(#albumGrid, #artistGrid, #artistList, #trackList) {
 :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada, .sbResultados)[data-velo-tope] { --relayTope: 34px; }
 html:not([data-sinvelo]) :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada, .sbResultados) { --relayLargo: 18px; }
 div:has(> #settingsGrid) > div:first-child:not(#settingsGrid) { position: relative; z-index: 21; }
+#onlineList { mask-image: linear-gradient(180deg,transparent calc(0px - var(--relayTope)),
+        #000 calc(var(--relayLargo,34px) - var(--relayTope)),#000 calc(100% - 18px + var(--relayFinal)),
+        transparent calc(100% + var(--relayFinal))); transition: --relayTope 320ms cubic-bezier(0.3, 0.7, 0.2, 1), --relayFinal 320ms cubic-bezier(0.3, 0.7, 0.2, 1); }
+:is(#onlineList, #relayInicioOnline)[data-velo-tope] { --relayTope: 34px; }
+html:not([data-sinvelo]) :is(#onlineList, #relayInicioOnline) { --relayLargo: 18px; }
+#onlineCuerpo > div:has(#onlineSearchField) { position: relative; z-index: 21; }
 div:has(> #settingsGrid) { overflow: visible !important; }
 :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada)::-webkit-scrollbar { display: none; width: 0px; }
 #relayModoOnline { position: relative; display: inline-flex; flex: 0 0 auto; padding: 3px; margin-right: 10px; border-radius: 11px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); }
@@ -214,12 +228,10 @@ html[data-caras] #onlineList .ronlBadge { position: absolute; left: 16px; top: 1
 html[data-caras] #onlineList .ronlBadge, html[data-caras] #onlineList .ronlBadge > * { font-size: 0px !important; }
 html[data-caras] #onlineList .ronlBadge > span:first-child { width: 19px !important; height: 19px !important; }
 html[data-caras] #onlineList .ronlDur { display: none !important; }
-html[data-caras] #onlineList { --relaySube: 44px; --relayLargo: 14px; mask-image: linear-gradient(180deg,transparent calc(44px - var(--relayTope)),
-        #000 calc(44px + var(--relayLargo) - var(--relayTope)),#000 calc(100% - 18px + var(--relayFinal)),
+html[data-caras] #onlineList { --relaySube: 44px; mask-image: linear-gradient(180deg,transparent calc(44px - var(--relayTope)),
+        #000 calc(44px + var(--relayLargo,14px) - var(--relayTope)),#000 calc(100% - 18px + var(--relayFinal)),
         transparent calc(100% + var(--relayFinal))),
         linear-gradient(180deg,#000 calc(100% - 18px + var(--relayFinal)),transparent calc(100% + var(--relayFinal))); mask-size: 100% 100%, 8px 100%; mask-position: 0px 0px, right 0px top 0px; mask-repeat: no-repeat; transition: --relayTope 320ms cubic-bezier(0.3, 0.7, 0.2, 1), --relayFinal 320ms cubic-bezier(0.3, 0.7, 0.2, 1); margin-left: -32px !important; margin-right: -32px !important; padding-left: 32px !important; padding-right: 32px !important; margin-top: -26px !important; padding-top: 52px !important; }
-html[data-caras] #onlineList[data-velo-tope] { --relayTope: 60px; }
-html[data-caras] #onlineCuerpo > div:has(#onlineSearchField) { position: relative; z-index: 21; }
 html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]):hover { background: transparent !important; }
 html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) { z-index: 0; }
 html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]):hover { z-index: 2; }
@@ -335,15 +347,6 @@ html:is([data-np="3"], [data-np="2"]):not([data-zen]) #queueList { grid-area: li
   0% { opacity: 0; transform: translateY(10px) scale(0.98); }
   100% { opacity: 1; transform: none; }
 }
-html[data-cab~="1"] #onlineSearchField { width: 210px !important; min-width: 120px !important; }
-html[data-cab~="1"] [data-act="toggle-service"] { padding: 0px 8px !important; gap: 6px !important; }
-html[data-cab~="1"] [data-act="toggle-service"] span:last-child:not(:first-child) { display: none !important; }
-html[data-cab~="2"] [data-relay-cab] h3 { font-size: 20px !important; }
-html[data-cab~="2"] #relayModoOnline { margin-right: 6px; }
-html[data-cab~="2"] #relayModoOnline span { padding: 6px 9px; }
-html[data-cab~="2"] #relayVistaOnline { margin-right: 6px; }
-html[data-cab~="2"] #relayVistaOnline span { width: 28px; }
-html[data-cab~="3"] [data-act="toggle-service"] { font-size: 0px !important; gap: 0px !important; padding: 0px 9px !important; }
 @keyframes relayExtraEntra { 
   0% { opacity: 0; scale: 0.3; filter: blur(3px); }
   55% { opacity: 1; filter: none; }
@@ -765,10 +768,12 @@ html:not([data-arrastra]) :is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayD
   0%, 40% { box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),.75); background: rgba(var(--t0,255,42,58),.16); }
   100% { box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),0); }
 }
+html[data-llevancanciones] #sidebarRoot [data-act="navigate"]:is([data-id="playlists"], [data-id="flip"])::after { content: ""; position: absolute; inset: 1px; border-radius: 11px; pointer-events: none; border: 1.5px dashed rgba(var(--t0,255,42,58),.75); animation: 1.1s ease-in-out 0s infinite alternate none running plSeOfrece; }
 @keyframes plSeOfrece { 
   0% { opacity: 0.35; }
   100% { opacity: 1; }
 }
+html[data-llevancanciones] #sidebarRoot [data-act="navigate"]:is([data-id="playlists"], [data-id="flip"]).relaySoltarAqui::after { opacity: 0; animation: auto ease 0s 1 normal none running none; }
 @keyframes plFilaWeb { 
   0% { opacity: 0; translate: 0px 10px; scale: 0.97; }
   100% { opacity: 1; translate: 0px; scale: 1; }
@@ -901,7 +906,7 @@ html:not([data-arrastra]) :is(#relayDetalle, #relayDetalleSeVa).relayAlb .relayD
   0% { opacity: 0; transform: translateY(6px); }
   100% { opacity: 1; transform: none; }
 }
-html[data-caras] body #onlineList { grid-template-columns: repeat(auto-fill, minmax(calc(268.8px), 1fr)) !important; }
+html[data-caras] body #onlineList { grid-template-columns: repeat(auto-fill, minmax(calc(184.8px), 1fr)) !important; }
 .scp0:hover { border-color: rgba(255, 255, 255, 0.24) !important; }
 .scp1:hover { border-color: rgba(255, 255, 255, 0.2) !important; background: linear-gradient(100deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.024)) !important; }
 .scp2:hover { border-color: rgba(var(--t0,255,42,58),.5) !important; background: rgba(var(--t0,255,42,58),.14) !important; color: rgb(var(--t4,255,143,152)) !important; }
@@ -950,7 +955,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
 
   <div data-dc-tpl="7" id="onlineCuerpo" style="position: relative; width: 100%; height: 100%; box-sizing: border-box; padding: 22px 32px 0px; display: flex; flex-direction: column; overflow: hidden;">
 
-    <div data-dc-tpl="8" style="display: flex; align-items: flex-end; gap: 16px; flex: 0 0 auto; min-width: 0px;" data-relay-cab="">
+    <div data-dc-tpl="8" data-relay-cab="" style="display: flex; align-items: flex-end; gap: 16px; flex: 0 0 auto; min-width: 0px;">
       <div data-dc-tpl="9" style="min-width: 0px;">
         <h3 data-dc-tpl="10" style="margin-top:-3px;margin-right:0px;margin-bottom:-0.22em;margin-left:0px;font-style:normal;font-variant-caps:normal;font-variant-ligatures:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variant-alternates:normal;font-size-adjust:none;font-language-override:normal;font-kerning:auto;font-optical-sizing:auto;font-feature-settings:normal;font-variation-settings:normal;font-variant-position:normal;font-variant-emoji:normal;font-weight:800;font-stretch:normal;font-size:26px;line-height:1;font-family:Inter, sans-serif;padding-top:3px;padding-right:0px;padding-bottom:0.22em;padding-left:0px;letter-spacing:-0.025em;background-image:linear-gradient(100deg, rgb(255, 255, 255) 10%, rgb(var(--t3,255,154,162)) 55%, rgb(var(--t0,255,42,58)));background-position-x:0%;background-position-y:0%;background-size:auto;background-repeat:repeat;background-attachment:scroll;background-origin:padding-box;background-clip:text;background-color:rgba(0, 0, 0, 0);color:transparent;width:fit-content;max-width:100%;white-space-collapse:collapse;text-wrap-mode:nowrap">Online</h3>
         <div data-dc-tpl="11" style="margin: -3px 0px; font: 500 12px / 1 Inter, sans-serif; padding: 3px 0px; color: rgba(238, 238, 244, 0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span class="sc-interp">6 results · 8 services</span></div>
@@ -967,7 +972,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
         
         <div data-dc-tpl="18" style="display: flex; align-items: center; gap: 3px; height: 38px; box-sizing: border-box; padding: 3px; border-radius: 13px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(30px) saturate(160%); border: 1px solid rgba(255, 255, 255, 0.1); flex: 0 0 auto;">
           
-            <div id="relayModoOnline"><i class="relayCorre" style="transform: translateX(3px); width: 53px;"></i><span data-modo="songs" class="on">Songs</span><span data-modo="playlists">Playlists</span><span data-modo="artists">Artists</span></div><div id="relayVistaOnline"><i class="relayCorre" style="transform: translateX(31px); width: 28px;"></i><span data-vista="list" title="See it as a list"></span><span data-vista="covers" title="See it in detail" class="on"></span></div><span data-dc-tpl="20" data-act="toggle-service" data-id="audius" title="Click to put Audius first, right-click to switch it off" style="display: flex; align-items: center; gap: 7px; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; font: 600 11.5px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.62);">
+            <div id="relayModoOnline"><i class="relayCorre" style="transform: translateX(3px); width: 59px;"></i><span data-modo="songs" class="on">Songs</span><span data-modo="playlists">Playlists</span><span data-modo="artists">Artists</span></div><div id="relayVistaOnline"><i class="relayCorre" style="transform: translateX(37px); width: 34px;"></i><span data-vista="list" title="See it as a list"></span><span data-vista="covers" title="See it in detail" class="on"></span></div><span data-dc-tpl="20" data-act="toggle-service" data-id="audius" title="Click to put Audius first, right-click to switch it off" style="display: flex; align-items: center; gap: 7px; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; font: 600 11.5px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.62);">
               <span data-dc-tpl="21" style="width: 13px; height: 13px; flex: 0 0 auto; background-image: url(&quot;activos/logo-audius.webp&quot;); background-size: contain; background-position: center center; background-repeat: no-repeat;"></span><span class="sc-interp">Audius</span>
               
                 <span data-dc-tpl="23" style="font: 500 9.5px / 1 Inter, sans-serif; opacity: 0.6;"><span class="sc-interp">1</span></span>
@@ -1007,10 +1012,10 @@ html,body{margin:0;overflow:hidden;background:transparent}
               
             </span>
           
-            <span data-dc-tpl="20" data-act="toggle-service" data-id="youtube" title="Click to put YouTube first, right-click to switch it off" style="display: flex; align-items: center; gap: 7px; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; font: 600 11.5px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.62);">
+            <span data-dc-tpl="20" data-act="toggle-service" data-id="youtube" title="Sorting #3 by YouTube — click to stop, right-click to switch it off" style="display: flex; align-items: center; gap: 7px; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; font: 600 11.5px / 1 Inter, sans-serif; background: rgba(255, 74, 74, 0.18); box-shadow: rgba(255, 74, 74, 0.5) 0px 0px 0px 1px inset; color: rgb(252, 252, 253);">
               <span data-dc-tpl="21" style="width: 13px; height: 13px; flex: 0 0 auto; background-image: url(&quot;activos/logo-youtube.png&quot;); background-size: contain; background-position: center center; background-repeat: no-repeat;"></span><span class="sc-interp">YouTube</span>
               
-                <span data-dc-tpl="23" style="font: 500 9.5px / 1 Inter, sans-serif; opacity: 0.6;"><span class="sc-interp">1</span></span>
+                <span data-dc-tpl="23" style="font: 500 9.5px / 1 Inter, sans-serif; opacity: 0.6;"><span class="sc-interp">#3</span></span>
               
             </span>
           
@@ -1027,7 +1032,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
 
     
     
-      <div data-dc-tpl="25" id="onlineList" style="margin-top: 18px; flex: 1 1 auto; min-height: 0px; overflow: hidden auto; display: flex; flex-direction: column; gap: 6px; padding-bottom: 22px;" data-velo-tope="" class="relayVelada">
+      <div data-dc-tpl="25" id="onlineList" style="margin-top: 18px; flex: 1 1 auto; min-height: 0px; overflow: hidden auto; display: flex; flex-direction: column; gap: 6px; padding-bottom: 22px;" class="relayBarraPropia">
         
           <div data-dc-tpl="27" data-act="online-play" data-id="r0" data-redonda="0" data-disco="0" data-tinta="" class="scp1" style="position: relative; display: flex; align-items: center; gap: 14px; padding: 9px 12px; box-sizing: border-box; border-radius: 14px; min-width: 0px; cursor: pointer; flex: 0 0 auto; animation: 0.22s ease-out 0s 1 normal both running ronlrise; border: 1px solid rgba(255, 255, 255, 0.06); background: linear-gradient(100deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.016));">
 
@@ -1245,7 +1250,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
             </div>
           </div>
         
-      </div><div class="relayVelo" data-forma="0,614,1174,96,0,100" style="left: 0px; top: 614px; width: 1174px; height: 196px; --extra: 100px;"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
     
 
     
@@ -1268,11 +1273,11 @@ html,body{margin:0;overflow:hidden;background:transparent}
     
     
 
-  </div></div></div></div>
+  <div class="relayVelo fuera" data-forma="258,884,1662,96,0,100" style="left: 258px; top: 884px; width: 1662px; height: 196px; --extra: 100px;"><i></i><i></i><i></i><i></i><i></i></div><div class="relayVelo arriba fuera" data-forma="258,47,1662,96,82" style="left: 258px; top: 47px; width: 1662px; height: 178px; --extra: 82px;"><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div>
 
 
 
-<div class="relayBarra" style="left: 1432px; top: 88px; width: 8px; height: 722px; clip-path: inset(0px);" hidden=""><i style="top: 0px; height: 41.7px;"></i></div>
+<div class="relayBarra" hidden=""><i></i></div>
 <script src="tema.js"></script>
 <script>
 /* En la web, la rueda mueve la pagina, no lo de dentro de la demo: si no,
