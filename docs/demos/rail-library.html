@@ -22,7 +22,7 @@ html, body { margin: 0px; padding: 0px; height: 100%; background: transparent; o
 @property --luzC { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzD { syntax: "<number>"; inherits: false; initial-value: 0; }
 .relayBarraPropia::-webkit-scrollbar-thumb, .relayBarraPropia::-webkit-scrollbar-thumb:hover { background: transparent !important; }
-:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista)::-webkit-scrollbar-thumb { background: transparent !important; }
+:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista, .flTeclas, .flHist, .flAnaliza)::-webkit-scrollbar-thumb { background: transparent !important; }
 html:not([data-barras="always"]) :is(#relayWeb, #relayEscribe, #relayCopia .cvCaja, #relayQuitaVer .qvCaja, #relayCatVelo > div, .sbEditor, .sbDespPanel, #sala, #mover):not(:hover)::-webkit-scrollbar-thumb { background: transparent; }
 .relayBarra { position: fixed; z-index: 24; pointer-events: none; opacity: 0; transition: opacity 420ms; }
 .relayBarra > i { position: absolute; left: 0px; right: 0px; border-radius: 4px; pointer-events: auto; background: rgba(255, 255, 255, 0.12); transition: background 160ms; }
@@ -131,6 +131,8 @@ html:not([data-sinvelo]) :is(#albumGrid, #artistGrid, #artistList, #trackList) {
 :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada, .sbResultados)[data-velo-tope] { --relayTope: 34px; }
 html:not([data-sinvelo]) :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada, .sbResultados) { --relayLargo: 18px; }
 div:has(> #settingsGrid) > div:first-child:not(#settingsGrid) { position: relative; z-index: 21; }
+:is(#onlineList, #relayInicioOnline)[data-velo-tope] { --relayTope: 34px; }
+html:not([data-sinvelo]) :is(#onlineList, #relayInicioOnline) { --relayLargo: 18px; }
 div:has(> #settingsGrid) { overflow: visible !important; }
 :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada)::-webkit-scrollbar { display: none; width: 0px; }
 :is(#relayVistaOnline, #relayVistaArtistas, #relayVistaFicha) span:hover { color: rgb(242, 242, 244); }
@@ -504,10 +506,12 @@ html[data-pie][data-ladoseguido][data-conlado] .plCaja:is(.cartas, .artistas) { 
   0%, 40% { box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),.75); background: rgba(var(--t0,255,42,58),.16); }
   100% { box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),0); }
 }
+html[data-llevancanciones] #sidebarRoot [data-act="navigate"]:is([data-id="playlists"], [data-id="flip"])::after { content: ""; position: absolute; inset: 1px; border-radius: 11px; pointer-events: none; border: 1.5px dashed rgba(var(--t0,255,42,58),.75); animation: 1.1s ease-in-out 0s infinite alternate none running plSeOfrece; }
 @keyframes plSeOfrece { 
   0% { opacity: 0.35; }
   100% { opacity: 1; }
 }
+html[data-llevancanciones] #sidebarRoot [data-act="navigate"]:is([data-id="playlists"], [data-id="flip"]).relaySoltarAqui::after { opacity: 0; animation: auto ease 0s 1 normal none running none; }
 @keyframes plFilaWeb { 
   0% { opacity: 0; translate: 0px 10px; scale: 0.97; }
   100% { opacity: 1; translate: 0px; scale: 1; }
@@ -698,18 +702,21 @@ html,body{margin:0;overflow:hidden;background:transparent}
                 
 
                 
-
-                <span data-dc-tpl="80" style="font: 600 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Library</span></span>
-
-                
-                  <span data-dc-tpl="82" id="libraryCount" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; position: relative; flex: 0 0 auto; color: rgba(255, 255, 255, 0.55);"><span class="sc-interp">214</span></span>
-                
-                
                 
 
                 
-                  <div data-dc-tpl="91" data-act="toggle-expand" data-id="library" title="Show or hide the lists" style="margin-left: -6px; margin-right: -6px; width: 24px; height: 24px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; cursor: pointer; position: relative;">
-                    <svg data-dc-tpl="92" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width: 12px; height: 12px; display: block; flex: 0 0 auto; transform: rotate(90deg);"><path data-dc-tpl="93" d="M6 3.5 10.5 8 6 12.5"></path></svg>
+
+                <span data-dc-tpl="87" style="font: 600 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Library</span></span>
+
+                
+                  <span data-dc-tpl="89" id="libraryCount" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; position: relative; flex: 0 0 auto; color: rgba(255, 255, 255, 0.55);"><span class="sc-interp">214</span></span>
+                
+                
+                
+
+                
+                  <div data-dc-tpl="98" data-act="toggle-expand" data-id="library" title="Show or hide the lists" style="margin-left: -6px; margin-right: -6px; width: 24px; height: 24px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; cursor: pointer; position: relative;">
+                    <svg data-dc-tpl="99" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width: 12px; height: 12px; display: block; flex: 0 0 auto; transform: rotate(90deg);"><path data-dc-tpl="100" d="M6 3.5 10.5 8 6 12.5"></path></svg>
                   </div>
                 
               </div>
@@ -728,10 +735,10 @@ html,body{margin:0;overflow:hidden;background:transparent}
             
 
             
-              <div data-dc-tpl="101" data-act="open-source" data-id="35" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
-                <div data-dc-tpl="102" style="flex: 0 0 auto; width: 17px; height: 17px; background-image: url(&quot;arte/a1.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px;"></div>
-                <span data-dc-tpl="103" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Late night</span></span>
-                <span data-dc-tpl="104" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">64</span></span>
+              <div data-dc-tpl="108" data-act="open-source" data-id="35" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
+                <div data-dc-tpl="109" style="flex: 0 0 auto; width: 17px; height: 17px; background-image: url(&quot;arte/a1.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px;"></div>
+                <span data-dc-tpl="110" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Late night</span></span>
+                <span data-dc-tpl="111" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">64</span></span>
               </div>
             
 
@@ -744,10 +751,10 @@ html,body{margin:0;overflow:hidden;background:transparent}
             
 
             
-              <div data-dc-tpl="101" data-act="open-source" data-id="36" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
-                <div data-dc-tpl="102" style="flex: 0 0 auto; background-image: url(&quot;arte/a4.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px; width: 17px; height: 17px;"></div>
-                <span data-dc-tpl="103" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Workout</span></span>
-                <span data-dc-tpl="104" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">38</span></span>
+              <div data-dc-tpl="108" data-act="open-source" data-id="36" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
+                <div data-dc-tpl="109" style="flex: 0 0 auto; background-image: url(&quot;arte/a4.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px; width: 17px; height: 17px;"></div>
+                <span data-dc-tpl="110" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Workout</span></span>
+                <span data-dc-tpl="111" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">38</span></span>
               </div>
             
 
@@ -760,10 +767,10 @@ html,body{margin:0;overflow:hidden;background:transparent}
             
 
             
-              <div data-dc-tpl="101" data-act="open-source" data-id="38" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
-                <div data-dc-tpl="102" style="flex: 0 0 auto; background-image: url(&quot;arte/a7.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px; width: 17px; height: 17px;"></div>
-                <span data-dc-tpl="103" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Road trip</span></span>
-                <span data-dc-tpl="104" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">51</span></span>
+              <div data-dc-tpl="108" data-act="open-source" data-id="38" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
+                <div data-dc-tpl="109" style="flex: 0 0 auto; background-image: url(&quot;arte/a7.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px; width: 17px; height: 17px;"></div>
+                <span data-dc-tpl="110" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Road trip</span></span>
+                <span data-dc-tpl="111" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">51</span></span>
               </div>
             
 
@@ -776,10 +783,10 @@ html,body{margin:0;overflow:hidden;background:transparent}
             
 
             
-              <div data-dc-tpl="101" data-act="open-source" data-id="37" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
-                <div data-dc-tpl="102" style="flex: 0 0 auto; background-image: url(&quot;arte/a10.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px; width: 17px; height: 17px;"></div>
-                <span data-dc-tpl="103" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Throwbacks</span></span>
-                <span data-dc-tpl="104" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">27</span></span>
+              <div data-dc-tpl="108" data-act="open-source" data-id="37" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
+                <div data-dc-tpl="109" style="flex: 0 0 auto; background-image: url(&quot;arte/a10.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px; width: 17px; height: 17px;"></div>
+                <span data-dc-tpl="110" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Throwbacks</span></span>
+                <span data-dc-tpl="111" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">27</span></span>
               </div>
             
 
@@ -792,10 +799,10 @@ html,body{margin:0;overflow:hidden;background:transparent}
             
 
             
-              <div data-dc-tpl="101" data-act="open-source" data-id="55" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
-                <div data-dc-tpl="102" style="flex: 0 0 auto; width: 17px; height: 17px; background-image: url(&quot;arte/a13.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px;"></div>
-                <span data-dc-tpl="103" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Sunday morning</span></span>
-                <span data-dc-tpl="104" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">19</span></span>
+              <div data-dc-tpl="108" data-act="open-source" data-id="55" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
+                <div data-dc-tpl="109" style="flex: 0 0 auto; width: 17px; height: 17px; background-image: url(&quot;arte/a13.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px;"></div>
+                <span data-dc-tpl="110" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Sunday morning</span></span>
+                <span data-dc-tpl="111" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">19</span></span>
               </div>
             
 
@@ -810,9 +817,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
             
 
             
-              <div data-dc-tpl="106" data-act="new-list" class="scp2" style="display: flex; align-items: center; gap: 11px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; margin-top: 7px; margin-left: 24px; border-radius: 11px; border: 1px dashed rgba(255, 255, 255, 0.14); min-width: 0px; cursor: pointer;">
-                <svg data-dc-tpl="107" width="12" height="12" viewBox="0 0 512 512" style="flex: 0 0 auto; display: block; color: rgba(238, 238, 244, 0.5);"><path data-dc-tpl="108" d="M256 34V478M34 256H478" fill="none" stroke="currentColor" stroke-width="64" stroke-linecap="round"></path></svg>
-                <span data-dc-tpl="109" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; color: rgba(238, 238, 244, 0.5); min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">New list</span></span>
+              <div data-dc-tpl="113" data-act="new-list" class="scp2" style="display: flex; align-items: center; gap: 11px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; margin-top: 7px; margin-left: 24px; border-radius: 11px; border: 1px dashed rgba(255, 255, 255, 0.14); min-width: 0px; cursor: pointer;">
+                <svg data-dc-tpl="114" width="12" height="12" viewBox="0 0 512 512" style="flex: 0 0 auto; display: block; color: rgba(238, 238, 244, 0.5);"><path data-dc-tpl="115" d="M256 34V478M34 256H478" fill="none" stroke="currentColor" stroke-width="64" stroke-linecap="round"></path></svg>
+                <span data-dc-tpl="116" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; color: rgba(238, 238, 244, 0.5); min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">New list</span></span>
               </div>
             
 
@@ -844,8 +851,11 @@ html,body{margin:0;overflow:hidden;background:transparent}
                 
 
                 
+                
 
-                <span data-dc-tpl="80" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Albums</span></span>
+                
+
+                <span data-dc-tpl="87" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Albums</span></span>
 
                 
                 
@@ -891,8 +901,11 @@ html,body{margin:0;overflow:hidden;background:transparent}
                 
 
                 
+                
 
-                <span data-dc-tpl="80" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Artists</span></span>
+                
+
+                <span data-dc-tpl="87" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Artists</span></span>
 
                 
                 
@@ -927,64 +940,20 @@ html,body{margin:0;overflow:hidden;background:transparent}
 
                 
                 
-                  <svg data-dc-tpl="70" viewBox="0 0 14 11" fill="currentColor" style="width: 14px; height: 11px; flex: 0 0 auto; display: block; overflow: visible;">
-                    <path data-dc-tpl="71" d="M.85.85 4.5 3.25.85 5.65Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
-                    <rect data-dc-tpl="72" x="7" y="0" width="7" height="2" rx="1"></rect>
-                    <rect data-dc-tpl="73" x="7" y="4.5" width="7" height="2" rx="1"></rect>
-                    <rect data-dc-tpl="74" x="0" y="9" width="14" height="2" rx="1"></rect>
+
+                
+                
+                  <svg data-dc-tpl="77" viewBox="0 0 14 11" fill="currentColor" style="width: 14px; height: 11px; flex: 0 0 auto; display: block; overflow: visible;">
+                    <path data-dc-tpl="78" d="M.85.85 4.5 3.25.85 5.65Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+                    <rect data-dc-tpl="79" x="7" y="0" width="7" height="2" rx="1"></rect>
+                    <rect data-dc-tpl="80" x="7" y="4.5" width="7" height="2" rx="1"></rect>
+                    <rect data-dc-tpl="81" x="0" y="9" width="14" height="2" rx="1"></rect>
                   </svg>
                 
 
                 
 
-                <span data-dc-tpl="80" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Playlists</span></span>
-
-                
-                
-                
-
-                
-              </div>
-            
-
-            
-
-            
-
-            
-
-          
-
-            
-              <div data-dc-tpl="11" data-act="navigate" data-id="soundboard" class="scp0" style="position: relative; display: flex; align-items: center; gap: 12px; padding: 9px 12px; box-sizing: border-box; border-radius: 12px; min-height: 33.5px; min-width: 0px; cursor: pointer; overflow: hidden; color: rgba(238, 238, 244, 0.6);">
-                
-
-                
-                
-                
-                
-                
-                
-                
-
-                
-                
-                  <div data-dc-tpl="63" style="width: 14px; height: 14px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
-                    <svg data-dc-tpl="64" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" style="width: 17px; height: 17px; flex: 0 0 auto; display: block;">
-                    <rect data-dc-tpl="65" x="2.5" y="2.5" width="8.5" height="8.5" rx="2.4"></rect>
-                    <rect data-dc-tpl="66" x="13" y="2.5" width="8.5" height="8.5" rx="2.4"></rect>
-                    <rect data-dc-tpl="67" x="2.5" y="13" width="8.5" height="8.5" rx="2.4"></rect>
-                    <path data-dc-tpl="68" d="M15.4,13h3.7a2.4,2.4 0 0 1 2.4,2.4v3.7a2.4,2.4 0 0 1 -2.4,2.4h-3.7a2.4,2.4 0 0 1 -2.4,-2.4v-3.7a2.4,2.4 0 0 1 2.4,-2.4z M14.8,16.4h1.3v2.9h-1.3z M16.6,14.9h1.3v5.8h-1.3z M18.4,16.9h1.3v1.9h-1.3z"></path>
-                  </svg>
-                  </div>
-                
-
-                
-                
-
-                
-
-                <span data-dc-tpl="80" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Soundboard</span></span>
+                <span data-dc-tpl="87" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Playlists</span></span>
 
                 
                 
@@ -1035,8 +1004,112 @@ html,body{margin:0;overflow:hidden;background:transparent}
                 
 
                 
+                
 
-                <span data-dc-tpl="80" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Online</span></span>
+                
+
+                <span data-dc-tpl="87" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Online</span></span>
+
+                
+                
+                
+
+                
+              </div>
+            
+
+            
+
+            
+
+            
+
+          
+
+            
+              <div data-dc-tpl="11" data-act="navigate" data-id="soundboard" class="scp0" style="position: relative; display: flex; align-items: center; gap: 12px; padding: 9px 12px; box-sizing: border-box; border-radius: 12px; min-height: 33.5px; min-width: 0px; cursor: pointer; overflow: hidden; color: rgba(238, 238, 244, 0.6);">
+                
+
+                
+                
+                
+                
+                
+                
+                
+
+                
+                
+                  <div data-dc-tpl="63" style="width: 14px; height: 14px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                    <svg data-dc-tpl="64" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" style="width: 17px; height: 17px; flex: 0 0 auto; display: block;">
+                    <rect data-dc-tpl="65" x="2.5" y="2.5" width="8.5" height="8.5" rx="2.4"></rect>
+                    <rect data-dc-tpl="66" x="13" y="2.5" width="8.5" height="8.5" rx="2.4"></rect>
+                    <rect data-dc-tpl="67" x="2.5" y="13" width="8.5" height="8.5" rx="2.4"></rect>
+                    <path data-dc-tpl="68" d="M15.4,13h3.7a2.4,2.4 0 0 1 2.4,2.4v3.7a2.4,2.4 0 0 1 -2.4,2.4h-3.7a2.4,2.4 0 0 1 -2.4,-2.4v-3.7a2.4,2.4 0 0 1 2.4,-2.4z M14.8,16.4h1.3v2.9h-1.3z M16.6,14.9h1.3v5.8h-1.3z M18.4,16.9h1.3v1.9h-1.3z"></path>
+                  </svg>
+                  </div>
+                
+
+                
+                
+
+                
+                
+
+                
+
+                <span data-dc-tpl="87" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Soundboard</span></span>
+
+                
+                
+                
+
+                
+              </div>
+            
+
+            
+
+            
+
+            
+
+          
+
+            
+              <div data-dc-tpl="11" data-act="navigate" data-id="flip" class="scp0" style="position: relative; display: flex; align-items: center; gap: 12px; padding: 9px 12px; box-sizing: border-box; border-radius: 12px; min-height: 33.5px; min-width: 0px; cursor: pointer; overflow: hidden; color: rgba(238, 238, 244, 0.6);">
+                
+
+                
+                
+                
+                
+                
+                
+                
+
+                
+                
+
+                
+                
+                  <div data-dc-tpl="70" style="width: 14px; height: 14px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                    <svg data-dc-tpl="71" viewBox="0 0 24 24" fill="currentColor" style="width: 19px; height: 19px; flex: 0 0 auto; display: block;">
+                    <g data-dc-tpl="72" transform="rotate(-45 12 12)">
+                      <path data-dc-tpl="73" d="M2.129 10.4A10 10 0 0 1 21.871 10.4H16.313A4.6 4.6 0 0 0 7.687 10.4Z"></path>
+                      <path data-dc-tpl="74" d="M2.129 13.6A10 10 0 0 0 21.871 13.6H16.313A4.6 4.6 0 0 1 7.687 13.6Z"></path>
+                      <circle data-dc-tpl="75" cx="12" cy="12" r="2.3"></circle>
+                    </g>
+                  </svg>
+                  </div>
+                
+
+                
+                
+
+                
+
+                <span data-dc-tpl="87" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Remix</span></span>
 
                 
                 
@@ -1094,12 +1167,15 @@ html,body{margin:0;overflow:hidden;background:transparent}
                 
 
                 
+                
 
-                <span data-dc-tpl="80" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Mixer</span></span>
+                
+
+                <span data-dc-tpl="87" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Mixer</span></span>
 
                 
                 
-                  <div data-dc-tpl="84" style="margin-left: auto; width: 7px; height: 7px; border-radius: 50%; position: relative; flex: 0 0 auto; background: rgb(53, 208, 127); box-shadow: rgb(53, 208, 127) 0px 0px 10px;"></div>
+                  <div data-dc-tpl="91" style="margin-left: auto; width: 7px; height: 7px; border-radius: 50%; position: relative; flex: 0 0 auto; background: rgb(53, 208, 127); box-shadow: rgb(53, 208, 127) 0px 0px 10px;"></div>
                 
                 
 
@@ -1140,8 +1216,11 @@ html,body{margin:0;overflow:hidden;background:transparent}
                 
 
                 
+                
 
-                <span data-dc-tpl="80" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Settings</span></span>
+                
+
+                <span data-dc-tpl="87" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Settings</span></span>
 
                 
                 
@@ -1178,15 +1257,18 @@ html,body{margin:0;overflow:hidden;background:transparent}
                 
 
                 
-                  <div data-dc-tpl="76" style="width: 14px; height: 14px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
-                    <svg data-dc-tpl="77" viewBox="0 0 800 800" fill="currentColor" style="width: 16px; height: 16px; flex: 0 0 auto; display: block;">
-                    <path data-dc-tpl="78" d="m327.78 577.78l-147.37 184.2c-19.22 24.03-48.32 38.02-79.1 38.02-55.95 0-101.31-45.36-101.31-101.31 0-30.77 13.99-59.88 38.02-79.11l184.2-147.36-34.49-34.49c-24.16-24.16-37.73-56.92-37.73-91.09 0-30.14 10.57-59.320 29.86-82.47l28.91-34.69 361.75 361.75-34.69 28.91c-23.15 19.29-52.33 29.86-82.47 29.86-34.17 0-66.93-13.57-91.09-37.730z"></path>
-                    <path data-dc-tpl="79" d="m800 400l-152.34 126.95-374.61-374.61 126.95-152.34z"></path>
+                
+
+                
+                  <div data-dc-tpl="83" style="width: 14px; height: 14px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;">
+                    <svg data-dc-tpl="84" viewBox="0 0 800 800" fill="currentColor" style="width: 16px; height: 16px; flex: 0 0 auto; display: block;">
+                    <path data-dc-tpl="85" d="m327.78 577.78l-147.37 184.2c-19.22 24.03-48.32 38.02-79.1 38.02-55.95 0-101.31-45.36-101.31-101.31 0-30.77 13.99-59.88 38.02-79.11l184.2-147.36-34.49-34.49c-24.16-24.16-37.73-56.92-37.73-91.09 0-30.14 10.57-59.320 29.86-82.47l28.91-34.69 361.75 361.75-34.69 28.91c-23.15 19.29-52.33 29.86-82.47 29.86-34.17 0-66.93-13.57-91.09-37.730z"></path>
+                    <path data-dc-tpl="86" d="m800 400l-152.34 126.95-374.61-374.61 126.95-152.34z"></path>
                   </svg>
                   </div>
                 
 
-                <span data-dc-tpl="80" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Themes</span></span>
+                <span data-dc-tpl="87" style="font: 500 13.5px / 1 Inter, sans-serif; padding: 4px 0px; margin: -4px 0px; position: relative; min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">Themes</span></span>
 
                 
                 
@@ -1208,38 +1290,38 @@ html,body{margin:0;overflow:hidden;background:transparent}
     
   </div>
 
-  <div data-dc-tpl="110" style="flex: 0 0 auto; padding: 14px; box-sizing: border-box; border-radius: 14px; background: linear-gradient(120deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)); border: 1px solid rgba(255, 255, 255, 0.08); min-width: 0px;">
-    <div data-dc-tpl="111" style="display: flex; justify-content: space-between; gap: 10px; font: 700 9px / 1 Inter, sans-serif; letter-spacing: 0.12em; color: rgba(238, 238, 244, 0.4);">
-      <span data-dc-tpl="112" style="white-space: nowrap;">LIBRARY</span>
-      <span data-dc-tpl="113" id="footerTotal" style="white-space: nowrap;"><span class="sc-interp">214 SONGS</span></span>
+  <div data-dc-tpl="117" style="flex: 0 0 auto; padding: 14px; box-sizing: border-box; border-radius: 14px; background: linear-gradient(120deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)); border: 1px solid rgba(255, 255, 255, 0.08); min-width: 0px;">
+    <div data-dc-tpl="118" style="display: flex; justify-content: space-between; gap: 10px; font: 700 9px / 1 Inter, sans-serif; letter-spacing: 0.12em; color: rgba(238, 238, 244, 0.4);">
+      <span data-dc-tpl="119" style="white-space: nowrap;">LIBRARY</span>
+      <span data-dc-tpl="120" id="footerTotal" style="white-space: nowrap;"><span class="sc-interp">214 SONGS</span></span>
     </div>
-    <div data-dc-tpl="114" style="margin-top: 10px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); overflow: hidden;">
-      <div data-dc-tpl="115" id="scanProgress" style="height: 100%; background: linear-gradient(90deg,rgb(var(--t1,196,18,32)),rgb(var(--t0,255,42,58))); width: 100%;"></div>
+    <div data-dc-tpl="121" style="margin-top: 10px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); overflow: hidden;">
+      <div data-dc-tpl="122" id="scanProgress" style="height: 100%; background: linear-gradient(90deg,rgb(var(--t1,196,18,32)),rgb(var(--t0,255,42,58))); width: 100%;"></div>
     </div>
-    <div data-dc-tpl="116" id="footerCaption" style="margin-top: 9px; font: 500 11px / 1.4 Inter, sans-serif; color: rgba(238, 238, 244, 0.45); min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">6 sources · Checked seconds ago</span></div>
-    <div data-dc-tpl="117" id="footerActions" style="margin-top: 11px; display: flex; gap: 6px;">
-      <div data-dc-tpl="118" id="reloadBtn" data-act="reload" title="Reload artists" class="scp3" style="flex: 1 1 0%; min-width: 0px; display: flex; align-items: center; justify-content: center; gap: 6px; height: 28px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09); font: 700 9px / 1 Inter, sans-serif; letter-spacing: 0.1em; color: rgba(238, 238, 244, 0.62); cursor: pointer; user-select: none;">
-        <span data-dc-tpl="119" id="reloadSpin" style="width:10px;height:10px;border-top-left-radius:50%;border-top-right-radius:50%;border-bottom-right-radius:50%;border-bottom-left-radius:50%;border-top-color:rgb(var(--t0,255,42,58));border-top-style:solid;border-top-width:2px;border-right-color:rgba(var(--t0,255,42,58),0.25);border-right-style:solid;border-right-width:2px;border-bottom-color:rgba(var(--t0,255,42,58),0.25);border-bottom-style:solid;border-bottom-width:2px;border-left-color:rgba(var(--t0,255,42,58),0.25);border-left-style:solid;border-left-width:2px;border-image-source:none;border-image-slice:100%;border-image-width:1;border-image-outset:0;border-image-repeat:stretch;flex-grow:0;flex-shrink:0;flex-basis:auto;display:none"></span>
-        <span data-dc-tpl="120" id="reloadText" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span class="sc-interp">RELOAD</span></span>
+    <div data-dc-tpl="123" id="footerCaption" style="margin-top: 9px; font: 500 11px / 1.4 Inter, sans-serif; color: rgba(238, 238, 244, 0.45); min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="sc-interp">6 sources · Checked seconds ago</span></div>
+    <div data-dc-tpl="124" id="footerActions" style="margin-top: 11px; display: flex; gap: 6px;">
+      <div data-dc-tpl="125" id="reloadBtn" data-act="reload" title="Reload library" class="scp3" style="flex: 1 1 0%; min-width: 0px; display: flex; align-items: center; justify-content: center; gap: 6px; height: 28px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09); font: 700 9px / 1 Inter, sans-serif; letter-spacing: 0.1em; color: rgba(238, 238, 244, 0.62); cursor: pointer; user-select: none;">
+        <span data-dc-tpl="126" id="reloadSpin" style="width:10px;height:10px;border-top-left-radius:50%;border-top-right-radius:50%;border-bottom-right-radius:50%;border-bottom-left-radius:50%;border-top-color:rgb(var(--t0,255,42,58));border-top-style:solid;border-top-width:2px;border-right-color:rgba(var(--t0,255,42,58),0.25);border-right-style:solid;border-right-width:2px;border-bottom-color:rgba(var(--t0,255,42,58),0.25);border-bottom-style:solid;border-bottom-width:2px;border-left-color:rgba(var(--t0,255,42,58),0.25);border-left-style:solid;border-left-width:2px;border-image-source:none;border-image-slice:100%;border-image-width:1;border-image-outset:0;border-image-repeat:stretch;flex-grow:0;flex-shrink:0;flex-basis:auto;display:none"></span>
+        <span data-dc-tpl="127" id="reloadText" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span class="sc-interp">RELOAD</span></span>
       </div>
-      <div data-dc-tpl="121" data-act="open-party" title="Listening party: listen together with friends, in sync" class="scp4" style="flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09); display: flex; align-items: center; justify-content: center; cursor: pointer; color: rgba(238, 238, 244, 0.7);">
-        <svg data-dc-tpl="122" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle data-dc-tpl="123" cx="9" cy="8" r="3.5"></circle><path data-dc-tpl="124" d="M2.5 20c1-3.6 3.6-5.5 6.5-5.5s5.5 1.9 6.5 5.5"></path><path data-dc-tpl="125" d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.5.8 2.5 2.5 3 5.2"></path></svg>
+      <div data-dc-tpl="128" data-act="open-party" title="Listening party: listen together with friends, in sync" class="scp4" style="flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09); display: flex; align-items: center; justify-content: center; cursor: pointer; color: rgba(238, 238, 244, 0.7);">
+        <svg data-dc-tpl="129" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle data-dc-tpl="130" cx="9" cy="8" r="3.5"></circle><path data-dc-tpl="131" d="M2.5 20c1-3.6 3.6-5.5 6.5-5.5s5.5 1.9 6.5 5.5"></path><path data-dc-tpl="132" d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.5.8 2.5 2.5 3 5.2"></path></svg>
       </div>
-      <div data-dc-tpl="126" data-act="open-recap" title="Your Relay Recap: your top songs and artists, as an image to share" class="scp5" style="flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; background: rgba(var(--t0,255,42,58),.12); border: 1px solid rgba(var(--t0,255,42,58),.32); display: flex; align-items: center; justify-content: center; cursor: pointer; color: rgb(var(--t4,255,143,152));">
-        <svg data-dc-tpl="127" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path data-dc-tpl="128" d="M5 20V13M12 20V5M19 20v-9"></path></svg>
+      <div data-dc-tpl="133" data-act="open-recap" title="Your Relay Recap: your top songs and artists, as an image to share" class="scp5" style="flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; background: rgba(var(--t0,255,42,58),.12); border: 1px solid rgba(var(--t0,255,42,58),.32); display: flex; align-items: center; justify-content: center; cursor: pointer; color: rgb(var(--t4,255,143,152));">
+        <svg data-dc-tpl="134" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path data-dc-tpl="135" d="M5 20V13M12 20V5M19 20v-9"></path></svg>
       </div>
-      <div data-dc-tpl="129" id="sleepTimerBtn" data-act="sleep-timer" title="Sleep timer: stop the music after a while" class="scp4" style="position: relative; flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09); display: flex; align-items: center; justify-content: center; cursor: pointer; color: rgba(238, 238, 244, 0.7);">
-        <svg data-dc-tpl="130" width="14" height="14" viewBox="0 0 512 512" fill="currentColor"><mask data-dc-tpl="131" id="sleepTimerManecillas"><rect data-dc-tpl="132" width="512" height="512" fill="#fff"></rect><path data-dc-tpl="133" d="M248 196v100h88" fill="none" stroke="#000" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"></path></mask><rect data-dc-tpl="134" x="192" y="6" width="112" height="38" rx="19"></rect><path data-dc-tpl="135" d="M424 82l44 44" stroke="currentColor" stroke-width="40" stroke-linecap="round"></path><circle data-dc-tpl="136" cx="248" cy="292" r="214" mask="url(#sleepTimerManecillas)"></circle></svg>
+      <div data-dc-tpl="136" id="sleepTimerBtn" data-act="sleep-timer" title="Sleep timer: stop the music after a while" class="scp4" style="position: relative; flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09); display: flex; align-items: center; justify-content: center; cursor: pointer; color: rgba(238, 238, 244, 0.7);">
+        <svg data-dc-tpl="137" width="14" height="14" viewBox="0 0 512 512" fill="currentColor"><mask data-dc-tpl="138" id="sleepTimerManecillas"><rect data-dc-tpl="139" width="512" height="512" fill="#fff"></rect><path data-dc-tpl="140" d="M248 196v100h88" fill="none" stroke="#000" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"></path></mask><rect data-dc-tpl="141" x="192" y="6" width="112" height="38" rx="19"></rect><path data-dc-tpl="142" d="M424 82l44 44" stroke="currentColor" stroke-width="40" stroke-linecap="round"></path><circle data-dc-tpl="143" cx="248" cy="292" r="214" mask="url(#sleepTimerManecillas)"></circle></svg>
       <span class="sleepQueda"></span></div>
-      <div data-dc-tpl="137" data-act="navigate" data-id="settings" title="Library sources" class="scp6" style="flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09); display: flex; align-items: center; justify-content: center; cursor: pointer;">
-        <span data-dc-tpl="138" style="width: 11px; height: 11px; border-radius: 3px; border: 1.6px solid rgba(238, 238, 244, 0.62); box-sizing: border-box;"></span>
+      <div data-dc-tpl="144" data-act="navigate" data-id="settings" title="Library sources" class="scp6" style="flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09); display: flex; align-items: center; justify-content: center; cursor: pointer;">
+        <span data-dc-tpl="145" style="width: 11px; height: 11px; border-radius: 3px; border: 1.6px solid rgba(238, 238, 244, 0.62); box-sizing: border-box;"></span>
       </div>
     </div>
   </div></div></div></div>
 
 
 
-<div class="relayBarra" style="left: 234.8px; top: 22px; width: 8px; height: 487.6px; clip-path: inset(0px);"><i style="top: 0px; height: 372.4px;"></i></div>
+<div class="relayBarra" hidden=""><i></i></div>
 <script src="tema.js"></script>
 <script>
 /* En la web, la rueda mueve la pagina, no lo de dentro de la demo: si no,
