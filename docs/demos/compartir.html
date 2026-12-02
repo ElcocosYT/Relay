@@ -1,5 +1,5 @@
 <!doctype html>
-<html >
+<html data-album-playlists="1" data-disco-playlists="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -277,7 +277,7 @@ html, body { margin: 0px; padding: 0px; height: 100%; background: transparent; o
 @property --luzB { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzC { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzD { syntax: "<number>"; inherits: false; initial-value: 0; }
-:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista)::-webkit-scrollbar-thumb { background: transparent !important; }
+:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista, .flTeclas, .flHist, .flAnaliza)::-webkit-scrollbar-thumb { background: transparent !important; }
 html:not([data-barras="always"]) :is(#relayWeb, #relayEscribe, #relayCopia .cvCaja, #relayQuitaVer .qvCaja, #relayCatVelo > div, .sbEditor, .sbDespPanel, #sala, #mover):not(:hover)::-webkit-scrollbar-thumb { background: transparent; }
 html[data-pie][data-ladoseguido][data-conlado]:has(#albumsRoot, #artistsRoot) { padding-left: 0px !important; }
 html[data-pie][data-ladoseguido][data-conlado] :is(#albumsCuerpo, #artistsCuerpo) { padding-left: calc(32px + var(--rail)) !important; }
@@ -370,6 +370,8 @@ html:not([data-sinvelo]) :is(#albumGrid, #artistGrid, #artistList, #trackList) {
 :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada, .sbResultados)[data-velo-tope] { --relayTope: 34px; }
 html:not([data-sinvelo]) :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada, .sbResultados) { --relayLargo: 18px; }
 div:has(> #settingsGrid) > div:first-child:not(#settingsGrid) { position: relative; z-index: 21; }
+:is(#onlineList, #relayInicioOnline)[data-velo-tope] { --relayTope: 34px; }
+html:not([data-sinvelo]) :is(#onlineList, #relayInicioOnline) { --relayLargo: 18px; }
 div:has(> #settingsGrid) { overflow: visible !important; }
 :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada)::-webkit-scrollbar { display: none; width: 0px; }
 :is(#relayVistaOnline, #relayVistaArtistas, #relayVistaFicha) span:hover { color: rgb(242, 242, 244); }
@@ -727,10 +729,12 @@ html[data-pie][data-ladoseguido][data-conlado] .plCaja:is(.cartas, .artistas) { 
   0%, 40% { box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),.75); background: rgba(var(--t0,255,42,58),.16); }
   100% { box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),0); }
 }
+html[data-llevancanciones] #sidebarRoot [data-act="navigate"]:is([data-id="playlists"], [data-id="flip"])::after { content: ""; position: absolute; inset: 1px; border-radius: 11px; pointer-events: none; border: 1.5px dashed rgba(var(--t0,255,42,58),.75); animation: 1.1s ease-in-out 0s infinite alternate none running plSeOfrece; }
 @keyframes plSeOfrece { 
   0% { opacity: 0.35; }
   100% { opacity: 1; }
 }
+html[data-llevancanciones] #sidebarRoot [data-act="navigate"]:is([data-id="playlists"], [data-id="flip"]).relaySoltarAqui::after { opacity: 0; animation: auto ease 0s 1 normal none running none; }
 @keyframes plFilaWeb { 
   0% { opacity: 0; translate: 0px 10px; scale: 0.97; }
   100% { opacity: 1; translate: 0px; scale: 1; }
@@ -860,8 +864,8 @@ html,body{margin:0;overflow:hidden;background:transparent}
 #compartir{transition:none!important;animation:none!important}
 </style>
 </head>
-<body data-vista="artists" class="">
-<div class="recorte" style="position:absolute;left:0;top:0;width:1440px;height:810px;transform:translate(-202px,-31px)"><div id="compartir" role="dialog" class="abierto listo">
+<body data-vista="flip" class="">
+<div class="recorte" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform:translate(-442px,-166px)"><div id="compartir" role="dialog" class="abierto listo">
       <div class="vista"><div class="gira"></div><img src="arte/a29.png" class="" style="" alt=""></div>
       <div class="lado">
         <div class="cierra" role="button" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></div>
