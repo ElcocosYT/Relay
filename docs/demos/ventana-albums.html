@@ -1,5 +1,5 @@
 <!doctype html>
-<html >
+<html data-album-playlists="1" data-disco-playlists="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,6 +24,7 @@ body[data-vista="settings"] #bgSettings, body[data-vista="themes"] #bgSettings {
 #bgAlbum { zoom: 1; left: -105px; top: 50%; margin-top: -550px; width: 1100px; height: 1100px; background: radial-gradient(circle at center,
     rgba(var(--albAcento, var(--t0,255,42,58)), .42),
     rgba(var(--albAcento, var(--t0,255,42,58)), 0) 68%); filter: blur(66px); opacity: 0; transition: opacity 520ms; animation: 24s ease-in-out 0s infinite normal none running albdrift; }
+html[data-album-playlists] body[data-vista="playlists"] #bgAlbum { opacity: 1; --albAcento: var(--acento-playlists, var(--t0,255,42,58)); }
 #bgNowCover { left: var(--npX, 380px); top: var(--npY, 50%); width: var(--npTam, 760px); height: var(--npTam, 760px); margin: calc(var(--npTam, 760px) / -2) 0 0 calc(var(--npTam, 760px) / -2); background: radial-gradient(circle at center,
     rgba(var(--npAcento, var(--t0,255,42,58)), .36),
     rgba(var(--npAcento, var(--t0,255,42,58)), 0) 68%); filter: blur(66px); opacity: 0; transition: opacity 520ms; }
@@ -35,7 +36,9 @@ body[data-vista="settings"] #bgSettings, body[data-vista="themes"] #bgSettings {
 .bgDisco { position: absolute; inset: 0px; z-index: 1; pointer-events: none; clip-path: inset(100%); opacity: 0; transition: opacity 520ms; }
 .bgDisco > div { position: absolute; left: 0px; top: 0px; width: 0px; height: 0px; will-change: transform; }
 .bgDisco > div > div { position: absolute; inset: 0px 0px -140px; background: none center center / cover no-repeat; filter: blur(80px) saturate(160%); opacity: 0.55; }
+html[data-disco-albums] body[data-vista="albums"] #bgDisco-albums, html[data-disco-playlists] body[data-vista="playlists"] #bgDisco-playlists, html[data-disco-online] body[data-vista="online"] #bgDisco-online, html[data-disco-artists] body[data-vista="artists"] #bgDisco-artists { opacity: 1; }
 #titlebar { transition: background-color 520ms; }
+html:not([data-sinluz]):not([data-barraseguida])[data-artarriba][data-artde="artists"] body[data-vista="artists"]:not(.zen):not(.ahora) #titlebar, html:not([data-sinluz]):not([data-barraseguida])[data-artarriba][data-artde="online"] body[data-vista="online"]:not(.zen):not(.ahora) #titlebar, html:not([data-sinluz]):not([data-barraseguida])[data-album-online] body[data-vista="online"]:not(.zen):not(.ahora) #titlebar, html:not([data-sinluz]):not([data-barraseguida])[data-album-albums] body[data-vista="albums"]:not(.zen):not(.ahora) #titlebar, html:not([data-sinluz]):not([data-barraseguida])[data-album-playlists] body[data-vista="playlists"]:not(.zen):not(.ahora) #titlebar, html:not([data-sinluz]):not([data-barraseguida])[data-album-artists] body[data-vista="artists"]:not(.zen):not(.ahora) #titlebar { background-color: transparent; backdrop-filter: blur(36px) saturate(160%); }
 @keyframes albdrift { 
   0% { transform: translate3d(0px, 0px, 0px) scale(1); }
   33% { transform: translate3d(38px, -30px, 0px) scale(1.08); }
@@ -85,7 +88,7 @@ iframe { border: 0px; display: block; width: 100%; height: 100%; background: tra
 #lienzo { grid-area: 2 / 2 / span 2; position: relative; overflow: hidden; }
 #lienzo > iframe { position: absolute; inset: 0px; width: 100%; height: 100%; transition: transform 460ms cubic-bezier(0.22, 0.61, 0.36, 1); will-change: transform; }
 #lienzo > iframe.vista { visibility: hidden; }
-body[data-vista="library"] #main, body[data-vista="albums"] #albums, body[data-vista="soundboard"] #soundboard, body[data-vista="artists"] #artists, body[data-vista="playlists"] #playlists, body[data-vista="online"] #online { visibility: visible; }
+body[data-vista="library"] #main, body[data-vista="albums"] #albums, body[data-vista="soundboard"] #soundboard, body[data-vista="flip"] #flip, body[data-vista="artists"] #artists, body[data-vista="playlists"] #playlists, body[data-vista="online"] #online { visibility: visible; }
 body[data-vista="mixer"] #lienzo > iframe.vista, body[data-vista="settings"] #lienzo > iframe.vista, body[data-vista="themes"] #lienzo > iframe.vista { transform: translateX(-100%); }
 #lienzo > iframe.vista { transition: transform 460ms cubic-bezier(0.22, 0.61, 0.36, 1), visibility; }
 @keyframes flotanteEntra { 
@@ -386,7 +389,7 @@ html, body { margin: 0px; padding: 0px; height: 100%; background: transparent; o
 @property --luzC { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzD { syntax: "<number>"; inherits: false; initial-value: 0; }
 .relayBarraPropia::-webkit-scrollbar-thumb, .relayBarraPropia::-webkit-scrollbar-thumb:hover { background: transparent !important; }
-:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista)::-webkit-scrollbar-thumb { background: transparent !important; }
+:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista, .flTeclas, .flHist, .flAnaliza)::-webkit-scrollbar-thumb { background: transparent !important; }
 html:not([data-barras="always"]) :is(#relayWeb, #relayEscribe, #relayCopia .cvCaja, #relayQuitaVer .qvCaja, #relayCatVelo > div, .sbEditor, .sbDespPanel, #sala, #mover):not(:hover)::-webkit-scrollbar-thumb { background: transparent; }
 .relayBarra { position: fixed; z-index: 24; pointer-events: none; opacity: 0; transition: opacity 420ms; }
 .relayBarra > i { position: absolute; left: 0px; right: 0px; border-radius: 4px; pointer-events: auto; background: rgba(255, 255, 255, 0.12); transition: background 160ms; }
@@ -484,6 +487,8 @@ html:not([data-sinvelo]) :is(#albumGrid, #artistGrid, #artistList, #trackList) {
 :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada, .sbResultados)[data-velo-tope] { --relayTope: 34px; }
 html:not([data-sinvelo]) :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada, .sbResultados) { --relayLargo: 18px; }
 div:has(> #settingsGrid) > div:first-child:not(#settingsGrid) { position: relative; z-index: 21; }
+:is(#onlineList, #relayInicioOnline)[data-velo-tope] { --relayTope: 34px; }
+html:not([data-sinvelo]) :is(#onlineList, #relayInicioOnline) { --relayLargo: 18px; }
 div:has(> #settingsGrid) { overflow: visible !important; }
 :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada)::-webkit-scrollbar { display: none; width: 0px; }
 :is(#relayVistaOnline, #relayVistaArtistas, #relayVistaFicha) span:hover { color: rgb(242, 242, 244); }
@@ -841,10 +846,12 @@ html[data-pie][data-ladoseguido][data-conlado] .plCaja:is(.cartas, .artistas) { 
   0%, 40% { box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),.75); background: rgba(var(--t0,255,42,58),.16); }
   100% { box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),0); }
 }
+html[data-llevancanciones] #sidebarRoot [data-act="navigate"]:is([data-id="playlists"], [data-id="flip"])::after { content: ""; position: absolute; inset: 1px; border-radius: 11px; pointer-events: none; border: 1.5px dashed rgba(var(--t0,255,42,58),.75); animation: 1.1s ease-in-out 0s infinite alternate none running plSeOfrece; }
 @keyframes plSeOfrece { 
   0% { opacity: 0.35; }
   100% { opacity: 1; }
 }
+html[data-llevancanciones] #sidebarRoot [data-act="navigate"]:is([data-id="playlists"], [data-id="flip"]).relaySoltarAqui::after { opacity: 0; animation: auto ease 0s 1 normal none running none; }
 @keyframes plFilaWeb { 
   0% { opacity: 0; translate: 0px 10px; scale: 0.97; }
   100% { opacity: 1; translate: 0px; scale: 1; }
@@ -977,11 +984,11 @@ html,body{margin:0;overflow:hidden;background:transparent}
 </head>
 <body data-vista="albums" class="">
 <div id="bg">
-    <div id="bgMain"><i class="a"></i><i class="b"></i><i class="c"></i><i id="bgAlbum"></i><img src="arte/a33.png" class="" id="bgArtLado" style="" alt=""><div id="bgArriba"><img src="arte/a34.png" class="" id="bgArtArriba" style="" alt=""></div><div class="bgDisco" id="bgDisco-albums"><div><div></div></div></div><div class="bgDisco" id="bgDisco-artists"><div><div></div></div></div><div class="bgDisco" id="bgDisco-playlists"><div><div></div></div></div><div class="bgDisco" id="bgDisco-online"><div><div></div></div></div></div>
+    <div id="bgMain"><i class="a"></i><i class="b"></i><i class="c"></i><i id="bgAlbum"></i><img src="arte/a32.png" class="" id="bgArtLado" style="" alt=""><div id="bgArriba"><img src="arte/a33.png" class="" id="bgArtArriba" style="" alt=""></div><div class="bgDisco" id="bgDisco-albums"><div><div></div></div></div><div class="bgDisco" id="bgDisco-artists"><div><div></div></div></div><div class="bgDisco" id="bgDisco-playlists" style="clip-path: polygon(0px 0px, 100% 0px, 100% 54px, 258px 54px, 258px 100%, 0px 100%);"><div style="left: 118px; top: -86px; width: 1942px; height: 758.594px; mask-image: linear-gradient(rgb(0, 0, 0) 480.227px, rgba(0, 0, 0, 0.6) 603.945px, transparent 758.594px);"><div style="background-image: url(&quot;arte/a34.jpg&quot;);"></div></div></div><div class="bgDisco" id="bgDisco-online"><div><div></div></div></div></div>
     <div id="bgNow">
-      <i id="bgNowCover" style="--npAcento: 247,182,13; --npX: 640px; --npY: 412px; --npTam: 1266px;" class="encendido"></i>
+      <i id="bgNowCover" style="--npAcento: 247,182,13; --npX: 605px; --npY: 406px; --npTam: 1266px;" class="encendido"></i>
       <i class="d"></i><i class="e"></i><i class="f"></i><i class="g"></i>
-      <div id="bgNowFondo" class="encendido" style="--npFondo: url(&quot;arte/a31.jpg&quot;);"></div>
+      <div id="bgNowFondo" style="--npFondo: url(&quot;arte/a31.jpg&quot;);" class="encendido"></div>
     </div>
     <div id="bgMixer"><i class="h"></i><i class="i2"></i><i class="j"></i></div>
     <div id="bgSettings"><i class="k"></i><i class="l"></i><i class="m"></i></div>
@@ -1115,6 +1122,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
     <div id="lienzo">
       
       <iframe id="albums" class="vista" name="albums" src="albums.html" title="Albumes"></iframe>
+      
       
       
       
