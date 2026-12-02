@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-pie="" data-conlado="" data-np="3" data-np-tab="lyrics" data-npfondo="" data-espectro="" data-autoavance="" data-cantar="" data-sonando="">
+<html data-pie="" data-conlado="" data-np-tab="lyrics" data-npfondo="" data-np="3" data-espectro="" data-autoavance="" data-cantar="" data-sonando="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +22,7 @@ html, body { margin: 0px; padding: 0px; height: 100%; background: transparent; o
 @property --luzC { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzD { syntax: "<number>"; inherits: false; initial-value: 0; }
 .relayBarraPropia::-webkit-scrollbar-thumb, .relayBarraPropia::-webkit-scrollbar-thumb:hover { background: transparent !important; }
-:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista)::-webkit-scrollbar-thumb { background: transparent !important; }
+:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista, .flTeclas, .flHist, .flAnaliza)::-webkit-scrollbar-thumb { background: transparent !important; }
 html:not([data-barras="always"]) :is(#relayWeb, #relayEscribe, #relayCopia .cvCaja, #relayQuitaVer .qvCaja, #relayCatVelo > div, .sbEditor, .sbDespPanel, #sala, #mover):not(:hover)::-webkit-scrollbar-thumb { background: transparent; }
 .relayBarra { position: fixed; z-index: 24; pointer-events: none; opacity: 0; transition: opacity 420ms; }
 .relayBarra > i { position: absolute; left: 0px; right: 0px; border-radius: 4px; pointer-events: auto; background: rgba(255, 255, 255, 0.12); transition: background 160ms; }
@@ -34,6 +34,7 @@ html[data-pie][data-ladoseguido][data-conlado] :is(#albumGrid, #artistGrid) { ma
 html[data-pie] { box-sizing: border-box; --pie: 100px; padding-bottom: 100px !important; }
 html[data-pie]:has(#onlineRoot) { padding-bottom: 0px !important; }
 html[data-pie][data-barcristal]:has(#libraryRoot, #albumsRoot, #artistsRoot, #settingsRoot, #mixerRoot, #themesRoot) { padding-bottom: 0px !important; }
+html[data-pie]:has(#flipRoot) { padding-bottom: 0px !important; }
 @keyframes relayLatido { 
   0% { opacity: 0.01; }
   100% { opacity: 0.02; }
@@ -162,6 +163,8 @@ html:not([data-sinvelo]) :is(#albumGrid, #artistGrid, #artistList, #trackList) {
 :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada, .sbResultados)[data-velo-tope] { --relayTope: 34px; }
 html:not([data-sinvelo]) :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada, .sbResultados) { --relayLargo: 18px; }
 div:has(> #settingsGrid) > div:first-child:not(#settingsGrid) { position: relative; z-index: 21; }
+:is(#onlineList, #relayInicioOnline)[data-velo-tope] { --relayTope: 34px; }
+html:not([data-sinvelo]) :is(#onlineList, #relayInicioOnline) { --relayLargo: 18px; }
 div:has(> #settingsGrid) { overflow: visible !important; }
 :is(#settingsGrid, #themesCuerpo, #mixerRoot > .relayVelada)::-webkit-scrollbar { display: none; width: 0px; }
 :is(#relayVistaOnline, #relayVistaArtistas, #relayVistaFicha) span:hover { color: rgb(242, 242, 244); }
@@ -635,10 +638,12 @@ html[data-pie][data-ladoseguido][data-conlado] .plCaja:is(.cartas, .artistas) { 
   0%, 40% { box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),.75); background: rgba(var(--t0,255,42,58),.16); }
   100% { box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),0); }
 }
+html[data-llevancanciones] #sidebarRoot [data-act="navigate"]:is([data-id="playlists"], [data-id="flip"])::after { content: ""; position: absolute; inset: 1px; border-radius: 11px; pointer-events: none; border: 1.5px dashed rgba(var(--t0,255,42,58),.75); animation: 1.1s ease-in-out 0s infinite alternate none running plSeOfrece; }
 @keyframes plSeOfrece { 
   0% { opacity: 0.35; }
   100% { opacity: 1; }
 }
+html[data-llevancanciones] #sidebarRoot [data-act="navigate"]:is([data-id="playlists"], [data-id="flip"]).relaySoltarAqui::after { opacity: 0; animation: auto ease 0s 1 normal none running none; }
 @keyframes plFilaWeb { 
   0% { opacity: 0; translate: 0px 10px; scale: 0.97; }
   100% { opacity: 1; translate: 0px; scale: 1; }
@@ -1071,7 +1076,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
     </div>
 
     <div data-dc-tpl="39" style="box-sizing: border-box; padding: 26px 26px 20px; border-radius: 24px; background: linear-gradient(150deg, rgba(15, 15, 16, 0.6), rgba(9, 9, 10, 0.42)); backdrop-filter: blur(50px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.13); box-shadow: 0 40px 90px -30px rgba(var(--t5,30,0,6),.95),inset 0 1px 0 rgba(255,255,255,.18); display: flex; flex-direction: column; min-width: 0px; overflow: hidden;">
-      <div data-dc-tpl="40" style="display: flex; align-items: center; gap: 12px; flex: 0 0 auto; min-width: 0px;"><div class="relayNpTabs"><i class="relayCorre" style="transform: translateX(3px); width: 66px;"></i><span data-tab="lyrics" class="on">Lyrics</span><span data-tab="queue">Queue</span></div>
+      <div data-dc-tpl="40" style="display: flex; align-items: center; gap: 12px; flex: 0 0 auto; min-width: 0px;"><div class="relayNpTabs"><i class="relayCorre"></i><span data-tab="lyrics" class="on">Lyrics</span><span data-tab="queue">Queue</span></div>
         <h4 data-dc-tpl="41" style="margin: 0px; font: 600 19px / 1 Inter, sans-serif; letter-spacing: -0.02em; color: rgb(252, 252, 253); white-space: nowrap;" class="relayTituloLetra">Lyrics</h4>
         <span data-dc-tpl="42" style="padding: 5px 8px; border-radius: 8px; background: rgba(var(--t0,255,42,58),.13); border: 1px solid rgba(var(--t0,255,42,58),.32); font: 700 8.5px / 1 Inter, sans-serif; letter-spacing: 0.12em; color: rgb(var(--t4,255,143,152)); white-space: nowrap; flex: 0 0 auto;" class="relayChipLetra"><span class="sc-interp">SYNCED</span></span>
         <div id="relayMandosLetra"><span id="relayEstadoLetra" class="relayMandoLetra" data-act="lyrics-run" data-estado="quitar" data-id="quitar" data-icono="activos/icono-letra-quitar.svg" title="Remove these lyrics. Then reload to look them up again"><i style="--icono: url(&quot;activos/icono-letra-quitar.svg&quot;);" class="entra"></i></span><span id="relayEditaLetra" class="relayMandoLetra" data-act="edit-lyrics" data-icono="activos/icono-letra-editar.svg" title="Edit the lyrics and their timings"><i style="--icono: url(&quot;activos/icono-letra-editar.svg&quot;);"></i></span><span id="relayTraerLetra" class="relayMandoLetra" data-act="import-lyrics" data-icono="activos/icono-letra-txt.svg" title="Use lyrics from a file (.lrc or .txt). They replace the ones from the library or Whisper"><i style="--icono: url(&quot;activos/icono-letra-txt.svg&quot;);"></i></span><span id="relayPrecisaLetra" class="relayMandoLetra fuera" data-act="lyrics-precise" data-icono="activos/icono-resync.svg" data-estado="" title=""><i style="--icono: url(&quot;activos/icono-resync.svg&quot;);"></i></span><span id="relayVersionLetra" class="relayMandoLetra fuera" data-act="lyrics-versions" data-icono="activos/icono-letra-versiones.svg" title="This version () has its own lyrics. Click to share them with another version"><i style="--icono: url(&quot;activos/icono-letra-versiones.svg&quot;);"></i></span><span id="relayOtraLetra" class="relayMandoLetra" data-act="relyrics" data-icono="activos/icono-letra-otras.svg" title="Pick other lyrics from yedits, lrc.red or LRCLIB, or search by hand"><i style="--icono: url(&quot;activos/icono-letra-otras.svg&quot;);"></i></span><span id="relayFuente" class="relayMandoLetra" data-act="lyrics-source" data-icono="activos/icono-biblioteca.svg" data-id="audio" title="Online: lyrics come from yedits, lrc.red and LRCLIB. Click to pull them from the audio with Whisper instead"><i style="--icono: url(&quot;activos/icono-biblioteca.svg&quot;);"></i></span></div><span data-dc-tpl="43" id="lyricsClock" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.36); white-space: nowrap; flex: 0 0 auto;"><span class="sc-interp">0:59 / 3:58</span></span>
@@ -1081,9 +1086,9 @@ html,body{margin:0;overflow:hidden;background:transparent}
         
           
           
-            <div data-dc-tpl="55" data-act="seek-lyric" data-id="ly0" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 9px; flex: 0 0 auto; cursor: pointer; opacity: 1; --nubla: 1.6px; --cuerpo: 33px;" class="">
+            <div data-dc-tpl="55" data-act="seek-lyric" data-id="ly0" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 9px; flex: 0 0 auto; cursor: pointer; opacity: 1; --nubla: 1.6px; --cuerpo: 33px;">
               
-                <span data-dc-tpl="57" style="font: 500 15px / 1.4 Inter, sans-serif; color: rgba(247, 247, 248, 0.9); text-wrap: pretty; --tinta: rgba(255,255,255,0.52);" class=""><span class="sc-interp" style="--tinta: rgba(255,255,255,0.52);">You said you'd call me when you landed</span></span>
+                <span data-dc-tpl="57" style="font: 500 15px / 1.4 Inter, sans-serif; color: rgba(247, 247, 248, 0.9); text-wrap: pretty; --tinta: rgba(255,255,255,0.52);"><span class="sc-interp" style="--tinta: rgba(255,255,255,0.52);">You said you'd call me when you landed</span></span>
               
               
             </div>
@@ -1208,7 +1213,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
     <div id="relaySincro">RESYNC</div></div>
 
     <div data-dc-tpl="64" style="position: relative; box-sizing: border-box; padding: 24px 20px 0px; border-radius: 24px; background: linear-gradient(150deg, rgba(15, 15, 16, 0.6), rgba(9, 9, 10, 0.42)); backdrop-filter: blur(48px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.13); box-shadow: 0 40px 90px -30px rgba(var(--t5,30,0,6),.95),inset 0 1px 0 rgba(255,255,255,.18); display: flex; flex-direction: column; min-width: 0px; overflow: hidden;">
-      <div data-dc-tpl="65" style="display: flex; align-items: center; gap: 11px; flex: 0 0 auto; min-width: 0px;"><div class="relayNpTabs"><i class="relayCorre" style="transform: translateX(3px); width: 66px;"></i><span data-tab="lyrics" class="on">Lyrics</span><span data-tab="queue">Queue</span></div>
+      <div data-dc-tpl="65" style="display: flex; align-items: center; gap: 11px; flex: 0 0 auto; min-width: 0px;"><div class="relayNpTabs"><i class="relayCorre"></i><span data-tab="lyrics" class="on">Lyrics</span><span data-tab="queue">Queue</span></div>
         <h4 data-dc-tpl="66" style="margin: 0px; font: 600 19px / 1 Inter, sans-serif; letter-spacing: -0.02em; color: rgb(252, 252, 253); white-space: nowrap;">Queue</h4>
         <span data-dc-tpl="67" id="queueSummary" style="padding: 5px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); font: 700 8.5px / 1 Inter, sans-serif; letter-spacing: 0.12em; color: rgba(238, 238, 244, 0.5); white-space: nowrap; flex: 0 0 auto;"><span class="sc-interp">11 · 41 MIN</span></span>
         <div data-dc-tpl="68" id="relayAutoAvance" data-act="toggle-autoplay" title="Autoplay: play the next song when this one ends" class="scp0" style="margin-left: auto; margin-right: -5px; flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color 140ms ease-out, background 140ms ease-out, box-shadow 140ms ease-out;">
@@ -1223,7 +1228,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
         <div data-dc-tpl="73" style="position: absolute; left: 50%; top: calc(28px * var(--cf, 1)); width: calc(300px * var(--cf, 1)); height: calc(300px * var(--cf, 1)); margin-left: calc(-150px * var(--cf, 1)); background: radial-gradient(circle, rgba(247, 182, 13, 0.28), transparent 68%); filter: blur(30px); pointer-events: none;"></div>
         <div data-dc-tpl="74" style="position: absolute; left: 0px; right: 0px; top: calc(34px * var(--cf, 1)); height: calc(124px * var(--cf, 1));">
           
-            <div data-dc-tpl="76" data-act="jump-queue" data-id="zh0" style="position: absolute; left: 50%; transform-style: preserve-3d; cursor: pointer; width: calc(62px * var(--cf, 1)); height: calc(62px * var(--cf, 1)); margin-left: calc(-177px * var(--cf, 1)); top: calc(46px * var(--cf, 1)); transform: perspective(calc(820px * var(--cf, 1))) rotateY(-76deg) scale(0.86); z-index: 2; opacity: 0.3; --acento: 246,68,105;" class="">
+            <div data-dc-tpl="76" data-act="jump-queue" data-id="zh0" style="position: absolute; left: 50%; transform-style: preserve-3d; cursor: pointer; width: calc(62px * var(--cf, 1)); height: calc(62px * var(--cf, 1)); margin-left: calc(-177px * var(--cf, 1)); top: calc(46px * var(--cf, 1)); transform: perspective(calc(820px * var(--cf, 1))) rotateY(-76deg) scale(0.86); z-index: 2; opacity: 0.3; --acento: 246,68,105;">
               <div data-dc-tpl="77" style="position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(9px * var(--cf, 1)); border: 1px solid rgba(255, 255, 255, 0.09); background: url(&quot;arte/a7.jpg&quot;) center center / cover; box-shadow: rgba(5, 5, 6, 0.9) 0px 18px 36px -16px;">
                 <div data-dc-tpl="78" style="position: absolute; inset: 0px; background: repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.14) 2px, transparent 2px, transparent 9px); pointer-events: none;"></div>
                 <div data-dc-tpl="79" style="position: absolute; inset: 0px; background: linear-gradient(105deg, rgba(255, 255, 255, 0.18), transparent 42%); pointer-events: none;"></div>
@@ -1233,10 +1238,10 @@ html,body{margin:0;overflow:hidden;background:transparent}
                 
               </div>
               
-              <div data-dc-tpl="86" style="position: absolute; left: 0px; right: 0px; top: 100%; transform: rotateX(-50deg) translateY(100%) scaleY(-1); opacity: 0.5; mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.24) 40%, transparent 84%); pointer-events: none; height: calc(42px * var(--cf, 1)); border-radius: calc(9px * var(--cf, 1)); background: url(&quot;arte/a7.jpg&quot;) center bottom / 100% 148%; transform-origin: 50% 0px;"></div>
+              <div data-dc-tpl="86" style="position: absolute; left: 0px; right: 0px; top: 100%; transform: rotateX(-50deg) translateY(100%) scaleY(-1); opacity: 0.5; mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.24) 40%, transparent 84%); pointer-events: none; height: calc(41px * var(--cf, 1)); border-radius: calc(9px * var(--cf, 1)); background: url(&quot;arte/a7.jpg&quot;) center bottom / 100% 151%; transform-origin: 50% 0px;"></div>
             </div>
           
-            <div data-dc-tpl="76" data-act="jump-queue" data-id="zh1" style="position: absolute; left: 50%; transform-style: preserve-3d; cursor: pointer; width: calc(78px * var(--cf, 1)); height: calc(78px * var(--cf, 1)); margin-left: calc(-167px * var(--cf, 1)); top: calc(37px * var(--cf, 1)); transform: perspective(calc(820px * var(--cf, 1))) rotateY(-62deg) scale(0.92); z-index: 3; opacity: 0.48; --acento: 54,249,216;" class="">
+            <div data-dc-tpl="76" data-act="jump-queue" data-id="zh1" style="position: absolute; left: 50%; transform-style: preserve-3d; cursor: pointer; width: calc(78px * var(--cf, 1)); height: calc(78px * var(--cf, 1)); margin-left: calc(-167px * var(--cf, 1)); top: calc(37px * var(--cf, 1)); transform: perspective(calc(820px * var(--cf, 1))) rotateY(-62deg) scale(0.92); z-index: 3; opacity: 0.48; --acento: 54,249,216;">
               <div data-dc-tpl="77" style="position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(10px * var(--cf, 1)); border: 1px solid rgba(255, 255, 255, 0.12); background: url(&quot;arte/a4.jpg&quot;) center center / cover; box-shadow: rgba(5, 5, 6, 0.9) 0px 20px 39px -16px;">
                 <div data-dc-tpl="78" style="position: absolute; inset: 0px; background: repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.14) 2px, transparent 2px, transparent 9px); pointer-events: none;"></div>
                 <div data-dc-tpl="79" style="position: absolute; inset: 0px; background: linear-gradient(105deg, rgba(255, 255, 255, 0.18), transparent 42%); pointer-events: none;"></div>
@@ -1343,14 +1348,14 @@ html,body{margin:0;overflow:hidden;background:transparent}
             
           </div>
         </div>
-      <div id="relayEspejo" aria-hidden="true" style="mask-image: url(&quot;arte/a32.png&quot;);"><div style="position: absolute; left: 50%; transform-style: preserve-3d; cursor: pointer; width: calc(62px * var(--cf, 1)); height: calc(62px * var(--cf, 1)); margin-left: calc(-177px * var(--cf, 1)); top: calc(46px * var(--cf, 1)); transform: perspective(calc(820px * var(--cf, 1))) rotateY(-76deg) scale(0.86) translateY(100%) scaleY(-1); z-index: 2; opacity: 0.3; --acento: 246,68,105;" class=""><div style="position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(9px * var(--cf, 1)); border: 1px solid rgba(255, 255, 255, 0.09); background: url(&quot;arte/a7.jpg&quot;) center center / cover; box-shadow: rgba(5, 5, 6, 0.9) 0px 18px 36px -16px;">
+      <div id="relayEspejo" aria-hidden="true" style="mask-image: url(&quot;arte/a30.png&quot;);"><div style="position: absolute; left: 50%; transform-style: preserve-3d; cursor: pointer; width: calc(62px * var(--cf, 1)); height: calc(62px * var(--cf, 1)); margin-left: calc(-177px * var(--cf, 1)); top: calc(46px * var(--cf, 1)); transform: perspective(calc(820px * var(--cf, 1))) rotateY(-76deg) scale(0.86) translateY(100%) scaleY(-1); z-index: 2; opacity: 0.3; --acento: 246,68,105;"><div style="position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(9px * var(--cf, 1)); border: 1px solid rgba(255, 255, 255, 0.09); background: url(&quot;arte/a7.jpg&quot;) center center / cover; box-shadow: rgba(5, 5, 6, 0.9) 0px 18px 36px -16px;">
                 <div data-dc-tpl="78" style="position: absolute; inset: 0px; background: repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.14) 2px, transparent 2px, transparent 9px); pointer-events: none;"></div>
                 <div data-dc-tpl="79" style="position: absolute; inset: 0px; background: linear-gradient(105deg, rgba(255, 255, 255, 0.18), transparent 42%); pointer-events: none;"></div>
                 
                   <div data-dc-tpl="81" style="position: absolute; inset: 0px; pointer-events: none; background: rgba(5, 5, 6, 0.5);"></div>
                 
                 
-              </div><i class="relayPunto p0"></i><i class="relayPunto p1"></i><i class="relayPunto p2"></i><i class="relayPunto p3"></i></div><div style="position: absolute; left: 50%; transform-style: preserve-3d; cursor: pointer; width: calc(78px * var(--cf, 1)); height: calc(78px * var(--cf, 1)); margin-left: calc(-167px * var(--cf, 1)); top: calc(37px * var(--cf, 1)); transform: perspective(calc(820px * var(--cf, 1))) rotateY(-62deg) scale(0.92) translateY(100%) scaleY(-1); z-index: 3; opacity: 0.48; --acento: 54,249,216;" class=""><div style="position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(10px * var(--cf, 1)); border: 1px solid rgba(255, 255, 255, 0.12); background: url(&quot;arte/a4.jpg&quot;) center center / cover; box-shadow: rgba(5, 5, 6, 0.9) 0px 20px 39px -16px;">
+              </div><i class="relayPunto p0"></i><i class="relayPunto p1"></i><i class="relayPunto p2"></i><i class="relayPunto p3"></i></div><div style="position: absolute; left: 50%; transform-style: preserve-3d; cursor: pointer; width: calc(78px * var(--cf, 1)); height: calc(78px * var(--cf, 1)); margin-left: calc(-167px * var(--cf, 1)); top: calc(37px * var(--cf, 1)); transform: perspective(calc(820px * var(--cf, 1))) rotateY(-62deg) scale(0.92) translateY(100%) scaleY(-1); z-index: 3; opacity: 0.48; --acento: 54,249,216;"><div style="position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(10px * var(--cf, 1)); border: 1px solid rgba(255, 255, 255, 0.12); background: url(&quot;arte/a4.jpg&quot;) center center / cover; box-shadow: rgba(5, 5, 6, 0.9) 0px 20px 39px -16px;">
                 <div data-dc-tpl="78" style="position: absolute; inset: 0px; background: repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.14) 2px, transparent 2px, transparent 9px); pointer-events: none;"></div>
                 <div data-dc-tpl="79" style="position: absolute; inset: 0px; background: linear-gradient(105deg, rgba(255, 255, 255, 0.18), transparent 42%); pointer-events: none;"></div>
                 
@@ -1405,7 +1410,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
 
       
       <div data-dc-tpl="103" id="queueList" style="position: relative; margin-top: 12px; margin-left: -20px; margin-right: -20px; padding: 0px 20px; flex: 1 1 0%; min-height: 0px; overflow: hidden; mask-image: linear-gradient(transparent, rgb(0, 0, 0) 34px, rgb(0, 0, 0) calc(100% - 92px), transparent);" data-tope="" data-fondo="">
-        <div data-dc-tpl="104" class="relayVelada relayBarraPropia" style="display: flex; flex-direction: column; gap: 4px;" data-velo-tope="" data-vigilada="1" data-velo-fin="">
+        <div data-dc-tpl="104" style="display: flex; flex-direction: column; gap: 4px;" class="relayVelada relayBarraPropia" data-velo-tope="" data-vigilada="1" data-velo-fin="">
           
             <div data-dc-tpl="106" data-act="jump-queue" data-id="zq0" data-pos="100" data-online="" data-depaso="" data-mano="" data-sugerida="" style="position: relative; display: grid; grid-template-columns: 34px 34px minmax(0px, 1fr) 44px; gap: 14px; align-items: center; height: 44px; min-height: 44px; padding: 0px 12px 0px 8px; box-sizing: border-box; border-radius: 12px; overflow: hidden; flex: 0 0 auto; cursor: pointer; background: linear-gradient(100deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01)); border: 1px solid rgba(255, 255, 255, 0.05);">
               <span data-dc-tpl="107" class="relayColaNum"><span data-dc-tpl="108" style="font: 500 12px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.34); white-space: nowrap;"><span class="sc-interp">1</span></span><span data-dc-tpl="109" class="relayDetAsa"></span></span>
@@ -1593,7 +1598,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
 
 
 
-<div class="relayVelo suelto fuera" data-forma="1410,804,420,96,0,0" style="left: 1410px; top: 804px; width: 420px; height: 96px;"><i></i><i></i><i></i><i></i><i></i></div><div class="relayVelo arriba suelto fuera" data-forma="1410,48,420,96,82" style="left: 1410px; top: 48px; width: 420px; height: 178px; --extra: 82px;"><i></i><i></i><i></i><i></i><i></i></div><div class="relayBarra" hidden=""><i></i></div><div id="relayNpHalo" style="left: 224px; top: 169.734px; width: 342px; height: 342px;"><div class="tanda" style="--npTapa: url(&quot;arte/a2.jpg&quot;);"><div class="uno" style="animation-delay: -12253.8ms;"></div><div class="dos" style="animation-delay: -4253.8ms;"></div></div></div><span aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; white-space: pre; visibility: hidden; pointer-events: none; font: 800 33px / 1.3 Inter, sans-serif; letter-spacing: -0.46656px;">and I let the evening stay</span>
+<div class="relayVelo suelto fuera" data-forma="1410,804,420,96,0,0" style="left: 1410px; top: 804px; width: 420px; height: 96px;"><i></i><i></i><i></i><i></i><i></i></div><div class="relayVelo arriba suelto fuera" data-forma="1410,48,420,96,82" style="left: 1410px; top: 48px; width: 420px; height: 178px; --extra: 82px;"><i></i><i></i><i></i><i></i><i></i></div><div class="relayBarra" style="left: 1889.1px; top: 172.2px; width: 5.4px; height: 807.8px; clip-path: inset(0px);" hidden=""><i style="top: 0px; height: 517.2px;"></i></div><div id="relayNpHalo" style="left: 224px; top: 169.734px; width: 342px; height: 342px;"><div class="tanda" style="--npTapa: url(&quot;arte/a2.jpg&quot;);"><div class="uno" style="animation-delay: -12647.1ms;"></div><div class="dos" style="animation-delay: -4647.2ms;"></div></div></div><span aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; white-space: pre; visibility: hidden; pointer-events: none; font: 600 33px / 1.3 Inter, sans-serif; letter-spacing: -0.594px;">and I let the evening stay</span>
 <script src="tema.js"></script>
 <script>
 /* En la web, la rueda mueve la pagina, no lo de dentro de la demo: si no,
