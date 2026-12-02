@@ -1,19 +1,19 @@
 {
  "themes": [
-  1182,
+  1662,
   1717
  ],
  "recap": [
   1036,
-  850
+  890
  ],
  "compartir": [
   1036,
   748
  ],
  "inmersiva": [
-  1440,
-  810
+  1920,
+  1080
  ],
  "ahora": [
   1830,
@@ -24,48 +24,56 @@
   624
  ],
  "ventana-library": [
-  1440,
-  810
+  1920,
+  1080
  ],
  "ventana-albums": [
-  1440,
-  810
+  1920,
+  1080
  ],
  "ventana-album": [
-  1440,
-  810
+  1920,
+  1080
  ],
  "ventana-artists": [
-  1440,
-  810
+  1920,
+  1080
  ],
  "ventana-artista": [
-  1440,
-  810
+  1920,
+  1080
  ],
  "ventana-playlists": [
-  1440,
-  810
+  1920,
+  1080
  ],
  "ventana-playlist": [
-  1440,
-  810
+  1920,
+  1080
  ],
  "ventana-soundboard": [
-  1440,
-  810
+  1920,
+  1080
  ],
  "ventana-online": [
-  1440,
-  810
+  1920,
+  1080
  ],
  "ventana-online-artista": [
-  1440,
-  810
+  1920,
+  1080
+ ],
+ "ventana-remix-mix": [
+  1920,
+  1080
+ ],
+ "ventana-remix-chop": [
+  1920,
+  1080
  ],
  "ventana-mixer": [
-  1440,
-  810
+  1920,
+  1080
  ],
  "sala": [
   540,
