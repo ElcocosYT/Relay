@@ -1,5 +1,5 @@
 <!doctype html>
-<html >
+<html data-barcristal="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +22,7 @@ html, body { margin: 0px; padding: 0px; height: 100%; background: transparent; o
 @property --luzC { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzD { syntax: "<number>"; inherits: false; initial-value: 0; }
 .relayBarraPropia::-webkit-scrollbar-thumb, .relayBarraPropia::-webkit-scrollbar-thumb:hover { background: transparent !important; }
-:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista, .flTeclas, .flHist, .flAnaliza)::-webkit-scrollbar-thumb { background: transparent !important; }
+:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista, .flTeclas, .flHist, .flAnaliza, .flMixDentro)::-webkit-scrollbar-thumb { background: transparent !important; }
 html:not([data-barras="always"]) :is(#relayWeb, #relayEscribe, #relayCopia .cvCaja, #relayQuitaVer .qvCaja, #relayCatVelo > div, .sbEditor, .sbDespPanel, #sala, #mover):not(:hover)::-webkit-scrollbar-thumb { background: transparent; }
 .relayBarra { position: fixed; z-index: 24; pointer-events: none; opacity: 0; transition: opacity 420ms; }
 .relayBarra > i { position: absolute; left: 0px; right: 0px; border-radius: 4px; pointer-events: auto; background: rgba(255, 255, 255, 0.12); transition: background 160ms; }
@@ -42,6 +42,9 @@ html::after { content: ""; position: fixed; left: 0px; top: 0px; width: 1px; hei
 #playerBarRoot, #sidebarRoot, #libraryRoot { user-select: none; }
 #sidebarRoot { padding-bottom: 108px !important; }
 #sidebarRoot > div:nth-child(2) { margin-top: auto !important; }
+@keyframes relayOrbita { 
+  100% { transform: rotate(360deg); }
+}
 #libraryRoot, #sidebarRoot, #playerBarRoot, #nowPlayingRoot, #albumsRoot, #artistsRoot, #onlineRoot, #mixerRoot, #settingsRoot { background: transparent !important; }
 @keyframes relayNpVerEntra { 
   0% { opacity: 0; transform: translateX(8px) scale(0.9); }
@@ -164,6 +167,10 @@ html[data-cargando] .relayAbriendo:is(.rioTarjeta, .relayDetAlbum) { animation: 
 }
 @keyframes relayListaEntra { 
   0% { opacity: 0; transform: translateY(-6px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes eqAvisoEntra { 
+  0% { opacity: 0; transform: translateX(8px) scale(0.96); }
   100% { opacity: 1; transform: none; }
 }
 @keyframes relayGira { 
@@ -314,7 +321,7 @@ html :is(#queueList [data-act="jump-queue"], .relayFilaSuelta).relaySel > div:nt
 [data-act="toggle-mic-mute"], div:has(> #outputTrack) > div:first-child { position: relative; }
 [data-act="toggle-mic-mute"] > div:nth-child(-n+3), div:has(> #outputTrack) > div:first-child > div { display: none !important; }
 [data-act="toggle-mic-mute"]::before, div:has(> #outputTrack) > div:first-child::before { content: ""; position: absolute; inset: -25%; background-color: rgba(240, 240, 244, 0.8); mask-repeat: no-repeat; mask-position: center center; mask-size: contain; }
-div:has(> #outputTrack) > div:first-child::before { mask-image: url("activos/icono-cascos.svg"); }
+div:has(> #outputTrack) > div:first-child::before { mask-image: url("activos/icono-salida-3.svg"); }
 [data-act="toggle-mic-mute"], div:has(> #outputTrack) > div:first-child { filter: drop-shadow(rgba(255, 255, 255, 0) 0px 0px 0px); transition: filter 180ms; }
 [data-act="toggle-mic-mute"]::before, div:has(> #outputTrack) > div:first-child::before { transition: background-color 180ms; }
 [data-act="toggle-mic-mute"]:hover, div:has(> #outputTrack) > div:first-child:hover { filter: drop-shadow(rgba(255, 255, 255, 0.7) 0px 0px 6px); }
@@ -324,7 +331,7 @@ div:has(> #outputTrack) > div:first-child { cursor: pointer; transform: translat
   0% { scale: 0.84 0.76; }
   100% { scale: 1; }
 }
-[data-act="toggle-shuffle"], [data-act="cycle-loop"], [data-act="toggle-mic-mute"], [data-act="clear-queue"], [data-act="toggle-autoplay"], div:has(> #outputTrack) > div:first-child { --resorte: cubic-bezier(.2,1.5,.3,1); transition: background 140ms ease-out, border-color 140ms ease-out !important; }
+[data-act="toggle-shuffle"], [data-act="cycle-loop"], [data-act="toggle-mic-mute"], [data-act="clear-queue"], [data-act="toggle-autoplay"], [data-act="toggle-automix"], div:has(> #outputTrack) > div:first-child { --resorte: cubic-bezier(.2,1.5,.3,1); transition: background 140ms ease-out, border-color 140ms ease-out !important; }
 #reloadBtn, #footerActions > [data-act]:not(#reloadBtn) { transition: background 160ms, border-color 160ms, color 160ms, box-shadow 220ms, translate 180ms cubic-bezier(0.2, 0.9, 0.3, 1.4) !important; }
 #reloadBtn:hover, #footerActions > [data-act]:not(#reloadBtn):hover { translate: 0px -1px; box-shadow: rgba(0, 0, 0, 0.9) 0px 8px 18px -10px; }
 #reloadBtn:active, #footerActions > [data-act]:not(#reloadBtn):active { translate: 0px; transition: scale 90ms cubic-bezier(0.33, 0, 0.68, 1) !important; }
@@ -640,6 +647,11 @@ html[data-llevancanciones] #sidebarRoot [data-act="navigate"]:is([data-id="playl
   0% { opacity: 0; transform: translateY(6px); }
   100% { opacity: 1; transform: none; }
 }
+@keyframes rdLate { 
+  0% { color: rgb(255, 255, 255); }
+  30% { color: rgb(var(--t3,255,154,162)); text-shadow: 0 0 22px rgba(var(--t0,255,42,58),.7); }
+  100% { color: rgb(255, 255, 255); }
+}
 .scp0:hover { background: linear-gradient(100deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035)) !important; }
 .scp1:hover { background: linear-gradient(100deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)) !important; }
 .scp2:hover { border-color: rgba(var(--t0,255,42,58),.45) !important; }
@@ -732,7 +744,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
 
             
               <div data-dc-tpl="108" data-act="open-source" data-id="35" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
-                <div data-dc-tpl="109" style="flex: 0 0 auto; width: 17px; height: 17px; background-image: url(&quot;arte/a1.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px;"></div>
+                <div data-dc-tpl="109" style="flex: 0 0 auto; width: 17px; height: 17px; background-image: url(&quot;arte/rail-library_rail-albums_rail-artists_rail-playlists_rail-soundboard_rail-online_rail-flip_rail-mixer-0.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px;"></div>
                 <span data-dc-tpl="110" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Late night</span></span>
                 <span data-dc-tpl="111" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">64</span></span>
               </div>
@@ -748,7 +760,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
 
             
               <div data-dc-tpl="108" data-act="open-source" data-id="36" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
-                <div data-dc-tpl="109" style="flex: 0 0 auto; background-image: url(&quot;arte/a4.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px; width: 17px; height: 17px;"></div>
+                <div data-dc-tpl="109" style="flex: 0 0 auto; background-image: url(&quot;arte/rail-library_rail-albums_rail-artists_rail-playlists_rail-soundboard_rail-online_rail-flip_rail-mixer-1.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px; width: 17px; height: 17px;"></div>
                 <span data-dc-tpl="110" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Workout</span></span>
                 <span data-dc-tpl="111" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">38</span></span>
               </div>
@@ -764,7 +776,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
 
             
               <div data-dc-tpl="108" data-act="open-source" data-id="38" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
-                <div data-dc-tpl="109" style="flex: 0 0 auto; background-image: url(&quot;arte/a7.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px; width: 17px; height: 17px;"></div>
+                <div data-dc-tpl="109" style="flex: 0 0 auto; background-image: url(&quot;arte/rail-library_rail-albums_rail-artists_rail-playlists_rail-soundboard_rail-online_rail-flip_rail-mixer-2.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px; width: 17px; height: 17px;"></div>
                 <span data-dc-tpl="110" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Road trip</span></span>
                 <span data-dc-tpl="111" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">51</span></span>
               </div>
@@ -780,7 +792,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
 
             
               <div data-dc-tpl="108" data-act="open-source" data-id="37" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
-                <div data-dc-tpl="109" style="flex: 0 0 auto; background-image: url(&quot;arte/a10.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px; width: 17px; height: 17px;"></div>
+                <div data-dc-tpl="109" style="flex: 0 0 auto; background-image: url(&quot;arte/rail-library_rail-albums_rail-artists_rail-playlists_rail-soundboard_rail-online_rail-flip_rail-mixer-3.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px; width: 17px; height: 17px;"></div>
                 <span data-dc-tpl="110" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Throwbacks</span></span>
                 <span data-dc-tpl="111" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">27</span></span>
               </div>
@@ -796,7 +808,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
 
             
               <div data-dc-tpl="108" data-act="open-source" data-id="55" data-drop="list" data-edit="si" data-zoom="medium" class="scp1" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; box-sizing: border-box; min-height: 34px; border-radius: 12px; margin-left: 24px; min-width: 0px; cursor: pointer;">
-                <div data-dc-tpl="109" style="flex: 0 0 auto; width: 17px; height: 17px; background-image: url(&quot;arte/a13.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px;"></div>
+                <div data-dc-tpl="109" style="flex: 0 0 auto; width: 17px; height: 17px; background-image: url(&quot;arte/rail-library_rail-albums_rail-artists_rail-playlists_rail-soundboard_rail-online_rail-flip_rail-mixer-4.jpg&quot;); background-size: cover; background-position: center center; border-radius: 5px;"></div>
                 <span data-dc-tpl="110" style="font: 500 13px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(238, 238, 244, 0.62);"><span class="sc-interp">Sunday morning</span></span>
                 <span data-dc-tpl="111" style="margin-left: auto; font: 500 11px / 1 Inter, sans-serif; flex: 0 0 auto; color: rgba(238, 238, 244, 0.34);"><span class="sc-interp">19</span></span>
               </div>
