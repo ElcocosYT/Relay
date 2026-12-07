@@ -1,5 +1,5 @@
 <!doctype html>
-<html >
+<html data-barcristal="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -297,7 +297,7 @@ html, body { margin: 0px; padding: 0px; height: 100%; background: transparent; o
 @property --luzB { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzC { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzD { syntax: "<number>"; inherits: false; initial-value: 0; }
-:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista, .flTeclas, .flHist, .flAnaliza)::-webkit-scrollbar-thumb { background: transparent !important; }
+:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista, .flTeclas, .flHist, .flAnaliza, .flMixDentro)::-webkit-scrollbar-thumb { background: transparent !important; }
 html:not([data-barras="always"]) :is(#relayWeb, #relayEscribe, #relayCopia .cvCaja, #relayQuitaVer .qvCaja, #relayCatVelo > div, .sbEditor, .sbDespPanel, #sala, #mover):not(:hover)::-webkit-scrollbar-thumb { background: transparent; }
 html[data-pie][data-ladoseguido][data-conlado]:has(#albumsRoot, #artistsRoot) { padding-left: 0px !important; }
 html[data-pie][data-ladoseguido][data-conlado] :is(#albumsCuerpo, #artistsCuerpo) { padding-left: calc(32px + var(--rail)) !important; }
@@ -309,6 +309,9 @@ html[data-pie][data-barcristal]:has(#libraryRoot, #albumsRoot, #artistsRoot, #se
 }
 html::after { content: ""; position: fixed; left: 0px; top: 0px; width: 1px; height: 1px; pointer-events: none; background: rgb(0, 0, 0); animation: 1s linear 0s infinite alternate none running relayLatido; }
 :root { --relayCristal: linear-gradient(150deg,rgba(15,15,16,.6),rgba(9,9,10,.42)); }
+@keyframes relayOrbita { 
+  100% { transform: rotate(360deg); }
+}
 @keyframes relayNpVerEntra { 
   0% { opacity: 0; transform: translateX(8px) scale(0.9); }
   100% { opacity: 1; transform: none; }
@@ -423,6 +426,10 @@ html[data-cargando] .relayAbriendo:is(.rioTarjeta, .relayDetAlbum) { animation: 
 }
 @keyframes relayListaEntra { 
   0% { opacity: 0; transform: translateY(-6px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes eqAvisoEntra { 
+  0% { opacity: 0; transform: translateX(8px) scale(0.96); }
   100% { opacity: 1; transform: none; }
 }
 @keyframes relayGira { 
@@ -573,7 +580,7 @@ html :is(#queueList [data-act="jump-queue"], .relayFilaSuelta).relaySel > div:nt
 [data-act="toggle-mic-mute"], div:has(> #outputTrack) > div:first-child { position: relative; }
 [data-act="toggle-mic-mute"] > div:nth-child(-n+3), div:has(> #outputTrack) > div:first-child > div { display: none !important; }
 [data-act="toggle-mic-mute"]::before, div:has(> #outputTrack) > div:first-child::before { content: ""; position: absolute; inset: -25%; background-color: rgba(240, 240, 244, 0.8); mask-repeat: no-repeat; mask-position: center center; mask-size: contain; }
-div:has(> #outputTrack) > div:first-child::before { mask-image: url("activos/icono-cascos.svg"); }
+div:has(> #outputTrack) > div:first-child::before { mask-image: url("activos/icono-salida-3.svg"); }
 [data-act="toggle-mic-mute"], div:has(> #outputTrack) > div:first-child { filter: drop-shadow(rgba(255, 255, 255, 0) 0px 0px 0px); transition: filter 180ms; }
 [data-act="toggle-mic-mute"]::before, div:has(> #outputTrack) > div:first-child::before { transition: background-color 180ms; }
 [data-act="toggle-mic-mute"]:hover, div:has(> #outputTrack) > div:first-child:hover { filter: drop-shadow(rgba(255, 255, 255, 0.7) 0px 0px 6px); }
@@ -583,7 +590,7 @@ div:has(> #outputTrack) > div:first-child { cursor: pointer; transform: translat
   0% { scale: 0.84 0.76; }
   100% { scale: 1; }
 }
-[data-act="toggle-shuffle"], [data-act="cycle-loop"], [data-act="toggle-mic-mute"], [data-act="clear-queue"], [data-act="toggle-autoplay"], div:has(> #outputTrack) > div:first-child { --resorte: cubic-bezier(.2,1.5,.3,1); transition: background 140ms ease-out, border-color 140ms ease-out !important; }
+[data-act="toggle-shuffle"], [data-act="cycle-loop"], [data-act="toggle-mic-mute"], [data-act="clear-queue"], [data-act="toggle-autoplay"], [data-act="toggle-automix"], div:has(> #outputTrack) > div:first-child { --resorte: cubic-bezier(.2,1.5,.3,1); transition: background 140ms ease-out, border-color 140ms ease-out !important; }
 [data-act="open-album"]:not(.relayAlb):active:not(:has([data-act]:active)), [data-act="open-artist"]:not(.relayArt):active:not(:has([data-act]:active, .relayArtPin:active)) { scale: 0.96; transition: scale 90ms cubic-bezier(0.33, 0, 0.68, 1) !important; }
 html[data-filtros] :is(#albumSearchScope, #artistSearchScope) { top: calc(100% + 8px); right: 0px; z-index: 40; min-width: 150px; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-8px) scale(0.94); transform-origin: right top; transition: opacity 160ms, transform 240ms cubic-bezier(0.3, 1.25, 0.4, 1), visibility linear 240ms; position: absolute !important; flex-direction: column !important; align-items: stretch !important; height: auto !important; gap: 2px !important; background: rgba(15, 15, 16, 0.62) !important; box-shadow: rgba(0, 0, 0, 0.95) 0px 26px 50px -18px, rgba(255, 255, 255, 0.04) 0px 0px 0px 1px, rgba(255, 255, 255, 0.14) 0px 1px 0px inset !important; }
 html[data-filtros][data-filtros-abierto] :is(#albumSearchScope, #artistSearchScope) { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity 160ms, transform 300ms cubic-bezier(0.3, 1.25, 0.4, 1), visibility; }
@@ -878,11 +885,16 @@ html[data-llevancanciones] #sidebarRoot [data-act="navigate"]:is([data-id="playl
   0% { opacity: 0; transform: translateY(6px); }
   100% { opacity: 1; transform: none; }
 }
+@keyframes rdLate { 
+  0% { color: rgb(255, 255, 255); }
+  30% { color: rgb(var(--t3,255,154,162)); text-shadow: 0 0 22px rgba(var(--t0,255,42,58),.7); }
+  100% { color: rgb(255, 255, 255); }
+}
 html,body{margin:0;overflow:hidden;background:transparent}
 #sala{transition:none!important}
 </style>
 </head>
-<body data-vista="flip" class="">
+<body data-vista="playlists" class="">
 <div class="recorte" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform:translate(-690px,-283.9921875px)"><div id="sala" role="dialog" class="abierto"><div class="luz"></div><div class="cab"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c1-3.6 3.6-5.5 6.5-5.5s5.5 1.9 6.5 5.5"></path><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.5.8 2.5 2.5 3 5.2"></path></svg></div><div class="textos"><div class="titulo">Your listening party</div><div class="sub">3 friends are listening with you.</div></div><div class="cierra" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></div></div><div class="codigo"><div class="izq"><div class="rot">Party code</div><b>RELAY-7F3K9P</b></div><div class="boton principal" role="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"></path></svg><span class="txt">Copy invite</span></div></div><div class="gente"><div class="rot">People</div><div class="persona nueva" data-id="a1"><div class="salaCara">O</div><div class="nom">Odessa</div><div class="mandos"><span class="salaRol editor cambia" title="Change what they can do">Editor</span><div class="accion banea" title="Ban from this party" role="button" aria-label="Ban from this party"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M6 6l12 12"></path></svg></div><div class="accion echa" title="Kick from the party" role="button" aria-label="Kick from the party"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H10"></path><path d="M14 8l4 4-4 4M18 12H9"></path></svg></div></div></div><div class="persona nueva" data-id="a2"><div class="salaCara">K</div><div class="nom">KAITO</div><div class="mandos"><span class="salaRol cambia" title="Change what they can do">Guest</span><div class="accion banea" title="Ban from this party" role="button" aria-label="Ban from this party"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M6 6l12 12"></path></svg></div><div class="accion echa" title="Kick from the party" role="button" aria-label="Kick from the party"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H10"></path><path d="M14 8l4 4-4 4M18 12H9"></path></svg></div></div></div><div class="persona nueva" data-id="a3"><div class="salaCara">J</div><div class="nom">June</div><div class="mandos"><span class="salaRol cambia" title="Change what they can do">Guest</span><div class="accion banea" title="Ban from this party" role="button" aria-label="Ban from this party"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M6 6l12 12"></path></svg></div><div class="accion echa" title="Kick from the party" role="button" aria-label="Kick from the party"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H10"></path><path d="M14 8l4 4-4 4M18 12H9"></path></svg></div></div></div></div><div class="error"></div><div class="boton peligro" role="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path><path d="M10 17l-5-5 5-5M5 12h11"></path></svg><span class="txt">End party</span></div></div></div>
 <script src="tema.js"></script>
 <script>
