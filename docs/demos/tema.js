@@ -10,14 +10,18 @@ const PRESETS_TEMA = [
     { id: "relay", nombre: "Relay", hex: "#FF2A3A", defecto: true },
     { id: "ember", nombre: "Ember", hex: "#FF6B2C" },
     { id: "amber", nombre: "Amber", hex: "#FFB21E" },
+    { id: "lemon", nombre: "Lemon", hex: "#F2D41C" },
     { id: "lime", nombre: "Lime", hex: "#8FDB2A" },
+    { id: "leaf", nombre: "Leaf", hex: "#3CCB5C" },
     { id: "mint", nombre: "Mint", hex: "#22D39B" },
     { id: "aqua", nombre: "Aqua", hex: "#19C6DE" },
     { id: "ocean", nombre: "Ocean", hex: "#2E86FF" },
     { id: "indigo", nombre: "Indigo", hex: "#5A5DFF" },
+    { id: "lavender", nombre: "Lavender", hex: "#A98BFF" },
     { id: "violet", nombre: "Violet", hex: "#9A4DFF" },
     { id: "orchid", nombre: "Orchid", hex: "#DD3FF2" },
     { id: "rose", nombre: "Rose", hex: "#FF4D97" },
+    { id: "sakura", nombre: "Sakura", hex: "#FF8FBC" },
     { id: "mono", nombre: "Mono", hex: "#B9BCC6" },
   ];
 
