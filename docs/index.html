@@ -218,14 +218,15 @@ section.seccion { padding: 120px 0 0; }
 }
 .servicio:hover { border-color: rgba(255, 255, 255, .18); }
 .servicio .logo { width: 40px; height: 40px; flex: none; background-position: center; background-size: contain; background-repeat: no-repeat; }
-/* De una tinta -Archive, yedits-: el dibujo como mascara, en blanco. */
-.servicio .logo.tinta { background: #fff; -webkit-mask: var(--logo) center/contain no-repeat; mask: var(--logo) center/contain no-repeat; }
 .servicio .logo.wv { border-radius: 10px; }
 /* unreleased.world es un circulo negro con un aro rosa: con su brillo se ve
    sobre el fondo oscuro. */
 .servicio .logo.ur { filter: drop-shadow(0 0 6px rgba(246, 128, 251, .55)); }
 .servicio b { display: block; font: 700 15px/1.25 Inter, sans-serif; color: #fff; }
 .servicio span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--suave); }
+/* Las cuentas que se conectan: seis, en tres columnas. */
+.servicios.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.servicio .logo.yt { border-radius: 50%; }
 .nota { margin: 18px 0 0; font-size: 14px; color: var(--tenue); }
 
 /* La sala y su chat, juntas. */
@@ -283,7 +284,7 @@ footer a:hover { color: #fff; }
   .muestra, .muestra.al-reves { grid-template-columns: 1fr; gap: 28px; }
   .muestra.al-reves .explica { order: -1; }
   .selector { justify-self: center; }
-  .servicios { grid-template-columns: 1fr 1fr; }
+  .servicios, .servicios.tres { grid-template-columns: 1fr 1fr; }
   .doble { grid-template-columns: 1fr; }
   .puntos { grid-template-columns: 1fr 1fr; }
   .mas { grid-template-columns: 1fr 1fr; }
@@ -292,7 +293,7 @@ footer a:hover { color: #fff; }
   .enlaces a.suave { display: none; }
   .portada { padding-top: 48px; }
   section.seccion { padding-top: 88px; }
-  .servicios, .puntos, .mas { grid-template-columns: 1fr; }
+  .servicios, .servicios.tres, .puntos, .mas { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -541,12 +542,29 @@ footer a:hover { color: #fff; }
         <div class="servicio aparece"><div class="logo" style="background-image:url(servicios/deezer.svg)"></div><div><b>Deezer</b><span>Full albums from record labels</span></div></div>
         <div class="servicio aparece"><div class="logo" style="background-image:url(servicios/soundcloud.png)"></div><div><b>SoundCloud</b><span>Remixes and independent releases</span></div></div>
         <div class="servicio aparece"><div class="logo" style="background-image:url(servicios/audius.webp)"></div><div><b>Audius</b><span>Music from independent artists</span></div></div>
-        <div class="servicio aparece"><div class="logo tinta" style="--logo:url(servicios/yedits.png)"></div><div><b>yedits</b><span>Edits and reworks by fans</span></div></div>
+        <div class="servicio aparece"><div class="logo" style="background-image:url(servicios/yedits.png)"></div><div><b>yedits</b><span>Edits and reworks by fans</span></div></div>
         <div class="servicio aparece"><div class="logo wv" style="background-image:url(servicios/wavernrs.png)"></div><div><b>wavernrs</b><span>Ye comps, edits and an archive</span></div></div>
         <div class="servicio aparece"><div class="logo ur" style="background-image:url(servicios/unreleased.png)"></div><div><b>unreleased.world</b><span>Unreleased songs, demos and snippets</span></div></div>
-        <div class="servicio aparece"><div class="logo tinta" style="--logo:url(servicios/archive.png)"></div><div><b>Internet Archive</b><span>Old recordings and live shows</span></div></div>
+        <div class="servicio aparece"><div class="logo" style="background-image:url(servicios/archive.png)"></div><div><b>Internet Archive</b><span>Old recordings and live shows</span></div></div>
       </div>
       <p class="nota aparece">You can also copy a link to a song, album or playlist from Spotify, YouTube or SoundCloud, and Relay offers to add it when you come back.</p>
+    </section>
+
+    <section class="seccion" id="accounts">
+      <div class="cabeza aparece">
+        <small>Services</small>
+        <h2>Bring your library with you</h2>
+        <p>Connect your accounts in Settings and your albums and playlists show up in Relay, next to your own music. They play online, so nothing is downloaded, and they stay up to date on their own.</p>
+      </div>
+      <div class="servicios tres">
+        <div class="servicio aparece"><div class="logo" style="background-image:url(servicios/yedits.png)"></div><div><b>yedits</b><span>Your favorite comps and playlists</span></div></div>
+        <div class="servicio aparece"><div class="logo" style="background-image:url(servicios/unrlsd.svg)"></div><div><b>unrlsd</b><span>Your projects, saved projects and playlists</span></div></div>
+        <div class="servicio aparece"><div class="logo" style="background-image:url(servicios/untitled.png)"></div><div><b>untitled</b><span>The projects in your library</span></div></div>
+        <div class="servicio aparece"><div class="logo" style="background-image:url(servicios/samply.png)"></div><div><b>Samply</b><span>Your projects and the ones shared with you</span></div></div>
+        <div class="servicio aparece"><div class="logo wv" style="background-image:url(servicios/wavernrs.png)"></div><div><b>wavernrs</b><span>Your liked albums and playlists</span></div></div>
+        <div class="servicio aparece"><div class="logo yt" style="background-image:url(servicios/ytmusic.svg)"></div><div><b>YouTube Music</b><span>Your playlists</span></div></div>
+      </div>
+      <p class="nota aparece">The first time you connect one, you choose which albums and playlists come in.</p>
     </section>
 
     <section class="seccion" id="party">
