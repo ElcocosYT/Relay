@@ -16,13 +16,13 @@
 @media print {#dc-root, #dc-root > .sc-host { height: auto; }
 *, ::before, ::after { print-color-adjust: exact; backdrop-filter: none !important; animation-delay: -99s !important; animation-duration: 0.001s !important; animation-iteration-count: 1 !important; animation-fill-mode: both !important; animation-play-state: running !important; transition-duration: 0s !important; }}
 html { font-variant-numeric: tabular-nums; }
-html, body { margin: 0px; padding: 0px; height: 100%; background: transparent; overflow: hidden; }
+html, body { margin: 0px; padding: 0px; height: 100%; background: none; overflow: hidden; }
 @property --luzA { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzB { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzC { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzD { syntax: "<number>"; inherits: false; initial-value: 0; }
-:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista, .flTeclas, .flHist, .flAnaliza, .flMixDentro)::-webkit-scrollbar-thumb { background: transparent !important; }
-html:not([data-barras="always"]) :is(#relayWeb, #relayEscribe, #relayCopia .cvCaja, #relayQuitaVer .qvCaja, #relayCatVelo > div, .sbEditor, .sbDespPanel, #sala, #mover):not(:hover)::-webkit-scrollbar-thumb { background: transparent; }
+:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista, .flTeclas, .flHist, .flAnaliza, .flMixDentro)::-webkit-scrollbar-thumb { background: none !important; }
+html:not([data-barras="always"]) :is(#relayWeb, #relayEscribe, #relayCopia .cvCaja, #relayQuitaVer .qvCaja, #relayCatVelo > div, .sbEditor, .sbDespPanel, #sala, #mover):not(:hover)::-webkit-scrollbar-thumb { background: none; }
 html[data-pie][data-ladoseguido][data-conlado] :is(#relayDetalle, #relayDetalleSeVa) { left: var(--rail); }
 html[data-pie][data-ladoseguido][data-conlado] #relayAlbFondo, html[data-pie][data-ladoseguido][data-conlado] :is(#relayDetalle, #relayDetalleSeVa).relayAlb::after { left: calc(-1 * var(--rail)); }
 html[data-pie][data-ladoseguido][data-conlado]:has(#albumsRoot, #artistsRoot) { padding-left: 0px !important; }
@@ -54,7 +54,7 @@ body:has(#relayBuscador) #searchLabel, body:has(#relayBuscador) #albumSearchLabe
 @keyframes relayOrbita { 
   100% { transform: rotate(360deg); }
 }
-#libraryRoot, #sidebarRoot, #playerBarRoot, #nowPlayingRoot, #albumsRoot, #artistsRoot, #onlineRoot, #mixerRoot, #settingsRoot { background: transparent !important; }
+#libraryRoot, #sidebarRoot, #playerBarRoot, #nowPlayingRoot, #albumsRoot, #artistsRoot, #onlineRoot, #mixerRoot, #settingsRoot { background: none !important; }
 #libraryRoot > div[style*="rlbdrift"], #nowPlayingRoot > div[style*="rnpdrift"], #albumsRoot > div[style*="ralbdrift"], #artistsRoot > div[style*="rartdrift"], #onlineRoot > div[style*="ronldrift"], #mixerRoot > div[style*="rmxdrift"], #settingsRoot > div[style*="rstdrift"] { display: none !important; }
 @keyframes relayNpVerEntra { 
   0% { opacity: 0; transform: translateX(8px) scale(0.9); }
@@ -116,8 +116,9 @@ html[data-sonando] :is(#relayDetalle, #relayDetalleSeVa).sonando .relayDetBoton.
 .recortador .marcoRecorte i:is([data-d="e"], [data-d="w"])::after { inset: 50% auto auto 5px; width: 8px; height: 8px; margin-top: -4px; }
 .recortador .marcoRecorte i:is([data-d="nw"], [data-d="se"]) { cursor: nwse-resize; }
 .recortador .marcoRecorte i:is([data-d="ne"], [data-d="sw"]) { cursor: nesw-resize; }
-:is(#relayDetalle, #relayDetalleSeVa).relayAltoEditando #relayDetCab { cursor: ns-resize; outline: rgba(255, 255, 255, 0.35) dashed 1px; outline-offset: -8px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAltoEditando #relayDetCab { cursor: ns-resize; outline: 1px dashed rgba(255, 255, 255, 0.35); outline-offset: -8px; }
 :is(#relayDetalle, #relayDetalleSeVa).relayArt.relayAltoEditando #relayDetBotones, :is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAltoEditando #relayDetCab * { pointer-events: none; }
+#settingsGrid:has(.relaySv.abierto, .relaySv.cerrando) { mask-image: none !important; }
 div:has(> div > #relayMasDer) { align-content: start; }
 @keyframes zEntra { 
   0% { opacity: 0; transform: scale(1.03); }
@@ -151,9 +152,12 @@ html[data-buscando] #searchLabel, html[data-buscando] #albumSearchLabel, html[da
 }
 #onlineRoot [data-act="online-queue"]:hover, #onlineRoot [data-act="online-import"]:hover, #onlineRoot [data-act="toggle-service"]:hover { box-shadow: 0 0 18px -4px rgba(var(--t0,255,42,58),.55); }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-track { background: none; }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
+@keyframes lhFlecha { 
+  0% { transform: rotate(0deg) scale(0.6); opacity: 0; }
+}
 @property --relayFinal { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --vb1 { syntax: "<color>"; inherits: true; initial-value: #FF2A3A; }
 @property --vb2 { syntax: "<color>"; inherits: true; initial-value: #FFC533; }
@@ -198,10 +202,10 @@ div:has(> #settingsGrid) { overflow: visible !important; }
 :is(#relayVistaOnline, #relayVistaArtistas, #relayVistaFicha) span::before { content: ""; width: 14px; height: 14px; background: currentcolor; mask: var(--i) center/contain no-repeat; }
 :is(#relayVistaOnline, #relayVistaArtistas, #relayVistaFicha) span[data-vista="list"] { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='5' width='18' height='2.6' rx='1.3'/><rect x='3' y='10.7' width='18' height='2.6' rx='1.3'/><rect x='3' y='16.4' width='18' height='2.6' rx='1.3'/></svg>"); }
 :is(#relayVistaOnline, #relayVistaArtistas, #relayVistaFicha) span[data-vista="covers"] { --i: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='3' width='8' height='8' rx='2.4'/><rect x='13' y='3' width='8' height='8' rx='2.4'/><rect x='3' y='13' width='8' height='8' rx='2.4'/><rect x='13' y='13' width='8' height='8' rx='2.4'/></svg>"); }
-html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]):hover { background: transparent !important; }
+html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]):hover { background: none !important; }
 html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) { z-index: 0; }
 html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]):hover { z-index: 2; }
-html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) .ronlHalo { position: absolute; z-index: 0; left: 8px; right: 8px; top: 8px; aspect-ratio: 1 / 1; border-radius: 14px; pointer-events: none; background: none center center / cover no-repeat; filter: blur(20px) saturate(1.5); opacity: 0.4; transform: scale(0.94); transition: opacity 0.4s, transform 0.5s cubic-bezier(0.34, 1.45, 0.64, 1); display: block !important; }
+html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) .ronlHalo { position: absolute; z-index: 0; left: 8px; right: 8px; top: 8px; aspect-ratio: 1 / 1; border-radius: 14px; pointer-events: none; background: center center / cover no-repeat; filter: blur(20px) saturate(1.5); opacity: 0.4; transform: scale(0.94); transition: opacity 0.4s, transform 0.5s cubic-bezier(0.34, 1.45, 0.64, 1); display: block !important; }
 html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]):hover .ronlHalo { opacity: 0.95; transform: translateY(7px) scale(1.06); }
 html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) :is(.ronlTapa, .ronlTexto) { z-index: 2; }
 html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) .ronlTexto { position: relative; }
@@ -520,6 +524,23 @@ html[data-filtros-abierto] :is(#albumSearchScope, #artistSearchScope) > [data-ac
         ); }}
 @media (prefers-reduced-motion: reduce) {[data-act="toggle-shuffle"], [data-act="cycle-loop"], [data-act="toggle-mic-mute"], [data-act="clear-queue"], [data-act="toggle-autoplay"], div:has(> #outputTrack) > div:first-child, [data-act="toggle-shuffle"]:active, [data-act="cycle-loop"]:active, [data-act="toggle-mic-mute"]:active, [data-act="clear-queue"]:active, [data-act="toggle-autoplay"]:active, div:has(> #outputTrack) > div:first-child:active { transition: background 140ms ease-out, border-color 140ms ease-out !important; }
 [data-act="toggle-shuffle"]:active, [data-act="cycle-loop"]:active, [data-act="toggle-mic-mute"]:active, [data-act="clear-queue"]:active, [data-act="toggle-autoplay"]:active, div:has(> #outputTrack) > div:first-child:active { scale: 0.92; }}
+#nowPlayingRoot :is(.relayMandoLetra, #relayAutoMezcla, #relayAutoAvance, [data-act="clear-queue"]) { position: relative; isolation: isolate; overflow: visible; background: none !important; border-color: transparent !important; box-shadow: none !important; border-radius: 50% !important; }
+#nowPlayingRoot :is(.relayMandoLetra, #relayAutoMezcla, #relayAutoAvance, [data-act="clear-queue"])::before { content: ""; position: absolute; inset: 0px; border-radius: 50%; z-index: -1; pointer-events: none; background: rgba(255, 255, 255, 0.1); opacity: 0; scale: 0.55; transition: opacity 0.18s, scale 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.4), background 0.2s; }
+#nowPlayingRoot :is(.relayMandoLetra, #relayAutoMezcla, #relayAutoAvance, [data-act="clear-queue"]):hover::before { opacity: 1; scale: 1; }
+#nowPlayingRoot :is(.relayMandoLetra, #relayAutoMezcla, #relayAutoAvance, [data-act="clear-queue"]):active::before { scale: 0.86; transition-duration: 90ms; }
+#nowPlayingRoot :is(.relayMandoLetra, #relayAutoMezcla, #relayAutoAvance, [data-act="clear-queue"])::after { content: ""; position: absolute; left: 50%; bottom: -3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; pointer-events: none; background: rgb(var(--t0,255,42,58)); box-shadow: 0 0 7px rgba(var(--t0,255,42,58),.95); opacity: 0; scale: 0; transition: opacity 0.2s, scale 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.7); }
+html[data-automezcla] #nowPlayingRoot #relayAutoMezcla::after, html[data-autoavance] #nowPlayingRoot #relayAutoAvance::after, #nowPlayingRoot :is(#relayFuente.enAudio, #relayVersionLetra.comparte)::after { opacity: 1; scale: 1; }
+html[data-automezcla] #nowPlayingRoot #relayAutoMezcla:hover::before, html[data-autoavance] #nowPlayingRoot #relayAutoAvance:hover::before, #nowPlayingRoot :is(#relayFuente.enAudio, #relayVersionLetra.comparte):hover::before { background: rgba(var(--t0,255,42,58),.18); }
+#nowPlayingRoot :is(#relayFuente.enAudio, #relayVersionLetra.comparte, #relayPrecisaLetra, #relayVersionLetra.late) { color: rgb(var(--t3,255,154,162)); }
+#nowPlayingRoot :is(#relayFuente.enAudio, #relayVersionLetra.comparte, #relayPrecisaLetra) i { filter: drop-shadow(0 0 5px rgba(var(--t0,255,42,58),.7)); }
+#nowPlayingRoot :is(#relayFuente.enAudio, #relayVersionLetra.comparte, #relayPrecisaLetra):hover { color: rgb(var(--t13,255,211,214)); }
+#nowPlayingRoot :is(#relayEstadoLetra[data-estado="buscando"], #relayEstadoLetra[data-estado="extrayendo"], #relayPrecisaLetra[data-estado="corre"]) { color: rgb(255, 255, 255); animation: auto ease 0s 1 normal none running none; }
+#nowPlayingRoot :is(#relayEstadoLetra[data-estado="buscando"], #relayEstadoLetra[data-estado="extrayendo"], #relayPrecisaLetra[data-estado="corre"])::before { opacity: 1; scale: 1; background: linear-gradient(140deg,rgb(var(--t0,255,42,58)),rgb(var(--t1,196,18,32))); animation: 1.6s ease-in-out 0s infinite normal none running relayMandoHalo; }
+@keyframes relayMandoHalo { 
+  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--t0,255,42,58),0); }
+  50% { box-shadow: 0 0 14px 1px rgba(var(--t0,255,42,58),.6); }
+}
+#nowPlayingRoot :is(.relayChipLetra, #queueSummary) { border-radius: 6px !important; border-color: transparent !important; }
 @keyframes relayArtBarrido { 
   0% { transform: rotate(16deg) translateX(0px); opacity: 0; }
   15% { opacity: 0.9; }
@@ -546,6 +567,7 @@ html[data-sonando] :is(#artistGrid, #artistList) .relayArtSuena .relayArtPlay::b
 @keyframes relayAlbAro { 
   100% { opacity: 0; box-shadow: rgba(255, 255, 255, 0) 0px 0px 0px 14px inset; }
 }
+.relaySello:is([data-sv="unrlsd"], [data-sv="untitled"], [data-sv="samply"], [data-sv="yedits.xyz"], [data-sv="wavernrs.com"], [data-sv="music.youtube.com"]) { display: block; position: absolute; z-index: 4; right: 9px; bottom: 9px; width: 26px; height: 26px; border-radius: 8px; box-sizing: border-box; pointer-events: none; background: linear-gradient(150deg, rgba(34, 34, 38, 0.94), rgba(8, 8, 9, 0.94)); box-shadow: rgba(255, 255, 255, 0.14) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.8) 0px 6px 16px -4px; transition: opacity 0.18s, transform 0.32s cubic-bezier(0.34, 1.45, 0.64, 1); }
 #artistList [data-act="open-artist"]:active:not(:has(.relayArtPlay:active, .relayArtPin:active)) { transform: scale(0.985); }
 :is(#relayDetalle, #relayDetalleSeVa) { position: fixed; inset: 0px; z-index: 30; display: flex; flex-direction: column; background: none; font-family: Inter, system-ui, sans-serif; color: rgb(247, 247, 248); animation: 0.34s cubic-bezier(0.22, 0.61, 0.36, 1) 0s 1 normal none running relayDetEntra; }
 html[data-detalle] :is(#albumsCuerpo, #artistsCuerpo, #playlistsCuerpo, #onlineCuerpo) { visibility: hidden; opacity: 0; transition: opacity 0.2s, visibility linear 0.2s; }
@@ -761,6 +783,7 @@ html[data-pie][data-ladoseguido][data-conlado] .plCaja:is(.cartas, .artistas) { 
   0%, 100% { transform: scaleY(0.28); }
   50% { transform: scaleY(1); }
 }
+.plFicha:is(:hover, :focus-visible) .relaySello { opacity: 0; transform: scale(0.6); }
 .plFicha:is(:hover, :focus-visible) :is(.plPin, .plMas), .plFicha.fijada .plPin { opacity: 1; transform: none; }
 :is(.plPin, .plMas):hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.1) !important; }
 .plCrear:is(:hover, :focus-visible) .plTapa { border-color: rgba(var(--t0,255,42,58),.8); color: rgb(var(--t4,255,143,152)); background: rgba(var(--t0,255,42,58),.1); }
@@ -828,9 +851,6 @@ html[data-llevancanciones] #sidebarRoot [data-act="navigate"]:is([data-id="playl
   0%, 100% { box-shadow: 0 0 0 0 rgba(var(--t0,255,42,58),0); }
   50% { box-shadow: 0 0 22px 2px rgba(var(--t0,255,42,58),.45); }
 }
-@keyframes tmVivoGira { 
-  100% { transform: rotate(360deg); }
-}
 @keyframes vbUno { 
   0% { transform: translate(0px, 0px) scale(1); }
   35% { transform: translate(42%, 30%) scale(1.25); }
@@ -891,9 +911,19 @@ html[data-pie][data-barcristal]:has(#soundboardRoot) { padding-bottom: 0px !impo
   25% { translate: -3px; }
   75% { translate: 3px; }
 }
+:is(.relayVer, .relayVerCola, .sbVer, #relayCopia .cvEti, #relayQuitaVer .qvEti, #npRotulo > .relayNpVer) { position: relative; isolation: isolate; overflow: hidden; border-radius: 6px; border-color: transparent; background: linear-gradient(135deg,rgba(var(--t0,255,42,58),.30),rgba(var(--t0,255,42,58),.10) 72%); box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),.34),inset 0 1px 0 rgba(255,255,255,.10); color: rgb(var(--t3,255,154,162)); transition: background 180ms, box-shadow 220ms, color 180ms, translate 260ms cubic-bezier(0.2, 0.9, 0.3, 1.4), scale 160ms; }
+:is(.relayVer, .relayVerCola, .sbVer, #relayCopia .cvEti, #relayQuitaVer .qvEti, #npRotulo > .relayNpVer)::after { content: ""; position: absolute; inset: 0px; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.26) 50%, transparent 70%); translate: -120%; }
+:is(.relayVer, #npRotulo > .relayNpVer):hover { color: rgb(var(--t13,255,211,214)); translate: 0px -1px; background: linear-gradient(135deg,rgba(var(--t0,255,42,58),.48),rgba(var(--t0,255,42,58),.20) 72%); box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),.7),inset 0 1px 0 rgba(255,255,255,.16),
+                 0 4px 14px -5px rgba(var(--t0,255,42,58),.75); }
+:is(.relayVer, #npRotulo > .relayNpVer):hover::after { animation: 650ms cubic-bezier(0.3, 0.6, 0.3, 1) 0s 1 normal both running relayVerBrillo; }
+:is(.relayVer, #npRotulo > .relayNpVer):active { scale: 0.93; translate: 0px; transition-duration: 90ms; }
+@keyframes relayVerBrillo { 
+  0% { translate: -120%; }
+  100% { translate: 120%; }
+}
 @keyframes sbDestella { 
   0% { background: rgba(var(--t0,255,42,58),.32); }
-  100% { background: transparent; }
+  100% { background: none; }
 }
 @keyframes sbSalta { 
   0% { transform: scale(1); }
