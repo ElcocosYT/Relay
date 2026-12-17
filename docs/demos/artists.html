@@ -16,14 +16,14 @@
 @media print {#dc-root, #dc-root > .sc-host { height: auto; }
 *, ::before, ::after { print-color-adjust: exact; backdrop-filter: none !important; animation-delay: -99s !important; animation-duration: 0.001s !important; animation-iteration-count: 1 !important; animation-fill-mode: both !important; animation-play-state: running !important; transition-duration: 0s !important; }}
 html { font-variant-numeric: tabular-nums; }
-html, body { margin: 0px; padding: 0px; height: 100%; background: transparent; overflow: hidden; }
+html, body { margin: 0px; padding: 0px; height: 100%; background: none; overflow: hidden; }
 @property --luzA { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzB { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzC { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --luzD { syntax: "<number>"; inherits: false; initial-value: 0; }
-.relayBarraPropia::-webkit-scrollbar-thumb, .relayBarraPropia::-webkit-scrollbar-thumb:hover { background: transparent !important; }
-:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista, .flTeclas, .flHist, .flAnaliza, .flMixDentro)::-webkit-scrollbar-thumb { background: transparent !important; }
-html:not([data-barras="always"]) :is(#relayWeb, #relayEscribe, #relayCopia .cvCaja, #relayQuitaVer .qvCaja, #relayCatVelo > div, .sbEditor, .sbDespPanel, #sala, #mover):not(:hover)::-webkit-scrollbar-thumb { background: transparent; }
+.relayBarraPropia::-webkit-scrollbar-thumb, .relayBarraPropia::-webkit-scrollbar-thumb:hover { background: none !important; }
+:is(#relayDetCuerpo, #relayGaleria .rejilla, #relayEditorLetra .lista, #relayEscribe .lista, #relayAparatos .lista, #relayWeb .destinos, #novedad .cuerpo, #novedad .histLista, #salaChat .lista, #importar .cuerpo, #importar .listas, #bvCuerpo, .plCuadro .lista, .flTeclas, .flHist, .flAnaliza, .flMixDentro)::-webkit-scrollbar-thumb { background: none !important; }
+html:not([data-barras="always"]) :is(#relayWeb, #relayEscribe, #relayCopia .cvCaja, #relayQuitaVer .qvCaja, #relayCatVelo > div, .sbEditor, .sbDespPanel, #sala, #mover):not(:hover)::-webkit-scrollbar-thumb { background: none; }
 .relayBarra { position: fixed; z-index: 24; pointer-events: none; opacity: 0; transition: opacity 420ms; }
 .relayBarra > i { position: absolute; left: 0px; right: 0px; border-radius: 4px; pointer-events: auto; background: rgba(255, 255, 255, 0.12); transition: background 160ms; }
 .relayBarra:not(.ve) > i { pointer-events: none; }
@@ -55,7 +55,7 @@ body:has(#relayBuscador) #searchLabel, body:has(#relayBuscador) #albumSearchLabe
 @keyframes relayOrbita { 
   100% { transform: rotate(360deg); }
 }
-#libraryRoot, #sidebarRoot, #playerBarRoot, #nowPlayingRoot, #albumsRoot, #artistsRoot, #onlineRoot, #mixerRoot, #settingsRoot { background: transparent !important; }
+#libraryRoot, #sidebarRoot, #playerBarRoot, #nowPlayingRoot, #albumsRoot, #artistsRoot, #onlineRoot, #mixerRoot, #settingsRoot { background: none !important; }
 #libraryRoot > div[style*="rlbdrift"], #nowPlayingRoot > div[style*="rnpdrift"], #albumsRoot > div[style*="ralbdrift"], #artistsRoot > div[style*="rartdrift"], #onlineRoot > div[style*="ronldrift"], #mixerRoot > div[style*="rmxdrift"], #settingsRoot > div[style*="rstdrift"] { display: none !important; }
 #albumScrollFade, #artistScrollFade, #artistListFade { display: none !important; }
 @keyframes relayNpVerEntra { 
@@ -118,8 +118,10 @@ html[data-sonando] :is(#relayDetalle, #relayDetalleSeVa).sonando .relayDetBoton.
 .recortador .marcoRecorte i:is([data-d="e"], [data-d="w"])::after { inset: 50% auto auto 5px; width: 8px; height: 8px; margin-top: -4px; }
 .recortador .marcoRecorte i:is([data-d="nw"], [data-d="se"]) { cursor: nwse-resize; }
 .recortador .marcoRecorte i:is([data-d="ne"], [data-d="sw"]) { cursor: nesw-resize; }
-:is(#relayDetalle, #relayDetalleSeVa).relayAltoEditando #relayDetCab { cursor: ns-resize; outline: rgba(255, 255, 255, 0.35) dashed 1px; outline-offset: -8px; }
+:is(#relayDetalle, #relayDetalleSeVa).relayAltoEditando #relayDetCab { cursor: ns-resize; outline: 1px dashed rgba(255, 255, 255, 0.35); outline-offset: -8px; }
 :is(#relayDetalle, #relayDetalleSeVa).relayArt.relayAltoEditando #relayDetBotones, :is(#relayDetalle, #relayDetalleSeVa).relayAlb.relayAltoEditando #relayDetCab * { pointer-events: none; }
+#settingsGrid:has(.relaySv.abierto, .relaySv.cerrando) { mask-image: none !important; }
+.relaySvMarca { flex: 0 0 auto; position: relative; width: 14px; height: 14px; }
 div:has(> div > #relayMasDer) { align-content: start; }
 @keyframes zEntra { 
   0% { opacity: 0; transform: scale(1.03); }
@@ -152,9 +154,12 @@ html[data-buscando] #searchLabel, html[data-buscando] #albumSearchLabel, html[da
   100% { transform: scale(1); }
 }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-track { background: none; }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
+@keyframes lhFlecha { 
+  0% { transform: rotate(0deg) scale(0.6); opacity: 0; }
+}
 @property --relayFinal { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --vb1 { syntax: "<color>"; inherits: true; initial-value: #FF2A3A; }
 @property --vb2 { syntax: "<color>"; inherits: true; initial-value: #FFC533; }
@@ -206,10 +211,10 @@ div:has(> #settingsGrid) { overflow: visible !important; }
 #relayVistaArtistas { margin-right: 0px; height: 38px; box-sizing: border-box; align-items: stretch; border-radius: 13px; backdrop-filter: blur(30px) saturate(160%); }
 #relayVistaArtistas span { height: auto; width: 36px; border-radius: 10px; }
 #relayVistaArtistas .relayCorre { border-radius: 10px; }
-html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]):hover { background: transparent !important; }
+html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]):hover { background: none !important; }
 html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) { z-index: 0; }
 html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]):hover { z-index: 2; }
-html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) .ronlHalo { position: absolute; z-index: 0; left: 8px; right: 8px; top: 8px; aspect-ratio: 1 / 1; border-radius: 14px; pointer-events: none; background: none center center / cover no-repeat; filter: blur(20px) saturate(1.5); opacity: 0.4; transform: scale(0.94); transition: opacity 0.4s, transform 0.5s cubic-bezier(0.34, 1.45, 0.64, 1); display: block !important; }
+html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) .ronlHalo { position: absolute; z-index: 0; left: 8px; right: 8px; top: 8px; aspect-ratio: 1 / 1; border-radius: 14px; pointer-events: none; background: center center / cover no-repeat; filter: blur(20px) saturate(1.5); opacity: 0.4; transform: scale(0.94); transition: opacity 0.4s, transform 0.5s cubic-bezier(0.34, 1.45, 0.64, 1); display: block !important; }
 html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]):hover .ronlHalo { opacity: 0.95; transform: translateY(7px) scale(1.06); }
 html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) :is(.ronlTapa, .ronlTexto) { z-index: 2; }
 html[data-caras] #onlineList > :is([data-disco="1"], [data-redonda="1"]) .ronlTexto { position: relative; }
@@ -426,7 +431,7 @@ div:has(> #outputTrack) > div:first-child { cursor: pointer; transform: translat
 [data-act="open-album"], [data-act="open-artist"] { --botaX: .96; --botaY: .96; }
 [data-act="open-album"]:not(.relayAlb):active:not(:has([data-act]:active)), [data-act="open-artist"]:not(.relayArt):active:not(:has([data-act]:active, .relayArtPin:active)) { scale: 0.96; transition: scale 90ms cubic-bezier(0.33, 0, 0.68, 1) !important; }
 #albumSearchScope, #artistSearchScope { position: relative; }
-#albumSearchScope > [data-act="set-search-field"], #artistSearchScope > [data-act="set-search-field"] { position: relative; z-index: 1; --botaX: .9; --botaY: .84; background: transparent !important; border-color: transparent !important; box-shadow: none !important; transition: color 240ms, scale 90ms !important; }
+#albumSearchScope > [data-act="set-search-field"], #artistSearchScope > [data-act="set-search-field"] { position: relative; z-index: 1; --botaX: .9; --botaY: .84; background: none !important; border-color: transparent !important; box-shadow: none !important; transition: color 240ms, scale 90ms !important; }
 #albumSearchScope > [data-act="set-search-field"]:hover, #artistSearchScope > [data-act="set-search-field"]:hover { color: rgb(242, 242, 244) !important; }
 #albumSearchScope > [data-act="set-search-field"]:active, #artistSearchScope > [data-act="set-search-field"]:active { scale: 0.9 0.84; }
 #albumSearchScope:has(> .relayChipYa) > [data-act="set-search-field"], #artistSearchScope:has(> .relayChipYa) > [data-act="set-search-field"] { color: rgba(238, 238, 244, 0.5) !important; font-weight: 500 !important; }
@@ -484,6 +489,23 @@ html[data-filtros-abierto] :is(#albumSearchScope, #artistSearchScope) > [data-ac
         ); }}
 @media (prefers-reduced-motion: reduce) {[data-act="toggle-shuffle"], [data-act="cycle-loop"], [data-act="toggle-mic-mute"], [data-act="clear-queue"], [data-act="toggle-autoplay"], div:has(> #outputTrack) > div:first-child, [data-act="toggle-shuffle"]:active, [data-act="cycle-loop"]:active, [data-act="toggle-mic-mute"]:active, [data-act="clear-queue"]:active, [data-act="toggle-autoplay"]:active, div:has(> #outputTrack) > div:first-child:active { transition: background 140ms ease-out, border-color 140ms ease-out !important; }
 [data-act="toggle-shuffle"]:active, [data-act="cycle-loop"]:active, [data-act="toggle-mic-mute"]:active, [data-act="clear-queue"]:active, [data-act="toggle-autoplay"]:active, div:has(> #outputTrack) > div:first-child:active { scale: 0.92; }}
+#nowPlayingRoot :is(.relayMandoLetra, #relayAutoMezcla, #relayAutoAvance, [data-act="clear-queue"]) { position: relative; isolation: isolate; overflow: visible; background: none !important; border-color: transparent !important; box-shadow: none !important; border-radius: 50% !important; }
+#nowPlayingRoot :is(.relayMandoLetra, #relayAutoMezcla, #relayAutoAvance, [data-act="clear-queue"])::before { content: ""; position: absolute; inset: 0px; border-radius: 50%; z-index: -1; pointer-events: none; background: rgba(255, 255, 255, 0.1); opacity: 0; scale: 0.55; transition: opacity 0.18s, scale 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.4), background 0.2s; }
+#nowPlayingRoot :is(.relayMandoLetra, #relayAutoMezcla, #relayAutoAvance, [data-act="clear-queue"]):hover::before { opacity: 1; scale: 1; }
+#nowPlayingRoot :is(.relayMandoLetra, #relayAutoMezcla, #relayAutoAvance, [data-act="clear-queue"]):active::before { scale: 0.86; transition-duration: 90ms; }
+#nowPlayingRoot :is(.relayMandoLetra, #relayAutoMezcla, #relayAutoAvance, [data-act="clear-queue"])::after { content: ""; position: absolute; left: 50%; bottom: -3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; pointer-events: none; background: rgb(var(--t0,255,42,58)); box-shadow: 0 0 7px rgba(var(--t0,255,42,58),.95); opacity: 0; scale: 0; transition: opacity 0.2s, scale 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.7); }
+html[data-automezcla] #nowPlayingRoot #relayAutoMezcla::after, html[data-autoavance] #nowPlayingRoot #relayAutoAvance::after, #nowPlayingRoot :is(#relayFuente.enAudio, #relayVersionLetra.comparte)::after { opacity: 1; scale: 1; }
+html[data-automezcla] #nowPlayingRoot #relayAutoMezcla:hover::before, html[data-autoavance] #nowPlayingRoot #relayAutoAvance:hover::before, #nowPlayingRoot :is(#relayFuente.enAudio, #relayVersionLetra.comparte):hover::before { background: rgba(var(--t0,255,42,58),.18); }
+#nowPlayingRoot :is(#relayFuente.enAudio, #relayVersionLetra.comparte, #relayPrecisaLetra, #relayVersionLetra.late) { color: rgb(var(--t3,255,154,162)); }
+#nowPlayingRoot :is(#relayFuente.enAudio, #relayVersionLetra.comparte, #relayPrecisaLetra) i { filter: drop-shadow(0 0 5px rgba(var(--t0,255,42,58),.7)); }
+#nowPlayingRoot :is(#relayFuente.enAudio, #relayVersionLetra.comparte, #relayPrecisaLetra):hover { color: rgb(var(--t13,255,211,214)); }
+#nowPlayingRoot :is(#relayEstadoLetra[data-estado="buscando"], #relayEstadoLetra[data-estado="extrayendo"], #relayPrecisaLetra[data-estado="corre"]) { color: rgb(255, 255, 255); animation: auto ease 0s 1 normal none running none; }
+#nowPlayingRoot :is(#relayEstadoLetra[data-estado="buscando"], #relayEstadoLetra[data-estado="extrayendo"], #relayPrecisaLetra[data-estado="corre"])::before { opacity: 1; scale: 1; background: linear-gradient(140deg,rgb(var(--t0,255,42,58)),rgb(var(--t1,196,18,32))); animation: 1.6s ease-in-out 0s infinite normal none running relayMandoHalo; }
+@keyframes relayMandoHalo { 
+  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--t0,255,42,58),0); }
+  50% { box-shadow: 0 0 14px 1px rgba(var(--t0,255,42,58),.6); }
+}
+#nowPlayingRoot :is(.relayChipLetra, #queueSummary) { border-radius: 6px !important; border-color: transparent !important; }
 #albumSearchField > span:nth-child(3), #artistSearchField > span:nth-child(3) { display: none !important; }
 #artistGrid { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)) !important; gap: 30px 22px !important; padding: 22px 44px 96px 40px !important; margin-left: -32px !important; }
 #artistGrid { --relaySube: 30px; mask-image: linear-gradient(180deg,transparent calc(30px - var(--relayTope)),
@@ -494,7 +516,7 @@ html[data-filtros-abierto] :is(#albumSearchScope, #artistSearchScope) > [data-ac
 #artistGrid .relayArt:hover { z-index: 3; }
 #artistGrid .relayArtArte { transition: transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1); }
 #artistGrid .relayArtAura { position: absolute; z-index: 0; inset: 14% 12% 0px; border-radius: 14%; pointer-events: none; filter: blur(22px) saturate(1.6); opacity: 0.45; transform: translateY(5%) scale(0.92); transition: opacity 0.4s, transform 0.5s cubic-bezier(0.34, 1.45, 0.64, 1), filter 0.4s; background-size: cover !important; background-position: center center !important; }
-#artistGrid .relayArtFoto { position: absolute; z-index: 2; inset: 6%; border-radius: 14%; overflow: hidden; box-shadow: 0 18px 34px -18px rgba(0,0,0,.95),0 0 0 4px rgba(var(--estAcento,var(--t0,255,42,58)),.18); outline: transparent solid 2px; outline-offset: 3px; transition: box-shadow 0.35s, outline-color 0.25s, scale 0.12s; background-size: cover !important; background-position: center center !important; }
+#artistGrid .relayArtFoto { position: absolute; z-index: 2; inset: 6%; border-radius: 14%; overflow: hidden; box-shadow: 0 18px 34px -18px rgba(0,0,0,.95),0 0 0 4px rgba(var(--estAcento,var(--t0,255,42,58)),.18); outline: 2px solid transparent; outline-offset: 3px; transition: box-shadow 0.35s, outline-color 0.25s, scale 0.12s; background-size: cover !important; background-position: center center !important; }
 #artistGrid .relayArtFoto::after { content: ""; position: absolute; inset: 0px; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: rgba(255, 255, 255, 0.09) 0px 0px 0px 1px inset; }
 #artistGrid .relayArtBrillo { display: none; position: absolute; z-index: 2; top: -30%; bottom: -30%; left: -60%; width: 36%; pointer-events: none; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0)); filter: blur(10px); transform: rotate(16deg); opacity: 0; }
 #artistGrid .relayArt:hover .relayArtBrillo { display: block; animation: 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal none running relayArtBarrido; }
@@ -555,6 +577,17 @@ html[data-sonando] :is(#artistGrid, #artistList) .relayArtSuena .relayArtPlay::b
 @keyframes relayAlbAro { 
   100% { opacity: 0; box-shadow: rgba(255, 255, 255, 0) 0px 0px 0px 14px inset; }
 }
+.relaySello { display: none; }
+.relaySello:is([data-sv="unrlsd"], [data-sv="untitled"], [data-sv="samply"], [data-sv="yedits.xyz"], [data-sv="wavernrs.com"], [data-sv="music.youtube.com"]) { display: block; position: absolute; z-index: 4; right: 9px; bottom: 9px; width: 26px; height: 26px; border-radius: 8px; box-sizing: border-box; pointer-events: none; background: linear-gradient(150deg, rgba(34, 34, 38, 0.94), rgba(8, 8, 9, 0.94)); box-shadow: rgba(255, 255, 255, 0.14) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.8) 0px 6px 16px -4px; transition: opacity 0.18s, transform 0.32s cubic-bezier(0.34, 1.45, 0.64, 1); }
+.relaySello::before { content: ""; position: absolute; inset: 8px 5px; background: rgb(255, 255, 255); mask-position: center center; mask-size: contain; mask-repeat: no-repeat; }
+#albumGrid .relayAlb:hover .relaySello, #artistGrid .relayArt:hover .relaySello, .relayDetAlbCaja:hover .relaySello { opacity: 0; transform: scale(0.6); }
+.relaySvMarca { display: none; }
+.relaySvMarca:is([data-sv="unrlsd"]) { display: block; flex: 0 0 auto; width: 15px; height: 11px; background: rgb(255, 255, 255); pointer-events: none; mask: url("activos/logo-unrlsd.svg") center center / contain no-repeat; }
+.relaySvMarca:is([data-sv="untitled"]) { display: block; flex: 0 0 auto; width: 15px; height: 15px; border-radius: 4px; pointer-events: none; background: url("activos/logo-untitled.png") center center / cover; }
+.relaySvMarca:is([data-sv="yedits.xyz"]) { display: block; flex: 0 0 auto; width: 14px; height: 14px; background: rgb(255, 255, 255); pointer-events: none; mask: url("activos/logo-yedits.png") center center / contain no-repeat; }
+.relaySvMarca:is([data-sv="wavernrs.com"]) { display: block; flex: 0 0 auto; width: 15px; height: 15px; border-radius: 4px; pointer-events: none; background: url("activos/logo-wavernrs.png") center center / cover; }
+.relaySvMarca:is([data-sv="samply"]) { display: block; flex: 0 0 auto; width: 14px; height: 14px; pointer-events: none; background: url("activos/logo-samply.png") center center / contain no-repeat; }
+#artistGrid .relaySello { right: calc(6% + 9px); bottom: calc(6% + 9px); }
 #artistList [data-act="open-artist"]:active:not(:has(.relayArtPlay:active, .relayArtPin:active)) { transform: scale(0.985); }
 :is(#relayDetalle, #relayDetalleSeVa) { position: fixed; inset: 0px; z-index: 30; display: flex; flex-direction: column; background: none; font-family: Inter, system-ui, sans-serif; color: rgb(247, 247, 248); animation: 0.34s cubic-bezier(0.22, 0.61, 0.36, 1) 0s 1 normal none running relayDetEntra; }
 html[data-detalle] :is(#albumsCuerpo, #artistsCuerpo, #playlistsCuerpo, #onlineCuerpo) { visibility: hidden; opacity: 0; transition: opacity 0.2s, visibility linear 0.2s; }
@@ -770,6 +803,7 @@ html[data-pie][data-ladoseguido][data-conlado] .plCaja:is(.cartas, .artistas) { 
   0%, 100% { transform: scaleY(0.28); }
   50% { transform: scaleY(1); }
 }
+.plFicha:is(:hover, :focus-visible) .relaySello { opacity: 0; transform: scale(0.6); }
 .plFicha:is(:hover, :focus-visible) :is(.plPin, .plMas), .plFicha.fijada .plPin { opacity: 1; transform: none; }
 :is(.plPin, .plMas):hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.1) !important; }
 .plCrear:is(:hover, :focus-visible) .plTapa { border-color: rgba(var(--t0,255,42,58),.8); color: rgb(var(--t4,255,143,152)); background: rgba(var(--t0,255,42,58),.1); }
@@ -837,9 +871,6 @@ html[data-llevancanciones] #sidebarRoot [data-act="navigate"]:is([data-id="playl
   0%, 100% { box-shadow: 0 0 0 0 rgba(var(--t0,255,42,58),0); }
   50% { box-shadow: 0 0 22px 2px rgba(var(--t0,255,42,58),.45); }
 }
-@keyframes tmVivoGira { 
-  100% { transform: rotate(360deg); }
-}
 @keyframes vbUno { 
   0% { transform: translate(0px, 0px) scale(1); }
   35% { transform: translate(42%, 30%) scale(1.25); }
@@ -900,9 +931,19 @@ html[data-pie][data-barcristal]:has(#soundboardRoot) { padding-bottom: 0px !impo
   25% { translate: -3px; }
   75% { translate: 3px; }
 }
+:is(.relayVer, .relayVerCola, .sbVer, #relayCopia .cvEti, #relayQuitaVer .qvEti, #npRotulo > .relayNpVer) { position: relative; isolation: isolate; overflow: hidden; border-radius: 6px; border-color: transparent; background: linear-gradient(135deg,rgba(var(--t0,255,42,58),.30),rgba(var(--t0,255,42,58),.10) 72%); box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),.34),inset 0 1px 0 rgba(255,255,255,.10); color: rgb(var(--t3,255,154,162)); transition: background 180ms, box-shadow 220ms, color 180ms, translate 260ms cubic-bezier(0.2, 0.9, 0.3, 1.4), scale 160ms; }
+:is(.relayVer, .relayVerCola, .sbVer, #relayCopia .cvEti, #relayQuitaVer .qvEti, #npRotulo > .relayNpVer)::after { content: ""; position: absolute; inset: 0px; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.26) 50%, transparent 70%); translate: -120%; }
+:is(.relayVer, #npRotulo > .relayNpVer):hover { color: rgb(var(--t13,255,211,214)); translate: 0px -1px; background: linear-gradient(135deg,rgba(var(--t0,255,42,58),.48),rgba(var(--t0,255,42,58),.20) 72%); box-shadow: inset 0 0 0 1px rgba(var(--t0,255,42,58),.7),inset 0 1px 0 rgba(255,255,255,.16),
+                 0 4px 14px -5px rgba(var(--t0,255,42,58),.75); }
+:is(.relayVer, #npRotulo > .relayNpVer):hover::after { animation: 650ms cubic-bezier(0.3, 0.6, 0.3, 1) 0s 1 normal both running relayVerBrillo; }
+:is(.relayVer, #npRotulo > .relayNpVer):active { scale: 0.93; translate: 0px; transition-duration: 90ms; }
+@keyframes relayVerBrillo { 
+  0% { translate: -120%; }
+  100% { translate: 120%; }
+}
 @keyframes sbDestella { 
   0% { background: rgba(var(--t0,255,42,58),.32); }
-  100% { background: transparent; }
+  100% { background: none; }
 }
 @keyframes sbSalta { 
   0% { transform: scale(1); }
@@ -986,194 +1027,207 @@ html,body{margin:0;overflow:hidden;background:transparent}
         <div data-dc-tpl="16" id="artistSortButton" style="display: flex; align-items: center; gap: 5px; height: 38px; box-sizing: border-box; padding: 0px 5px 0px 11px; border-radius: 13px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(30px) saturate(160%); border: 1px solid rgba(255, 255, 255, 0.1); flex: 0 0 auto;">
           <span data-dc-tpl="17" style="font: 500 11px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; color: rgba(238, 238, 244, 0.38); white-space: nowrap; flex: 0 0 auto; pointer-events: none;">Sort</span>
           <div data-dc-tpl="18" id="artistSortField" data-act="open-sort-menu" role="button" tabindex="0" aria-expanded="false" class="scp1 scp2" style="display: flex; align-items: center; height: 28px; padding: 0px 9px; border-radius: 9px; cursor: pointer; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); flex: 0 0 auto; transition: background 0.12s, border-color 0.12s;">
-            <span data-dc-tpl="19" id="artistSortLabel" style="font: 600 12px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; color: rgb(var(--t3,255,154,162)); white-space: nowrap; pointer-events: none;"><span class="sc-interp">Songs</span></span>
+            <span data-dc-tpl="19" id="artistSortLabel" style="font: 600 12px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; color: rgb(var(--t3,255,154,162)); white-space: nowrap; pointer-events: none;"><span class="sc-interp">Name</span></span>
           </div>
-          <div data-dc-tpl="20" id="artistSortDir" data-act="flip-artist-sort" role="button" tabindex="0" aria-pressed="true" class="scp1 scp2" style="display: flex; align-items: center; gap: 7px; height: 28px; padding: 0px 9px; border-radius: 9px; cursor: pointer; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); flex: 0 0 auto; transition: background 0.12s, border-color 0.12s;">
-            <span data-dc-tpl="21" id="artistSortDirLabel" style="font: 600 11.5px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; color: rgba(238, 238, 244, 0.8); white-space: nowrap; pointer-events: none;"><span class="sc-interp">Most</span></span>
-            <svg data-dc-tpl="22" id="artistSortCaret" width="9" height="6" viewBox="0 0 9 6" fill="none" style="flex: 0 0 auto; pointer-events: none; transition: transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1.4); transform: rotate(180deg);">
-              <path data-dc-tpl="23" d="M1.5 4.25 L4.5 1.4 L7.5 4.25" stroke="rgb(var(--t3,255,154,162))" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <div data-dc-tpl="20" id="artistSortDir" data-act="flip-artist-sort" data-id="" role="button" tabindex="0" aria-pressed="false" class="scp1 scp2" style="display: flex; align-items: center; gap: 7px; height: 28px; padding: 0px 9px; border-radius: 9px; cursor: pointer; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); flex: 0 0 auto; transition: background 0.12s, border-color 0.12s;">
+            <span data-dc-tpl="21" class="relaySvMarca" data-sv=""></span>
+            <span data-dc-tpl="22" id="artistSortDirLabel" style="font: 600 11.5px / 1 Inter, sans-serif; padding: 3px 0px; margin: -3px 0px; color: rgba(238, 238, 244, 0.8); white-space: nowrap; pointer-events: none;"><span class="sc-interp">A-Z</span></span>
+            <svg data-dc-tpl="23" id="artistSortCaret" width="9" height="6" viewBox="0 0 9 6" fill="none" style="flex: 0 0 auto; pointer-events: none; transition: transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1.4); transform: rotate(0deg);">
+              <path data-dc-tpl="24" d="M1.5 4.25 L4.5 1.4 L7.5 4.25" stroke="rgb(var(--t3,255,154,162))" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
           </div>
         </div>
-        <div id="relayFiltroBoton" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" title="Filter"><b>All</b><svg width="9" height="6" viewBox="0 0 9 6" fill="none"><path d="M1.5 1.6 L4.5 4.45 L7.5 1.6" stroke="rgb(var(--t3,255,154,162))" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div data-dc-tpl="24" id="artistSearchScope" style="display: flex; align-items: center; gap: 3px; height: 38px; box-sizing: border-box; padding: 3px; border-radius: 13px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(30px) saturate(160%); border: 1px solid rgba(255, 255, 255, 0.1); flex: 0 0 auto;">
+        <div id="relayFiltroBoton" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" title="Filter"><b>All</b><svg width="9" height="6" viewBox="0 0 9 6" fill="none"><path d="M1.5 1.6 L4.5 4.45 L7.5 1.6" stroke="rgb(var(--t3,255,154,162))" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div data-dc-tpl="25" id="artistSearchScope" style="display: flex; align-items: center; gap: 3px; height: 38px; box-sizing: border-box; padding: 3px; border-radius: 13px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(30px) saturate(160%); border: 1px solid rgba(255, 255, 255, 0.1); flex: 0 0 auto;">
           
-            <span data-dc-tpl="26" data-act="set-search-field" data-id="all" style="display: flex; align-items: center; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; background: linear-gradient(100deg,rgba(var(--t0,255,42,58),.24),rgba(var(--t1,196,18,32),.16)); border: 1px solid rgba(var(--t0,255,42,58),.42); box-shadow: rgba(255, 255, 255, 0.14) 0px 1px 0px inset; font: 600 11px / 1 Inter, sans-serif; color: rgb(var(--t3,255,154,162));"><span class="sc-interp">All</span></span>
+            <span data-dc-tpl="27" data-act="set-search-field" data-id="all" style="display: flex; align-items: center; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; background: linear-gradient(100deg,rgba(var(--t0,255,42,58),.24),rgba(var(--t1,196,18,32),.16)); border: 1px solid rgba(var(--t0,255,42,58),.42); box-shadow: rgba(255, 255, 255, 0.14) 0px 1px 0px inset; font: 600 11px / 1 Inter, sans-serif; color: rgb(var(--t3,255,154,162));"><span class="sc-interp">All</span></span>
           
-            <span data-dc-tpl="26" data-act="set-search-field" data-id="artist" style="display: flex; align-items: center; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; border: 1px solid transparent; font: 500 11px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.5);"><span class="sc-interp">Artist</span></span>
+            <span data-dc-tpl="27" data-act="set-search-field" data-id="artist" style="display: flex; align-items: center; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; border: 1px solid transparent; font: 500 11px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.5);"><span class="sc-interp">Artist</span></span>
           
-            <span data-dc-tpl="26" data-act="set-search-field" data-id="album" style="display: flex; align-items: center; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; border: 1px solid transparent; font: 500 11px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.5);"><span class="sc-interp">Album</span></span>
+            <span data-dc-tpl="27" data-act="set-search-field" data-id="album" style="display: flex; align-items: center; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; border: 1px solid transparent; font: 500 11px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.5);"><span class="sc-interp">Album</span></span>
           
-            <span data-dc-tpl="26" data-act="set-search-field" data-id="single" style="display: flex; align-items: center; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; border: 1px solid transparent; font: 500 11px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.5);"><span class="sc-interp">Single</span></span>
+            <span data-dc-tpl="27" data-act="set-search-field" data-id="single" style="display: flex; align-items: center; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; border: 1px solid transparent; font: 500 11px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.5);"><span class="sc-interp">Single</span></span>
           
-            <span data-dc-tpl="26" data-act="set-search-field" data-id="song" style="display: flex; align-items: center; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; border: 1px solid transparent; font: 500 11px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.5);"><span class="sc-interp">Song</span></span>
+            <span data-dc-tpl="27" data-act="set-search-field" data-id="song" style="display: flex; align-items: center; height: 100%; padding: 0px 11px; border-radius: 10px; white-space: nowrap; cursor: pointer; border: 1px solid transparent; font: 500 11px / 1 Inter, sans-serif; color: rgba(238, 238, 244, 0.5);"><span class="sc-interp">Song</span></span>
           
         <i class="relayPildora" style="left: 3px; width: 38px; opacity: 1;"></i></div>
       </div>
     </div>
 
-    <div data-dc-tpl="27" style="position: relative; margin-top: 18px; flex: 1 1 0%; min-height: 0px; display: flex; flex-direction: column;">
+    <div data-dc-tpl="28" style="position: relative; margin-top: 18px; flex: 1 1 0%; min-height: 0px; display: flex; flex-direction: column;">
 
       
-        <div data-dc-tpl="29" id="artistGrid" style="flex: 1 1 0%; min-height: 0px; display: grid; align-content: start; gap: 16px; padding: 2px 4px 44px 0px; box-sizing: border-box; overflow: hidden auto; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); --colQuieta: 200.84px;" class="relayVelada relayBarraPropia" data-velo-tope="">
+        <div data-dc-tpl="30" id="artistGrid" class="relayBarraPropia relayVelada" style="flex: 1 1 0%; min-height: 0px; display: grid; align-content: start; gap: 16px; padding: 2px 4px 44px 0px; box-sizing: border-box; overflow: hidden auto; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); --colQuieta: 200.84px;" data-velo-tope="">
           
-            <div data-dc-tpl="31" class="relayArt" data-act="open-artist" data-id="art0" data-tinta="" data-acento="250,113,205" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 250,113,205;" data-tenido="art0">
-              <div data-dc-tpl="32" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayArtAura" style="background: url(&quot;arte/a16.jpg&quot;) center center / cover;"></div>
-                <div data-dc-tpl="34" class="relayArtFoto" style="background: url(&quot;arte/a16.jpg&quot;) center center / cover;"><div data-dc-tpl="35" class="relayArtBrillo"></div></div>
-                <div data-dc-tpl="36" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
-                <div data-dc-tpl="37" class="relayArtPlay" data-act="artist-play" data-id="art0" role="button" title="Play" aria-label="Play"></div>
+            <div data-dc-tpl="32" class="relayArt" data-act="open-artist" data-id="art0" data-tinta="" data-acento="250,113,205" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 250,113,205;" data-tenido="art0">
+              <div data-dc-tpl="33" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
+                <div data-dc-tpl="34" class="relayArtAura" style="background: url(&quot;arte/a16.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="35" class="relayArtFoto" style="background: url(&quot;arte/a16.jpg&quot;) center center / cover;"><div data-dc-tpl="36" class="relayArtBrillo"></div></div>
+                <div data-dc-tpl="37" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
+                <div data-dc-tpl="38" class="relayArtPlay" data-act="artist-play" data-id="art0" role="button" title="Play" aria-label="Play"></div>
+                <div data-dc-tpl="39" class="relaySello" data-sv=""></div>
               </div>
-              <div data-dc-tpl="38" class="relayArtTexto">
-                <span data-dc-tpl="39" class="relayArtNombre"><span data-dc-tpl="40" class="relayArtEq"><i data-dc-tpl="41"></i><i data-dc-tpl="42"></i><i data-dc-tpl="43"></i></span><span data-dc-tpl="44" class="relayArtNom"><span class="sc-interp">Vela Monroe</span></span></span>
-                <span data-dc-tpl="45" class="relayArtDatos"><span class="sc-interp">1 album</span></span>
+              <div data-dc-tpl="40" class="relayArtTexto">
+                <span data-dc-tpl="41" class="relayArtNombre"><span data-dc-tpl="42" class="relayArtEq"><i data-dc-tpl="43"></i><i data-dc-tpl="44"></i><i data-dc-tpl="45"></i></span><span data-dc-tpl="46" class="relayArtNom"><span class="sc-interp">Vela Monroe</span></span></span>
+                <span data-dc-tpl="47" class="relayArtDatos"><span class="sc-interp">1 album</span></span>
               </div>
             </div>
           
-            <div data-dc-tpl="31" class="relayArt" data-act="open-artist" data-id="art1" data-tinta="" data-acento="56,249,215" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 56,249,215;" data-tenido="art1">
-              <div data-dc-tpl="32" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayArtAura" style="background: url(&quot;arte/a17.jpg&quot;) center center / cover;"></div>
-                <div data-dc-tpl="34" class="relayArtFoto" style="background: url(&quot;arte/a17.jpg&quot;) center center / cover;"><div data-dc-tpl="35" class="relayArtBrillo"></div></div>
-                <div data-dc-tpl="36" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
-                <div data-dc-tpl="37" class="relayArtPlay" data-act="artist-play" data-id="art1" role="button" title="Play" aria-label="Play"></div>
+            <div data-dc-tpl="32" class="relayArt" data-act="open-artist" data-id="art1" data-tinta="" data-acento="56,249,215" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 56,249,215;" data-tenido="art1">
+              <div data-dc-tpl="33" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
+                <div data-dc-tpl="34" class="relayArtAura" style="background: url(&quot;arte/a17.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="35" class="relayArtFoto" style="background: url(&quot;arte/a17.jpg&quot;) center center / cover;"><div data-dc-tpl="36" class="relayArtBrillo"></div></div>
+                <div data-dc-tpl="37" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
+                <div data-dc-tpl="38" class="relayArtPlay" data-act="artist-play" data-id="art1" role="button" title="Play" aria-label="Play"></div>
+                <div data-dc-tpl="39" class="relaySello" data-sv=""></div>
               </div>
-              <div data-dc-tpl="38" class="relayArtTexto">
-                <span data-dc-tpl="39" class="relayArtNombre"><span data-dc-tpl="40" class="relayArtEq"><i data-dc-tpl="41"></i><i data-dc-tpl="42"></i><i data-dc-tpl="43"></i></span><span data-dc-tpl="44" class="relayArtNom"><span class="sc-interp">Odessa Wynn</span></span></span>
-                <span data-dc-tpl="45" class="relayArtDatos"><span class="sc-interp">3 albums</span></span>
-              </div>
-            </div>
-          
-            <div data-dc-tpl="31" class="relayArt" data-act="open-artist" data-id="art2" data-tinta="" data-acento="255,106,0" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 255,106,0;" data-tenido="art2">
-              <div data-dc-tpl="32" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayArtAura" style="background: url(&quot;arte/a18.jpg&quot;) center center / cover;"></div>
-                <div data-dc-tpl="34" class="relayArtFoto" style="background: url(&quot;arte/a18.jpg&quot;) center center / cover;"><div data-dc-tpl="35" class="relayArtBrillo"></div></div>
-                <div data-dc-tpl="36" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
-                <div data-dc-tpl="37" class="relayArtPlay" data-act="artist-play" data-id="art2" role="button" title="Play" aria-label="Play"></div>
-              </div>
-              <div data-dc-tpl="38" class="relayArtTexto">
-                <span data-dc-tpl="39" class="relayArtNombre"><span data-dc-tpl="40" class="relayArtEq"><i data-dc-tpl="41"></i><i data-dc-tpl="42"></i><i data-dc-tpl="43"></i></span><span data-dc-tpl="44" class="relayArtNom"><span class="sc-interp">KAITO</span></span></span>
-                <span data-dc-tpl="45" class="relayArtDatos"><span class="sc-interp">5 albums</span></span>
+              <div data-dc-tpl="40" class="relayArtTexto">
+                <span data-dc-tpl="41" class="relayArtNombre"><span data-dc-tpl="42" class="relayArtEq"><i data-dc-tpl="43"></i><i data-dc-tpl="44"></i><i data-dc-tpl="45"></i></span><span data-dc-tpl="46" class="relayArtNom"><span class="sc-interp">Odessa Wynn</span></span></span>
+                <span data-dc-tpl="47" class="relayArtDatos"><span class="sc-interp">3 albums</span></span>
               </div>
             </div>
           
-            <div data-dc-tpl="31" class="relayArt" data-act="open-artist" data-id="art3" data-tinta="" data-acento="254,214,227" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 254,214,227;" data-tenido="art3">
-              <div data-dc-tpl="32" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayArtAura" style="background: url(&quot;arte/a19.jpg&quot;) center center / cover;"></div>
-                <div data-dc-tpl="34" class="relayArtFoto" style="background: url(&quot;arte/a19.jpg&quot;) center center / cover;"><div data-dc-tpl="35" class="relayArtBrillo"></div></div>
-                <div data-dc-tpl="36" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
-                <div data-dc-tpl="37" class="relayArtPlay" data-act="artist-play" data-id="art3" role="button" title="Play" aria-label="Play"></div>
+            <div data-dc-tpl="32" class="relayArt" data-act="open-artist" data-id="art2" data-tinta="" data-acento="255,106,0" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 255,106,0;" data-tenido="art2">
+              <div data-dc-tpl="33" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
+                <div data-dc-tpl="34" class="relayArtAura" style="background: url(&quot;arte/a18.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="35" class="relayArtFoto" style="background: url(&quot;arte/a18.jpg&quot;) center center / cover;"><div data-dc-tpl="36" class="relayArtBrillo"></div></div>
+                <div data-dc-tpl="37" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
+                <div data-dc-tpl="38" class="relayArtPlay" data-act="artist-play" data-id="art2" role="button" title="Play" aria-label="Play"></div>
+                <div data-dc-tpl="39" class="relaySello" data-sv=""></div>
               </div>
-              <div data-dc-tpl="38" class="relayArtTexto">
-                <span data-dc-tpl="39" class="relayArtNombre"><span data-dc-tpl="40" class="relayArtEq"><i data-dc-tpl="41"></i><i data-dc-tpl="42"></i><i data-dc-tpl="43"></i></span><span data-dc-tpl="44" class="relayArtNom"><span class="sc-interp">June Alvarez</span></span></span>
-                <span data-dc-tpl="45" class="relayArtDatos"><span class="sc-interp">2 albums</span></span>
-              </div>
-            </div>
-          
-            <div data-dc-tpl="31" class="relayArt" data-act="open-artist" data-id="art4" data-tinta="" data-acento="63,94,251" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 63,94,251;" data-tenido="art4">
-              <div data-dc-tpl="32" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayArtAura" style="background: url(&quot;arte/a20.jpg&quot;) center center / cover;"></div>
-                <div data-dc-tpl="34" class="relayArtFoto" style="background: url(&quot;arte/a20.jpg&quot;) center center / cover;"><div data-dc-tpl="35" class="relayArtBrillo"></div></div>
-                <div data-dc-tpl="36" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
-                <div data-dc-tpl="37" class="relayArtPlay" data-act="artist-play" data-id="art4" role="button" title="Play" aria-label="Play"></div>
-              </div>
-              <div data-dc-tpl="38" class="relayArtTexto">
-                <span data-dc-tpl="39" class="relayArtNombre"><span data-dc-tpl="40" class="relayArtEq"><i data-dc-tpl="41"></i><i data-dc-tpl="42"></i><i data-dc-tpl="43"></i></span><span data-dc-tpl="44" class="relayArtNom"><span class="sc-interp">Rue Delmar</span></span></span>
-                <span data-dc-tpl="45" class="relayArtDatos"><span class="sc-interp">4 albums</span></span>
+              <div data-dc-tpl="40" class="relayArtTexto">
+                <span data-dc-tpl="41" class="relayArtNombre"><span data-dc-tpl="42" class="relayArtEq"><i data-dc-tpl="43"></i><i data-dc-tpl="44"></i><i data-dc-tpl="45"></i></span><span data-dc-tpl="46" class="relayArtNom"><span class="sc-interp">KAITO</span></span></span>
+                <span data-dc-tpl="47" class="relayArtDatos"><span class="sc-interp">5 albums</span></span>
               </div>
             </div>
           
-            <div data-dc-tpl="31" class="relayArt" data-act="open-artist" data-id="art5" data-tinta="" data-acento="252,234,187" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 252,234,187;" data-tenido="art5">
-              <div data-dc-tpl="32" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayArtAura" style="background: url(&quot;arte/a21.jpg&quot;) center center / cover;"></div>
-                <div data-dc-tpl="34" class="relayArtFoto" style="background: url(&quot;arte/a21.jpg&quot;) center center / cover;"><div data-dc-tpl="35" class="relayArtBrillo"></div></div>
-                <div data-dc-tpl="36" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
-                <div data-dc-tpl="37" class="relayArtPlay" data-act="artist-play" data-id="art5" role="button" title="Play" aria-label="Play"></div>
+            <div data-dc-tpl="32" class="relayArt" data-act="open-artist" data-id="art3" data-tinta="" data-acento="254,214,227" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 254,214,227;" data-tenido="art3">
+              <div data-dc-tpl="33" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
+                <div data-dc-tpl="34" class="relayArtAura" style="background: url(&quot;arte/a19.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="35" class="relayArtFoto" style="background: url(&quot;arte/a19.jpg&quot;) center center / cover;"><div data-dc-tpl="36" class="relayArtBrillo"></div></div>
+                <div data-dc-tpl="37" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
+                <div data-dc-tpl="38" class="relayArtPlay" data-act="artist-play" data-id="art3" role="button" title="Play" aria-label="Play"></div>
+                <div data-dc-tpl="39" class="relaySello" data-sv=""></div>
               </div>
-              <div data-dc-tpl="38" class="relayArtTexto">
-                <span data-dc-tpl="39" class="relayArtNombre"><span data-dc-tpl="40" class="relayArtEq"><i data-dc-tpl="41"></i><i data-dc-tpl="42"></i><i data-dc-tpl="43"></i></span><span data-dc-tpl="44" class="relayArtNom"><span class="sc-interp">Isle Fever</span></span></span>
-                <span data-dc-tpl="45" class="relayArtDatos"><span class="sc-interp">1 album</span></span>
-              </div>
-            </div>
-          
-            <div data-dc-tpl="31" class="relayArt" data-act="open-artist" data-id="art6" data-tinta="" data-acento="56,239,125" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 56,239,125;" data-tenido="art6">
-              <div data-dc-tpl="32" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayArtAura" style="background: url(&quot;arte/a22.jpg&quot;) center center / cover;"></div>
-                <div data-dc-tpl="34" class="relayArtFoto" style="background: url(&quot;arte/a22.jpg&quot;) center center / cover;"><div data-dc-tpl="35" class="relayArtBrillo"></div></div>
-                <div data-dc-tpl="36" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
-                <div data-dc-tpl="37" class="relayArtPlay" data-act="artist-play" data-id="art6" role="button" title="Play" aria-label="Play"></div>
-              </div>
-              <div data-dc-tpl="38" class="relayArtTexto">
-                <span data-dc-tpl="39" class="relayArtNombre"><span data-dc-tpl="40" class="relayArtEq"><i data-dc-tpl="41"></i><i data-dc-tpl="42"></i><i data-dc-tpl="43"></i></span><span data-dc-tpl="44" class="relayArtNom"><span class="sc-interp">Marlowe</span></span></span>
-                <span data-dc-tpl="45" class="relayArtDatos"><span class="sc-interp">3 albums</span></span>
+              <div data-dc-tpl="40" class="relayArtTexto">
+                <span data-dc-tpl="41" class="relayArtNombre"><span data-dc-tpl="42" class="relayArtEq"><i data-dc-tpl="43"></i><i data-dc-tpl="44"></i><i data-dc-tpl="45"></i></span><span data-dc-tpl="46" class="relayArtNom"><span class="sc-interp">June Alvarez</span></span></span>
+                <span data-dc-tpl="47" class="relayArtDatos"><span class="sc-interp">2 albums</span></span>
               </div>
             </div>
           
-            <div data-dc-tpl="31" class="relayArt" data-act="open-artist" data-id="art7" data-tinta="" data-acento="142,197,252" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 142,197,252;" data-tenido="art7">
-              <div data-dc-tpl="32" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayArtAura" style="background: url(&quot;arte/a23.jpg&quot;) center center / cover;"></div>
-                <div data-dc-tpl="34" class="relayArtFoto" style="background: url(&quot;arte/a23.jpg&quot;) center center / cover;"><div data-dc-tpl="35" class="relayArtBrillo"></div></div>
-                <div data-dc-tpl="36" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
-                <div data-dc-tpl="37" class="relayArtPlay" data-act="artist-play" data-id="art7" role="button" title="Play" aria-label="Play"></div>
+            <div data-dc-tpl="32" class="relayArt" data-act="open-artist" data-id="art4" data-tinta="" data-acento="63,94,251" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 63,94,251;" data-tenido="art4">
+              <div data-dc-tpl="33" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
+                <div data-dc-tpl="34" class="relayArtAura" style="background: url(&quot;arte/a20.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="35" class="relayArtFoto" style="background: url(&quot;arte/a20.jpg&quot;) center center / cover;"><div data-dc-tpl="36" class="relayArtBrillo"></div></div>
+                <div data-dc-tpl="37" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
+                <div data-dc-tpl="38" class="relayArtPlay" data-act="artist-play" data-id="art4" role="button" title="Play" aria-label="Play"></div>
+                <div data-dc-tpl="39" class="relaySello" data-sv=""></div>
               </div>
-              <div data-dc-tpl="38" class="relayArtTexto">
-                <span data-dc-tpl="39" class="relayArtNombre"><span data-dc-tpl="40" class="relayArtEq"><i data-dc-tpl="41"></i><i data-dc-tpl="42"></i><i data-dc-tpl="43"></i></span><span data-dc-tpl="44" class="relayArtNom"><span class="sc-interp">NOVA ARC</span></span></span>
-                <span data-dc-tpl="45" class="relayArtDatos"><span class="sc-interp">5 albums</span></span>
-              </div>
-            </div>
-          
-            <div data-dc-tpl="31" class="relayArt" data-act="open-artist" data-id="art8" data-tinta="" data-acento="250,208,196" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 250,208,196;" data-tenido="art8">
-              <div data-dc-tpl="32" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayArtAura" style="background: url(&quot;arte/a24.jpg&quot;) center center / cover;"></div>
-                <div data-dc-tpl="34" class="relayArtFoto" style="background: url(&quot;arte/a24.jpg&quot;) center center / cover;"><div data-dc-tpl="35" class="relayArtBrillo"></div></div>
-                <div data-dc-tpl="36" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
-                <div data-dc-tpl="37" class="relayArtPlay" data-act="artist-play" data-id="art8" role="button" title="Play" aria-label="Play"></div>
-              </div>
-              <div data-dc-tpl="38" class="relayArtTexto">
-                <span data-dc-tpl="39" class="relayArtNombre"><span data-dc-tpl="40" class="relayArtEq"><i data-dc-tpl="41"></i><i data-dc-tpl="42"></i><i data-dc-tpl="43"></i></span><span data-dc-tpl="44" class="relayArtNom"><span class="sc-interp">Lenka Hart</span></span></span>
-                <span data-dc-tpl="45" class="relayArtDatos"><span class="sc-interp">2 albums</span></span>
+              <div data-dc-tpl="40" class="relayArtTexto">
+                <span data-dc-tpl="41" class="relayArtNombre"><span data-dc-tpl="42" class="relayArtEq"><i data-dc-tpl="43"></i><i data-dc-tpl="44"></i><i data-dc-tpl="45"></i></span><span data-dc-tpl="46" class="relayArtNom"><span class="sc-interp">Rue Delmar</span></span></span>
+                <span data-dc-tpl="47" class="relayArtDatos"><span class="sc-interp">4 albums</span></span>
               </div>
             </div>
           
-            <div data-dc-tpl="31" class="relayArt" data-act="open-artist" data-id="art9" data-tinta="" data-acento="255,195,113" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 255,195,113;" data-tenido="art9">
-              <div data-dc-tpl="32" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayArtAura" style="background: url(&quot;arte/a25.jpg&quot;) center center / cover;"></div>
-                <div data-dc-tpl="34" class="relayArtFoto" style="background: url(&quot;arte/a25.jpg&quot;) center center / cover;"><div data-dc-tpl="35" class="relayArtBrillo"></div></div>
-                <div data-dc-tpl="36" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
-                <div data-dc-tpl="37" class="relayArtPlay" data-act="artist-play" data-id="art9" role="button" title="Play" aria-label="Play"></div>
+            <div data-dc-tpl="32" class="relayArt" data-act="open-artist" data-id="art5" data-tinta="" data-acento="252,234,187" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 252,234,187;" data-tenido="art5">
+              <div data-dc-tpl="33" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
+                <div data-dc-tpl="34" class="relayArtAura" style="background: url(&quot;arte/a21.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="35" class="relayArtFoto" style="background: url(&quot;arte/a21.jpg&quot;) center center / cover;"><div data-dc-tpl="36" class="relayArtBrillo"></div></div>
+                <div data-dc-tpl="37" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
+                <div data-dc-tpl="38" class="relayArtPlay" data-act="artist-play" data-id="art5" role="button" title="Play" aria-label="Play"></div>
+                <div data-dc-tpl="39" class="relaySello" data-sv=""></div>
               </div>
-              <div data-dc-tpl="38" class="relayArtTexto">
-                <span data-dc-tpl="39" class="relayArtNombre"><span data-dc-tpl="40" class="relayArtEq"><i data-dc-tpl="41"></i><i data-dc-tpl="42"></i><i data-dc-tpl="43"></i></span><span data-dc-tpl="44" class="relayArtNom"><span class="sc-interp">Saint Juniper</span></span></span>
-                <span data-dc-tpl="45" class="relayArtDatos"><span class="sc-interp">4 albums</span></span>
-              </div>
-            </div>
-          
-            <div data-dc-tpl="31" class="relayArt" data-act="open-artist" data-id="art10" data-tinta="" data-acento="0,114,255" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 0,114,255;" data-tenido="art10">
-              <div data-dc-tpl="32" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayArtAura" style="background: url(&quot;arte/a26.jpg&quot;) center center / cover;"></div>
-                <div data-dc-tpl="34" class="relayArtFoto" style="background: url(&quot;arte/a26.jpg&quot;) center center / cover;"><div data-dc-tpl="35" class="relayArtBrillo"></div></div>
-                <div data-dc-tpl="36" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
-                <div data-dc-tpl="37" class="relayArtPlay" data-act="artist-play" data-id="art10" role="button" title="Play" aria-label="Play"></div>
-              </div>
-              <div data-dc-tpl="38" class="relayArtTexto">
-                <span data-dc-tpl="39" class="relayArtNombre"><span data-dc-tpl="40" class="relayArtEq"><i data-dc-tpl="41"></i><i data-dc-tpl="42"></i><i data-dc-tpl="43"></i></span><span data-dc-tpl="44" class="relayArtNom"><span class="sc-interp">Polar Youth</span></span></span>
-                <span data-dc-tpl="45" class="relayArtDatos"><span class="sc-interp">1 album</span></span>
+              <div data-dc-tpl="40" class="relayArtTexto">
+                <span data-dc-tpl="41" class="relayArtNombre"><span data-dc-tpl="42" class="relayArtEq"><i data-dc-tpl="43"></i><i data-dc-tpl="44"></i><i data-dc-tpl="45"></i></span><span data-dc-tpl="46" class="relayArtNom"><span class="sc-interp">Isle Fever</span></span></span>
+                <span data-dc-tpl="47" class="relayArtDatos"><span class="sc-interp">1 album</span></span>
               </div>
             </div>
           
-            <div data-dc-tpl="31" class="relayArt" data-act="open-artist" data-id="art11" data-tinta="" data-acento="255,210,0" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 255,210,0;" data-tenido="art11">
-              <div data-dc-tpl="32" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
-                <div data-dc-tpl="33" class="relayArtAura" style="background: url(&quot;arte/a27.jpg&quot;) center center / cover;"></div>
-                <div data-dc-tpl="34" class="relayArtFoto" style="background: url(&quot;arte/a27.jpg&quot;) center center / cover;"><div data-dc-tpl="35" class="relayArtBrillo"></div></div>
-                <div data-dc-tpl="36" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
-                <div data-dc-tpl="37" class="relayArtPlay" data-act="artist-play" data-id="art11" role="button" title="Play" aria-label="Play"></div>
+            <div data-dc-tpl="32" class="relayArt" data-act="open-artist" data-id="art6" data-tinta="" data-acento="56,239,125" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 56,239,125;" data-tenido="art6">
+              <div data-dc-tpl="33" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
+                <div data-dc-tpl="34" class="relayArtAura" style="background: url(&quot;arte/a22.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="35" class="relayArtFoto" style="background: url(&quot;arte/a22.jpg&quot;) center center / cover;"><div data-dc-tpl="36" class="relayArtBrillo"></div></div>
+                <div data-dc-tpl="37" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
+                <div data-dc-tpl="38" class="relayArtPlay" data-act="artist-play" data-id="art6" role="button" title="Play" aria-label="Play"></div>
+                <div data-dc-tpl="39" class="relaySello" data-sv=""></div>
               </div>
-              <div data-dc-tpl="38" class="relayArtTexto">
-                <span data-dc-tpl="39" class="relayArtNombre"><span data-dc-tpl="40" class="relayArtEq"><i data-dc-tpl="41"></i><i data-dc-tpl="42"></i><i data-dc-tpl="43"></i></span><span data-dc-tpl="44" class="relayArtNom"><span class="sc-interp">Amari Kaye</span></span></span>
-                <span data-dc-tpl="45" class="relayArtDatos"><span class="sc-interp">3 albums</span></span>
+              <div data-dc-tpl="40" class="relayArtTexto">
+                <span data-dc-tpl="41" class="relayArtNombre"><span data-dc-tpl="42" class="relayArtEq"><i data-dc-tpl="43"></i><i data-dc-tpl="44"></i><i data-dc-tpl="45"></i></span><span data-dc-tpl="46" class="relayArtNom"><span class="sc-interp">Marlowe</span></span></span>
+                <span data-dc-tpl="47" class="relayArtDatos"><span class="sc-interp">3 albums</span></span>
+              </div>
+            </div>
+          
+            <div data-dc-tpl="32" class="relayArt" data-act="open-artist" data-id="art7" data-tinta="" data-acento="142,197,252" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 142,197,252;" data-tenido="art7">
+              <div data-dc-tpl="33" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
+                <div data-dc-tpl="34" class="relayArtAura" style="background: url(&quot;arte/a23.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="35" class="relayArtFoto" style="background: url(&quot;arte/a23.jpg&quot;) center center / cover;"><div data-dc-tpl="36" class="relayArtBrillo"></div></div>
+                <div data-dc-tpl="37" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
+                <div data-dc-tpl="38" class="relayArtPlay" data-act="artist-play" data-id="art7" role="button" title="Play" aria-label="Play"></div>
+                <div data-dc-tpl="39" class="relaySello" data-sv=""></div>
+              </div>
+              <div data-dc-tpl="40" class="relayArtTexto">
+                <span data-dc-tpl="41" class="relayArtNombre"><span data-dc-tpl="42" class="relayArtEq"><i data-dc-tpl="43"></i><i data-dc-tpl="44"></i><i data-dc-tpl="45"></i></span><span data-dc-tpl="46" class="relayArtNom"><span class="sc-interp">NOVA ARC</span></span></span>
+                <span data-dc-tpl="47" class="relayArtDatos"><span class="sc-interp">5 albums</span></span>
+              </div>
+            </div>
+          
+            <div data-dc-tpl="32" class="relayArt" data-act="open-artist" data-id="art8" data-tinta="" data-acento="250,208,196" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 250,208,196;" data-tenido="art8">
+              <div data-dc-tpl="33" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
+                <div data-dc-tpl="34" class="relayArtAura" style="background: url(&quot;arte/a24.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="35" class="relayArtFoto" style="background: url(&quot;arte/a24.jpg&quot;) center center / cover;"><div data-dc-tpl="36" class="relayArtBrillo"></div></div>
+                <div data-dc-tpl="37" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
+                <div data-dc-tpl="38" class="relayArtPlay" data-act="artist-play" data-id="art8" role="button" title="Play" aria-label="Play"></div>
+                <div data-dc-tpl="39" class="relaySello" data-sv=""></div>
+              </div>
+              <div data-dc-tpl="40" class="relayArtTexto">
+                <span data-dc-tpl="41" class="relayArtNombre"><span data-dc-tpl="42" class="relayArtEq"><i data-dc-tpl="43"></i><i data-dc-tpl="44"></i><i data-dc-tpl="45"></i></span><span data-dc-tpl="46" class="relayArtNom"><span class="sc-interp">Lenka Hart</span></span></span>
+                <span data-dc-tpl="47" class="relayArtDatos"><span class="sc-interp">2 albums</span></span>
+              </div>
+            </div>
+          
+            <div data-dc-tpl="32" class="relayArt" data-act="open-artist" data-id="art9" data-tinta="" data-acento="255,195,113" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 255,195,113;" data-tenido="art9">
+              <div data-dc-tpl="33" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
+                <div data-dc-tpl="34" class="relayArtAura" style="background: url(&quot;arte/a25.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="35" class="relayArtFoto" style="background: url(&quot;arte/a25.jpg&quot;) center center / cover;"><div data-dc-tpl="36" class="relayArtBrillo"></div></div>
+                <div data-dc-tpl="37" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
+                <div data-dc-tpl="38" class="relayArtPlay" data-act="artist-play" data-id="art9" role="button" title="Play" aria-label="Play"></div>
+                <div data-dc-tpl="39" class="relaySello" data-sv=""></div>
+              </div>
+              <div data-dc-tpl="40" class="relayArtTexto">
+                <span data-dc-tpl="41" class="relayArtNombre"><span data-dc-tpl="42" class="relayArtEq"><i data-dc-tpl="43"></i><i data-dc-tpl="44"></i><i data-dc-tpl="45"></i></span><span data-dc-tpl="46" class="relayArtNom"><span class="sc-interp">Saint Juniper</span></span></span>
+                <span data-dc-tpl="47" class="relayArtDatos"><span class="sc-interp">4 albums</span></span>
+              </div>
+            </div>
+          
+            <div data-dc-tpl="32" class="relayArt" data-act="open-artist" data-id="art10" data-tinta="" data-acento="0,114,255" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 0,114,255;" data-tenido="art10">
+              <div data-dc-tpl="33" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
+                <div data-dc-tpl="34" class="relayArtAura" style="background: url(&quot;arte/a26.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="35" class="relayArtFoto" style="background: url(&quot;arte/a26.jpg&quot;) center center / cover;"><div data-dc-tpl="36" class="relayArtBrillo"></div></div>
+                <div data-dc-tpl="37" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
+                <div data-dc-tpl="38" class="relayArtPlay" data-act="artist-play" data-id="art10" role="button" title="Play" aria-label="Play"></div>
+                <div data-dc-tpl="39" class="relaySello" data-sv=""></div>
+              </div>
+              <div data-dc-tpl="40" class="relayArtTexto">
+                <span data-dc-tpl="41" class="relayArtNombre"><span data-dc-tpl="42" class="relayArtEq"><i data-dc-tpl="43"></i><i data-dc-tpl="44"></i><i data-dc-tpl="45"></i></span><span data-dc-tpl="46" class="relayArtNom"><span class="sc-interp">Polar Youth</span></span></span>
+                <span data-dc-tpl="47" class="relayArtDatos"><span class="sc-interp">1 album</span></span>
+              </div>
+            </div>
+          
+            <div data-dc-tpl="32" class="relayArt" data-act="open-artist" data-id="art11" data-tinta="" data-acento="255,210,0" style="position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0px; box-sizing: border-box; cursor: pointer; --estAcento: 255,210,0;" data-tenido="art11">
+              <div data-dc-tpl="33" class="relayArtArte" style="position: relative; width: 100%; aspect-ratio: 1 / 1;">
+                <div data-dc-tpl="34" class="relayArtAura" style="background: url(&quot;arte/a27.jpg&quot;) center center / cover;"></div>
+                <div data-dc-tpl="35" class="relayArtFoto" style="background: url(&quot;arte/a27.jpg&quot;) center center / cover;"><div data-dc-tpl="36" class="relayArtBrillo"></div></div>
+                <div data-dc-tpl="37" class="relayArtPin" role="button" title="Add to favourites" aria-label="Add to favourites"></div>
+                <div data-dc-tpl="38" class="relayArtPlay" data-act="artist-play" data-id="art11" role="button" title="Play" aria-label="Play"></div>
+                <div data-dc-tpl="39" class="relaySello" data-sv=""></div>
+              </div>
+              <div data-dc-tpl="40" class="relayArtTexto">
+                <span data-dc-tpl="41" class="relayArtNombre"><span data-dc-tpl="42" class="relayArtEq"><i data-dc-tpl="43"></i><i data-dc-tpl="44"></i><i data-dc-tpl="45"></i></span><span data-dc-tpl="46" class="relayArtNom"><span class="sc-interp">Amari Kaye</span></span></span>
+                <span data-dc-tpl="47" class="relayArtDatos"><span class="sc-interp">3 albums</span></span>
               </div>
             </div>
           
         </div><div class="relayVelo" data-forma="-290,749,1880,96,0,100" style="left: -290px; top: 749px; width: 1880px; height: 196px; --extra: 100px;"><i></i><i></i><i></i><i></i><i></i></div><div class="relayVelo arriba fuera" data-forma="-290,-82,1880,96,82" style="left: -290px; top: -82px; width: 1880px; height: 178px; --extra: 82px;"><i></i><i></i><i></i><i></i><i></i></div>
-        <div data-dc-tpl="46" id="artistScrollFade" style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 44px; background: linear-gradient(rgba(6, 6, 7, 0), rgba(4, 4, 5, 0.9)); pointer-events: none; z-index: 2;"></div>
+        <div data-dc-tpl="48" id="artistScrollFade" style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 44px; background: linear-gradient(rgba(6, 6, 7, 0), rgba(4, 4, 5, 0.9)); pointer-events: none; z-index: 2;"></div>
       
 
       
@@ -1187,7 +1241,7 @@ html,body{margin:0;overflow:hidden;background:transparent}
 
 
 
-<div class="relayBarra" style="left: 1880px; top: 105px; width: 8px; height: 975px; clip-path: inset(0px);" hidden=""><i style="top: 0px; height: 83.3px;"></i></div>
+<div class="relayBarra" style="left: 1880px; top: 105px; width: 8px; height: 975px; clip-path: inset(0px);" hidden=""><i style="top: 0px; height: 72.2px;"></i></div>
 <script src="tema.js"></script>
 <script>
 /* En la web, la rueda mueve la pagina, no lo de dentro de la demo: si no,
