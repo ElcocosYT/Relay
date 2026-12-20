@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Relay · Music player &amp; soundboard for Windows</title>
-<meta name="description" content="A free music player and soundboard for Windows, with no ads. Play your library, search eight online sources, mix songs like a DJ, send music and sounds through your mic in calls, and show what you're playing on Discord.">
+<title>Relay · Music player &amp; soundboard</title>
+<meta name="description" content="A free music player and soundboard, with no ads. Play your library, search eight online sources, mix songs like a DJ, send music and sounds through your mic in calls, and show what you're playing on Discord.">
 <meta name="theme-color" content="#0B0809">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 
 <!-- La tarjeta al compartir el enlace: WhatsApp, Discord, X, Telegram... -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Relay">
-<meta property="og:title" content="Relay · Music player & soundboard for Windows">
+<meta property="og:title" content="Relay · Music player & soundboard">
 <meta property="og:description" content="Free, with no ads. Your music and your sounds in one app, through your mic in calls and on your Discord status.">
 <meta property="og:url" content="https://relaymusic.pages.dev/">
-<meta property="og:image" content="https://relaymusic.pages.dev/og.png?v=2">
+<meta property="og:image" content="https://relaymusic.pages.dev/og.png?v=3">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://relaymusic.pages.dev/og.png?v=2">
+<meta name="twitter:image" content="https://relaymusic.pages.dev/og.png?v=3">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,12 +93,37 @@ button { font: inherit; color: inherit; }
 .boton.otro { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
 .boton.otro:hover { background: rgba(255, 255, 255, .1); }
 
+/* ── El desplegable de Download: Windows o Mac ── */
+.bajar { position: relative; display: inline-flex; }
+.bajar .chev { width: 15px; height: 15px; margin-left: -2px; opacity: .85; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+.boton.grande .chev { width: 16px; height: 16px; }
+.bajar.abierto .chev { transform: rotate(180deg); }
+.menuBajar {
+  position: absolute; top: calc(100% + 10px); left: 50%; z-index: 50; min-width: 100%; width: max-content;
+  padding: 6px; border-radius: 14px; text-align: left;
+  background: rgba(22, 18, 20, .86); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 24px 48px -16px rgba(0, 0, 0, .75);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -6px) scale(.97); transform-origin: 50% 0;
+  transition: opacity .16s ease, transform .22s cubic-bezier(.16, 1, .3, 1), visibility 0s .16s;
+}
+.bajar.derecha .menuBajar { left: auto; right: 0; transform: translateY(-6px) scale(.97); transform-origin: 100% 0; }
+.bajar.abierto .menuBajar { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); transition: opacity .16s ease, transform .22s cubic-bezier(.16, 1, .3, 1), visibility 0s; }
+.bajar.derecha.abierto .menuBajar { transform: none; }
+.menuBajar a {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 12px; border-radius: 10px;
+  color: #fff; text-decoration: none; transition: background .15s;
+}
+.menuBajar a:hover, .menuBajar a:focus-visible { background: rgba(255, 255, 255, .08); outline: none; }
+.menuBajar .so { width: 20px; height: 20px; flex: none; color: rgba(255, 255, 255, .92); }
+.menuBajar span { display: flex; flex-direction: column; gap: 3px; }
+.menuBajar b { font: 700 14px/1.1 Inter, sans-serif; }
+.menuBajar small { font: 500 12px/1.1 Inter, sans-serif; color: var(--suave); white-space: nowrap; }
+
 /* ── La portada ── */
 .portada { padding: 76px 0 48px; text-align: center; }
 /*
   El titulo: el abanico y RELAY, la misma marca de la barra de titulo de la
-  aplicacion (logo 28/22 de la letra, hueco 9/22), y "for Windows" en el
-  color del tema debajo. Al pasar el raton, la ola de la barra de titulo; al pulsar
+  aplicacion (logo 28/22 de la letra, hueco 9/22). Al pasar el raton, la ola de la barra de titulo; al pulsar
   el logo, una vuelta entera.
 */
 .portada h1 {
@@ -312,25 +337,36 @@ footer a:hover { color: #fff; }
       <a class="suave" href="#more">Features</a>
       <a class="suave" href="https://discord.com/invite/WutDzT5PBc" target="_blank" rel="noopener">Discord</a>
       <a class="suave" href="https://github.com/ElcocosYT/Relay" target="_blank" rel="noopener">GitHub</a>
-      <a class="boton descarga" href="https://github.com/ElcocosYT/Relay/releases/latest/download/Relay-Setup.exe">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download
-      </a>
+      <div class="bajar derecha">
+        <button class="boton descarga" type="button" aria-haspopup="menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
+        </button>
+        <div class="menuBajar" role="menu">
+          <a role="menuitem" href="https://github.com/ElcocosYT/Relay/releases/latest/download/Relay-Setup.exe"><svg class="so" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg><span><b>Windows</b><small class="win">Windows 10 and 11</small></span></a>
+          <a role="menuitem" href="https://github.com/ElcocosYT/Relay/releases/latest/download/Relay-Mac.pkg"><svg class="so" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.33-3.52zM14.2 6.12c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg><span><b>Mac</b><small class="mac">macOS 13 or later</small></span></a>
+        </div>
+      </div>
     </nav>
   </div>
 </header>
 
 <main>
   <div class="portada marco">
-    <h1 aria-label="Relay for Windows"><span class="marcaGrande"><img src="logo.svg" alt=""><span class="letras" aria-hidden="true"><span class="letra" style="--i:0">R</span><span class="letra" style="--i:1">E</span><span class="letra" style="--i:2">L</span><span class="letra" style="--i:3">A</span><span class="letra" style="--i:4">Y</span></span></span><em aria-hidden="true">for Windows</em></h1>
+    <h1 aria-label="Relay"><span class="marcaGrande"><img src="logo.svg" alt=""><span class="letras" aria-hidden="true"><span class="letra" style="--i:0">R</span><span class="letra" style="--i:1">E</span><span class="letra" style="--i:2">L</span><span class="letra" style="--i:3">A</span><span class="letra" style="--i:4">Y</span></span></span></h1>
     <p class="lema">Play your own music or search eight online sources. Mix like a DJ, and play it all through your mic in calls and games.</p>
     <div class="acciones">
-      <a class="boton grande descarga" href="https://github.com/ElcocosYT/Relay/releases/latest/download/Relay-Setup.exe">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
-        Download for Windows
-      </a>
+      <div class="bajar">
+        <button class="boton grande descarga" type="button" aria-haspopup="menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
+        </button>
+        <div class="menuBajar" role="menu">
+          <a role="menuitem" href="https://github.com/ElcocosYT/Relay/releases/latest/download/Relay-Setup.exe"><svg class="so" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg><span><b>Windows</b><small class="win">Windows 10 and 11</small></span></a>
+          <a role="menuitem" href="https://github.com/ElcocosYT/Relay/releases/latest/download/Relay-Mac.pkg"><svg class="so" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.33-3.52zM14.2 6.12c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg><span><b>Mac</b><small class="mac">macOS 13 or later</small></span></a>
+        </div>
+      </div>
       <a class="boton grande otro" href="#tour">Take the tour</a>
     </div>
-    <p class="detalle"><span class="version">Latest version</span> · Windows 10 and 11 · <span class="peso">125 MB</span> · Free, no ads</p>
+    <p class="detalle"><span class="version">Latest version</span> · Windows and Mac · Free, no ads</p>
   </div>
 
   <!--
@@ -645,10 +681,15 @@ footer a:hover { color: #fff; }
       <h2>Try Relay</h2>
       <p>Free, with no ads. It keeps itself up to date. Join the Discord server to ask questions, share ideas and hear about new versions.</p>
       <div class="acciones">
-      <a class="boton grande descarga" href="https://github.com/ElcocosYT/Relay/releases/latest/download/Relay-Setup.exe">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
-        Download for Windows
-      </a>
+      <div class="bajar">
+        <button class="boton grande descarga" type="button" aria-haspopup="menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
+        </button>
+        <div class="menuBajar" role="menu">
+          <a role="menuitem" href="https://github.com/ElcocosYT/Relay/releases/latest/download/Relay-Setup.exe"><svg class="so" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg><span><b>Windows</b><small class="win">Windows 10 and 11</small></span></a>
+          <a role="menuitem" href="https://github.com/ElcocosYT/Relay/releases/latest/download/Relay-Mac.pkg"><svg class="so" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.33-3.52zM14.2 6.12c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg><span><b>Mac</b><small class="mac">macOS 13 or later</small></span></a>
+        </div>
+      </div>
       <a class="boton grande otro" href="https://discord.com/invite/WutDzT5PBc" target="_blank" rel="noopener">Join the Discord</a>
       </div>
     </div>
@@ -676,11 +717,38 @@ fetch("https://api.github.com/repos/ElcocosYT/Relay/releases/latest")
   .then((d) => {
     if (!d) { return; }
     const v = String(d.tag_name || "").replace(/^v/, "");
-    const exe = (d.assets || []).find((a) => a.name === "Relay-Setup.exe");
-    if (v) { document.querySelector(".detalle .version").innerHTML = "Version <b>" + v + "</b>"; }
-    if (exe) { document.querySelector(".detalle .peso").textContent = Math.round(exe.size / 1048576) + " MB"; }
+    const pieza = (nombre) => (d.assets || []).find((a) => a.name === nombre);
+    const mb = (a) => " · " + Math.round(a.size / 1048576) + " MB";
+    const exe = pieza("Relay-Setup.exe");
+    const pkg = pieza("Relay-Mac.pkg");
+    document.querySelectorAll(".detalle .version").forEach((e) => { if (v) { e.innerHTML = "Version <b>" + v + "</b>"; } });
+    if (exe) { document.querySelectorAll(".menuBajar small.win").forEach((e) => { e.textContent = "Windows 10 and 11" + mb(exe); }); }
+    if (pkg) { document.querySelectorAll(".menuBajar small.mac").forEach((e) => { e.textContent = "macOS 13 or later" + mb(pkg); }); }
   })
   .catch(() => {});
+
+// Download: un clic abre el menu de Windows / Mac; fuera, Escape o elegir
+// uno lo cierra. Solo uno abierto a la vez.
+(() => {
+  const menus = [...document.querySelectorAll(".bajar")];
+  const cerrar = (salvo) => menus.forEach((m) => {
+    if (m === salvo) { return; }
+    m.classList.remove("abierto");
+    m.querySelector("button").setAttribute("aria-expanded", "false");
+  });
+  menus.forEach((m) => {
+    const boton = m.querySelector("button");
+    boton.addEventListener("click", (e) => {
+      e.stopPropagation();
+      cerrar(m);
+      const abierto = m.classList.toggle("abierto");
+      boton.setAttribute("aria-expanded", String(abierto));
+    });
+    m.querySelectorAll(".menuBajar a").forEach((a) => a.addEventListener("click", () => cerrar()));
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".bajar")) { cerrar(); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { cerrar(); } });
+})();
 
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
